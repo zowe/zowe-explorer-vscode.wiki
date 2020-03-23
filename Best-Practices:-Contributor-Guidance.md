@@ -1,13 +1,22 @@
 This is feedback from contributors who review code contributions and contains some suggestions that could make the role of reviewer easier. These are suggestions for discussion and not rules (yet).
 
 ### Review and Merge guidance for contributors
-- Please try and address one fix per PR. Multiple fixes in one PR makes things more complicated for everyone.
+#### When creating the PR
+- Ensure a descriptive title. e.g. Issue # + Description
+- Tag Issues and PRs in linked Pull Request section
+- Tag the milestone as specified in the originating Issue
+- Add labels, where appropriate to aid in prioritization
+- Make sure that All Checks (DCO and Jenkins Run) are okay. If there are issues that you cannot handle, comment it in the PR.
+- Please try and address only one fix per PR. Multiple fixes in one PR makes things more complicated for everyone.
 - PR must relate to an issue agreed during Planning for the target milestone or in the prioritized backlog. I concede this may not apply to external contributors as we are always grateful for new contributors and don't want to put anyone off getting involved.
-- Reviewers will prioritize merging of PR's based on complexity and target milestone
-- Generally merging will be by agreement of several reviewers rather than one individual.
 - Please... No direct messaging to solicit review/merging.
 - Reduce number of commits per PR. It can be frustrating if requested to review and subsequently complete the review request only to find several additional commits have taken place.
 - If raising the PR to see if checks pass or as WIP raise as a Draft. It will not be reviewed and when you are comfortable with it you can close the draft and raise again for review  
+
+#### Reviewers: 
+- Aim for a minimum of 2 approvals rather than 1.
+- Prioritize merging of PR's based on complexity and target milestone.
+- Generally merging will be by agreement of several reviewers rather than one individual.
 
 ### Overall code refactoring effort
 The addition of an interface allows the code base to move to a more maintainable OO style based around, classes and methods rather than functions. To this end no code should be added as functions in extension.ts or the ..Actions.ts files.
