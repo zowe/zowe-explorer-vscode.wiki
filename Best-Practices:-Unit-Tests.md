@@ -1,11 +1,11 @@
 # Best Practices: Unit Tests
-Below I will try to give a general understanding of best practices which we expect for writing of unit tests in Zowe Explorer. We will start from the set of rules and antipatterns going to an example of a “bad” unit test and how it should be fixed. Just for your reference we use Jest for Unit Testing of project, if you want to dive deeper (and it’s recommended) documentation is here: https://jestjs.io/en/
+The following article provides a general understanding of the best practices which are expected for writing unit tests in Zowe Explorer. We will start from the set of rules and anti-patterns going to an example of a “bad” unit test and how it should be fixed. For reference, we use Jest for the Unit Testing of the project. If you want to dive deeper (and it is highly recommended), view the documentation here: https://jestjs.io/en/
 
 ## Best practices
-Here I will try to briefly describe what you should take into account writing unit tests of any complexity.
+Here you will find what you should take into account when writing unit tests of any complexity.
 
 ### Unit Test should be trustworthy
-It’s kinda Captain Obvious style, but unit tests should fail when something goes wrong. It may sound as a simplest thing in universe, because that’s what tests are existing for, but it’s not impossible scenario to write something like that:
+It bears mentioning that unit tests should fail when something goes wrong. It may sound like the simplest thing in the universe- because that is the reason tests exist- but it is possible to write a test that fails but passes: 
 ```javascript
 function increment(number) {
     // Let's imagine this condition below is failed scenario
@@ -24,10 +24,10 @@ describe("Test Something", () => {
     });
 });
 ```
-Here you can see a definitely failed scenario, where the function works incorrectly (_number equals to 7_), but our Unit Test will never fail because of that, it will simply pass. So to summarise: be sure that you actually test something in the end.
+Here you can see a definitively failed scenario, where the function works incorrectly (_number equals to 7_), but the Unit Test will never fail and will instead simply pass. So to summarize: be sure that you actually test something in the end.
 
 ### One Unit Test - one use case
-Another thing which may be obvious, but many people forget about it: one test should verify one specific thing. If you ignore this rule and test **many** things in **one** Test Case then your code will become unreadable very quickly and even worse: it will be failing from any minor change in merged logic, and it will be very hard to figure out why, so tests won’t tell where the problem sits exactly. Let’s see again:
+Another thing which may be obvious, but many people forget about it: one test should verify one specific thing. If you ignore this rule and test **many** things in **one** Test Case then your code will become unreadable very quickly and even worse: it will be failing from any minor change in merged logic, and it will be very hard to figure out why, so tests will not tell where the problem sits exactly. Let’s see again:
 ```javascript
 function increment(number) {
     if (number === 7) {
