@@ -1,8 +1,14 @@
 # Best Practices: Unit Tests
-The following article provides a general understanding of the best practices which are expected for writing unit tests in Zowe Explorer. We will start from the set of rules and anti-patterns and move to an example of a “bad” unit test and how it should be fixed. For reference, we use Jest for the project unit testing. If you want to dive deeper (and it is highly recommended), view the documentation here: https://jestjs.io/en/
+The following article provides a general understanding of the best practices which are expected for writing unit tests in Zowe Explorer. We will start from the set of rules and anti-patterns and move to an example of a “bad” unit test and how it should be fixed. We use Jest for the project unit testing and its documentation is available here: https://jestjs.io/en/
 
 ## Best practices
-Here you will find what you should take into account when writing unit tests of any complexity.
+Here you will find what you should take into account when writing unit tests.
+
+### The AAA pattern
+There are three steps every unit test should have and these should be clearly separated. Adding a one line comment just before each of them helps increase the test comprehension:
+1. **Arrange** - create the environment for the test, typically creating mocks and test data;
+2. **Act** - doing the action we want to test, typically calling a function or a method, clicking in UI, triggering some kind of event;
+3. **Assert** - validating the result of the action, typically comparing a return value, checking if mocks were called with particular arguments, inspecting the UI for the presence or absence of an element;
 
 ### Unit Tests should be trustworthy
 It bears mentioning that unit tests should fail when something goes wrong. It may sound like the simplest thing in the universe——because that is the reason tests exist——but it is possible to write a test that passes while the test case fails: 
