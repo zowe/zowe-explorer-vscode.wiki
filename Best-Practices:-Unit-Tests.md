@@ -157,7 +157,7 @@ In the first case you should use [jest.fn()](https://jestjs.io/docs/en/mock-func
 ```javascript
 const fs = require('fs');
 
-Object.defineProperty(fs, "writeSync", {get: jest.fn()});
+Object.defineProperty(fs, "writeSync", {value: jest.fn()});
 fs.writeSync.mockReturnValue(true);
 ```
 So when you reset/mock return/etc. it will be visible where exactly you have done it.
