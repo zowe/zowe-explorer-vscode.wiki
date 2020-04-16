@@ -2,6 +2,7 @@ This is feedback from contributors who review code contributions and contains so
 
 ### Review and Merge guidance for contributors
 #### When creating the PR
+_*Suggestion here:*_ Follow the guidelines below when opening a _Draft Pull Request_. Once you have run the checks in the draft pull request, select **Ready for Review**. 
 - Ensure a descriptive title. e.g. Issue # + Description
 - Tag Issues and PRs in linked Pull Request section
 - Tag the milestone as specified in the originating Issue
