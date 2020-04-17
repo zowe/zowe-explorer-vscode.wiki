@@ -18,6 +18,7 @@ _*Suggestion here:*_ Follow the guidelines below when opening a _Draft Pull Requ
 - Aim for a minimum of 2 approvals rather than 1.
 - Prioritize merging of PR's based on complexity and target milestone.
 - Generally merging will be by agreement of several reviewers rather than one individual.
+- When filtering the PR list use recommend using **is:pr is:open status:success** rather than waste time reviewing PR's that are incomplete.
 
 ### Overall code refactoring effort
 The addition of an interface allows the code base to move to a more maintainable OO style based around, classes and methods rather than functions. To this end no code should be added as functions in extension.ts or the ..Actions.ts files.
