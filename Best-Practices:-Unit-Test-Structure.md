@@ -12,7 +12,7 @@ So far you're expected to go level by level implementing the test.
 Here we expect you to do 3 things mainly:
 - `jest.mock` nodejs `fs` module if it's used inside of the tested functionality;
 - Define `createGlobalMocks()` function (this one includes overrides for definitions of functions/methods in **global packages** of the app);
-- Define **`describe()**` blocks (simple, right? but there're still some rules);
+- Define **`describe()`** blocks (simple, right? but there're still some rules);
 
 **`createGlobalMocks()`** is a function which has only one purpose - give you the centralised point to mock global dependencies. If you want to change actual implementation of some function to `jest.fn()` it's the right place to do it.
 There're though 2 ways of doing it.
