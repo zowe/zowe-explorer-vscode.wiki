@@ -53,4 +53,33 @@
   - Submit Job
     - Click JobID and Check Jobs Tree for results
   - Issue Command
+
+### Under USS Tree:
+  - Search a USS Path
+  - Create a directory
+  - Create a file
+  - Edit a file
+  - Save a file
+  - Upload a file
+  - Delete a directory and File
+  - Rename a directory and File
+  - Toggle binary and Text
   
+### Under Jobs Tree:
+  - Set Job Prefix
+  - Set Job Owner
+  - Get JCL
+  - Search for a job in spool
+
+### Favorites 
+  - Save a search
+  - Add a Dataset or File or Directory in favorites
+    - Perform all the functionalities again but under favorites folder
+
+### Icon Test
+
+### Validation Test
+  - Global Validation is turned on but Disable a validation on one profile
+    - Validation process should not be triggerred
+    - Icon is changed
+  - Vice Versa
