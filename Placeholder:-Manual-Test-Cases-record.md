@@ -25,7 +25,7 @@
 ### Initialization
 - Default Profile loaded in all trees
 
-### Profiles (tested on all trees)
+### Profiles (tested on all trees for all types of profiles)
 - Create a new profile
 - Add an existing profile
 - Edit a profile
