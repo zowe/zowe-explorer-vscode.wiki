@@ -31,6 +31,7 @@
 - Edit a profile
 - Hide a profile
 - Delete a profile
+- Prompting of Credentials is displayed
 
 ### Under Dataset Tree:
   - Filter Datasets
@@ -83,3 +84,7 @@
     - Validation process should not be triggerred
     - Icon is changed
   - Vice Versa
+
+### Error Messages
+  - For 401, Check Credentials button is clicked
+  - The Do not Save or Save button is clicked after updating the profile
