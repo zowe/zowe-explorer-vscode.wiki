@@ -5,6 +5,7 @@
 - Optional Credentials Profiles (z/OSMF Profile without stored Username and Password
 - Service Profile with Base Profile
 - Inactive Profile 
+- Profile with SCS installed
 
 ## Scenarios:
 - Test all functionality with Global Validation turned on
