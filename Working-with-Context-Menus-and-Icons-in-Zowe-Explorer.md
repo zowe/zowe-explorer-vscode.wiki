@@ -6,5 +6,5 @@ Context menu items currently have the following organization:
 * Search Data Sets
 * Create New Data Set
 * Issue MVS Command
------
-*Associate profiles...
+
+* Associate profiles...
