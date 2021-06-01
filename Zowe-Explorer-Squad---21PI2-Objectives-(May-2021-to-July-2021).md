@@ -1,4 +1,4 @@
-# Zowe Explorer Squad - 21PI2 Objectives (May 2021 to July 2021)
+
 
 ## Zowe Explorer V1 Conformance Criteria Technical Implementation
 
