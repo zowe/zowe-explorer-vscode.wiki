@@ -15,8 +15,8 @@ ZE Squad Plan:
 <tbody>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1292">Create a best practice documentation for error handling #1292</a></td>
-<td style="background-color:#FFFF00">&#128221; Review/QA</td>
-<td> </td>
+<td style="background-color:#00FF00">&#9989; Released</td>
+<td>1.16.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/672">Document code samples that supports the Zowe Explorer Conformance Criteria #672</a></td>
@@ -170,7 +170,7 @@ ZE Squad Plan:
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/988">Enable update of Job Logs #988</a></td>
-<td>Not Started</td>
+<td style="background-color:#FFA500">&#128679; In Progress</td>
 <td> </td>
 </tr>
 <tr>
