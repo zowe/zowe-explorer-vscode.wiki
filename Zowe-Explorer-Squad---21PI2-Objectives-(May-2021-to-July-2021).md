@@ -45,12 +45,12 @@ ZE Squad Plan:
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1281">Make the profilesCache available to extenders #1281</a></td>
-<td>Not Started</td>
+<td style="background-color:#FFA500">&#128679; In Progress</td>
 <td> </td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1283">Update Zowe Explorer Extender API docs for IApiRegisterClient #1283</a></td>
-<td>Not Started</td>
+<td style="background-color:#FFFF00">&#128221; Review/QA</td>
 <td> </td>
 </tr>
 <tr>
@@ -115,17 +115,17 @@ ZE Squad Plan:
 <tbody>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1287">Support working with project level config #1287</a></td>
-<td style="background-color:#FFA500">&#128679; In Progress</td>
-<td> </td>
-</tr>
-<tr>
-<td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1293">Make a team config profilesCache #1293</a></td>
 <td style="background-color:#FFFF00">&#128221; Review/QA</td>
 <td> </td>
 </tr>
 <tr>
+<td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1293">Make a team config profilesCache #1293</a></td>
+<td style="background-color:#00FF00">&#9989; Merged</td>
+<td> </td>
+</tr>
+<tr>
 <td>Add the Zowe Explorer Team Config version in Zowe Technical Preview page</td>
-<td>Not Started</td>
+<td style="background-color:#FFFF00">&#128221; Review/QA</td>
 <td> </td>
 </tr>
 <tr>
@@ -170,7 +170,7 @@ ZE Squad Plan:
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/988">Enable update of Job Logs #988</a></td>
-<td style="background-color:#FFA500">&#128679; In Progress</td>
+<td style="background-color:#FFFF00">&#128221; Review/QA</td>
 <td> </td>
 </tr>
 <tr>
