@@ -47,6 +47,6 @@ Before the release, we need to prepare the following:
    
 ## Notes: 
 - execute `yarn && yarn run package` to get the vsix and tgz files. It will be generated in `dist` folder.
-- Open VSX and VSC Marketplace Tokens will expire on July 15 2022. Please make sure that these are renewed before doing a release. Contact Fernando or Mark Ackert for more info about renewing tokens
+- Open VSX and VSC Marketplace Tokens will expire on July 15 2022. Please make sure that these are renewed before doing a release. Contact Fernando Rijo Cedeno or Mark Ackert for more info about renewing tokens
 
 
