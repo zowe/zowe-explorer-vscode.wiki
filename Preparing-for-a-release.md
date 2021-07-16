@@ -45,6 +45,8 @@ Before the release, we need to prepare the following:
 6. Open a PR
 7. Manually upload the .vsix and .tgz files _(An issue is opened to automate this)_ 
    
-   Note: execute `yarn && yarn run package` to get the vsix and tgz files. It will be generated in `dist` folder.
+## Notes: 
+- execute `yarn && yarn run package` to get the vsix and tgz files. It will be generated in `dist` folder.
+- Open VSX and VSC Marketplace Tokens will expire on July 15 2022. Please make sure that these are renewed before doing a release. Contact Fernando or Mark Ackert for more info about renewing tokens
 
 
