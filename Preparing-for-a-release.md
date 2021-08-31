@@ -32,15 +32,6 @@ Before the release, we need to prepare the following:
               required: false
       ```
 
-   For _Incremental Releases_, you may need to edit the branch if all the changes are not added in master
-      ```
-       on:
-         push:
-           branches:
-             - master
-           paths:
-             - package.json
-
 5. Once the changes are done, create a new branch named after the version. It will be in this format v[version-number].x (e.g. v1.13.x)
 6. Open a PR
 7. Manually upload the .vsix and .tgz files _(An issue is opened to automate this)_ 
