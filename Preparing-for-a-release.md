@@ -38,7 +38,9 @@ Before the release, we need to prepare the following:
 
 ## After the release is published
 
-1. On a branch with the base as `master`, edit all the package.json and change the following to the pre-release version with `-SNAPSHOT`:
+1. Create a branch with the base as `master`
+2. Edit all the package.json and change the following to the pre-release version with `-SNAPSHOT`:
+- In the following example, release 1.18.1 was just published, so the version number should be changed to “1.19.0-SNAPSHOT”.
    * the extension's version number:
       ```      
       "name": "@zowe/zowe-explorer-api",
@@ -58,7 +60,7 @@ Before the release, we need to prepare the following:
        "@zowe/zowe-explorer-api": "1.19.0-SNAPSHOT", <---
        "fs-extra": "8.0.1",
       ```
-2. Once the changes are done, open a PR to `master` to update the pre-release version.
+3. Once the changes are done, open a PR to `master` to update the pre-release version.
    
 ## Notes: 
 - execute `yarn && yarn run package` to get the vsix and tgz files. It will be generated in `dist` folder.
