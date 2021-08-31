@@ -35,6 +35,30 @@ Before the release, we need to prepare the following:
 5. Once the changes are done, create a new branch named after the version. It will be in this format v[version-number].x (e.g. v1.13.x)
 6. Open a PR
 7. Manually upload the .vsix and .tgz files _(An issue is opened to automate this)_ 
+
+## After the release is published
+
+1. On a branch with the base as `master`, edit all the package.json and change the following to the pre-release version with `-SNAPSHOT`:
+   * the extension's version number:
+      ```      
+      "name": "@zowe/zowe-explorer-api",
+      "version": "1.19.0-SNAPSHOT", <---
+      "description": "Extensibility API for Zowe Explorer.",
+      ```
+
+    * devDependencies version number:
+       ```
+       "@types/yargs": "^11.0.0",
+       "eslint-plugin-zowe-explorer": "1.19.0-SNAPSHOT", <----
+       "@typescript-eslint/eslint-plugin": "^2.31.0",
+      ```
+    * dependencies version number:
+      ```
+       "dependencies": {
+       "@zowe/zowe-explorer-api": "1.19.0-SNAPSHOT", <---
+       "fs-extra": "8.0.1",
+      ```
+2. Once the changes are done, open a PR to `master` to update the pre-release version.
    
 ## Notes: 
 - execute `yarn && yarn run package` to get the vsix and tgz files. It will be generated in `dist` folder.
