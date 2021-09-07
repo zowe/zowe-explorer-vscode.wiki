@@ -35,7 +35,7 @@ ZE Squad Plan:
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/388">[Stretch] Centralized error handling - Technical Implementation</a></td>
-<td>Not Started</td>
+<td style="background-color:#00FF00">&#128679; In Progress</td>
 <td> </td>
 </tr>
 </tbody></table>
