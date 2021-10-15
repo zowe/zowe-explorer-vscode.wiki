@@ -30,8 +30,8 @@ ZE Squad Plan:
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1263">Standardize Zowe Explorer configuration property names to make them consistent with VS Code's format</a></td>
-<td style="background-color:#00FF00">&#128679; In Progress</td>
-<td> </td>
+<td style="background-color:#00FF00">&#9989; Released</td>
+<td>v2.0.0-next.202110141604</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/388">[Stretch] Centralized error handling - Technical Implementation</a></td>
@@ -90,22 +90,22 @@ ZE Squad Plan:
 <tbody>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1406">Address issues opened related to the validation of the @next version</a></td>
-<td style="background-color:#00FF00">&#128679; In Progress</td>
-<td> </td>
+<td style="background-color:#00FF00">&#9989; Released</td>
+<td>v2.0.0-next.202110141604</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1409">Extend the ProfilesCache class for the team config</a></td>
-<td style="background-color:#00FF00">&#9989; Merged</td>
-<td> </td>
+<td style="background-color:#00FF00">&#9989; Released</td>
+<td>v2.0.0-next.202110141604</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1289">[Stretch] Implement zowe config init to generate a configuration file #1289</a></td>
-<td>&#128679; In Progress</td>
-<td> </td>
+<td style="background-color:#00FF00">&#9989; Released</td>
+<td>v2.0.0-next.202110141604</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1288">[Stretch] Implement zowe config secure to store credentials #1288</a></td>
-<td>Not Started</td>
+<td>&#128679; In Progress</td>
 <td> </td>
 </tr>
 </tbody></table>
@@ -120,7 +120,7 @@ ZE Squad Plan:
 <tbody>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1297">Issue TSO & MVS Commands Polish Work</a></td>
-<td style="background-color:#00FF00">Not Started</td>
+<td style="background-color:#00FF00">&#128679; In Progress</td>
 <td> </td>
 </tr>
 <tr>
@@ -145,7 +145,7 @@ ZE Squad Plan:
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1169">[Stretch]Create a bot (and readme update) that describes up-voting to those who open issues</a></td>
-<td style="background-color:#00FF00">Not Started</td>
+<td style="background-color:#00FF00">&#128679; In Progress</td>
 <td> </td>
 </tr>
 </tbody></table>
@@ -162,8 +162,8 @@ ZE Squad Plan:
 <tbody>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1284">Add profile functionalities</a></td>
-<td style="background-color:#00FF00">&#9989; Merged</td>
-<td> </td>
+<td style="background-color:#00FF00">&#9989; Released</td>
+<td>1.19.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/zowe/vscode-extension-for-zowe/issues/1028">Test automation for FTP package</a></td>
