@@ -1,11 +1,18 @@
 # Manual Test Cases
 
-## Types of Profiles to test:
+## Types of v1 Profiles to test:
 - Service Profiles (z/OSMF Profile and FTP Profile)
 - Optional Credentials Profiles (z/OSMF Profile without stored Username and Password
 - Service Profile with Base Profile
 - Inactive Profile 
 - Profile with SCS installed
+
+## Types of v2 Profiles to test:
+- From initial creation of Team Config
+- With Global Team Config
+- With Project Level Team Config
+- With a Combination of Both
+- With credentials specified in secure array
 
 ## Scenarios:
 - Test all functionality with Global Validation turned on
@@ -33,6 +40,9 @@
 - Hide a profile
 - Delete a profile
 - Prompting of Credentials is displayed
+
+### Refresh
+- Updates on disk are reflected after clicking refresh all button
 
 ### Under Dataset Tree:
   - Filter Datasets
