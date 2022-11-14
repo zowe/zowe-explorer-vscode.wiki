@@ -41,11 +41,15 @@ The following actions will be taken by individual engineers as they categorize a
   - The automation will make the following comment on the issue:
     > Thank you for raising this issue.<br/>
     The community has 90 days to upvote 👍 the issue.<br/>
-    If it receives 10 upvotes, we will move it to our backlog. If not, we will close it.
-  - All issues should be reviewed at the next PI planning. Any issues with 10 upvotes should be discussed and prioritized, and tagged with the label “community-upvoted” to prevent the stale bot from marking the issue as stale.
+    If it receives 10 upvotes, or the team decides the issue is high priority, we will move it to our backlog. If not, we will close it.
+  - **All issues should be reviewed at the next PI planning.** Any issues with 10 upvotes should be discussed and prioritized, and tagged with the label “community-upvoted” to prevent the stale bot from marking the issue as stale.
   - If an issue is not marked with any of the following labels, the issue will be closed after 90 days of no activity. It may be reopened by a community member if they so choose.
     - community-upvoted
     - third-party
     - for-review
     - keep
     - security
+    - priority-critical
+    - priority-high
+    - severity-critical
+    - severity-high
