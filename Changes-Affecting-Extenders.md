@@ -1,6 +1,6 @@
-# Version 3.0.0 Changes Affecting Zowe Explorer Extenders
+## Version 3.0.0 Changes Affecting Zowe Explorer Extenders
 
-## Removal of deprecated APIs from Extensibility API for Zowe Explorer
+### Removal of deprecated APIs from Extensibility API for Zowe Explorer
 
 - Logger type `MessageSeverityEnum` removed in favor of `MessageSeverity`.
 - `IUss.putContents` removed in favor of `IUss.putContent`.
