@@ -6,9 +6,11 @@
 
 - [[Contributor Guidance]]
 - [[Developer Setup]]
+- [[Developing for Theia]]
 - [[File Save Flow]]
 - [[Logging]]
 - [[Menu Commands]]
+- [[Security]]
 
 **Testing process**
 
@@ -35,3 +37,7 @@
 - [[v1 Conformance Criteria]]
 - [[v2 Conformance Criteria]]
 - [[v3 Conformance Criteria]]
+
+**Early Access**
+
+- [[Changes Affecting Extenders]]
