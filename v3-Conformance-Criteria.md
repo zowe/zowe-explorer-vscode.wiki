@@ -1,2 +1,2 @@
 <div align="center">
-Coming Soon
+<h2>Coming Soon</h2>
