@@ -25,3 +25,8 @@
 - [[Extending Zowe Explorer]]
 - [[Error Handling]]
 - [[Secure Credentials]]
+
+**Conformance Criteria**
+
+- [[v1 Conformance Criteria]]
+- [[v2 Conformance Criteria]]
