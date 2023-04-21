@@ -1,7 +1,16 @@
-Welcome to the Zowe Explorer (vscode-extension-for-zowe) wiki!
+## Welcome to the Zowe Explorer Wiki
 
-Within these pages it is intended to describe some of the motivation and directional thinking behind The Zowe Explorer. We already have a [dedicated Zowe Explorer Slack Channel](https://openmainframeproject.slack.com/archives/CUVE37Z5F) and [User documentation within the zowe.org site](https://docs.zowe.org/stable/user-guide/ze-install.html) the wiki is intended for developers, contributors and extenders who want to help shape the future.
+In the Wiki's sidebar you will find links to documentation on how we handle different processess, how to extend Zowe Explorer, and information on the conformance process.
 
-Don't forget the /docs section of the code which also has technical information regarding Security and running with Theia
+### The Zowe Explorer repository is comprised of 3 projects:
 
-  
+- [Zowe Explorer](https://marketplace.visualstudio.com/items?itemName=Zowe.vscode-extension-for-zowe)
+- [Zowe Explorer Extension for FTP](https://marketplace.visualstudio.com/items?itemName=Zowe.zowe-explorer-ftp-extension)
+- [Extensibility API for Zowe Explorer](https://www.npmjs.com/package/@zowe/zowe-explorer-api)
+
+### References
+
+- [Zowe Explorer Slack Channel](https://openmainframeproject.slack.com/archives/CUVE37Z5F)
+- [Zowe Documentation](https://docs.zowe.org)
+- [Zowe Release Schedule](https://github.com/zowe/community/blob/master/Project%20Management/Schedule/Zowe%20PI%20%26%20Sprint%20Cadence.md#releases)
+- [Zowe Planning Schedule](https://github.com/zowe/community/blob/master/Project%20Management/Schedule/Zowe%20PI%20%26%20Sprint%20Cadence.md#pi-schedule)

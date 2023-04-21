@@ -1,6 +1,9 @@
-**Development Process**
+**Welcome**
 
 - [[Home]]
+
+**Development Process**
+
 - [[Contributor Guidance]]
 - [[Developer Setup]]
 - [[Menu Commands]]
@@ -20,7 +23,7 @@
 
 - [[How to handle GitHub issues]]
 
-**Extend Zowe Explorer**
+**How to Extend Zowe Explorer**
 
 - [[Extending Zowe Explorer]]
 - [[Error Handling]]
