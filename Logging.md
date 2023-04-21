@@ -1,4 +1,4 @@
-Logging is essential to users and developers alike for troubleshooting and debugging issues.  Zowe Explorer has implemented a class for writing logs to the log file and the VS Code output channel `Zowe Explorer` to be used by developers.  This class is called `ZoweLogger`, call to it will handle writing to both locations in one call and handle writing to log locations according to the log level setting.
+Logging is essential to users and developers alike for troubleshooting and debugging issues.  Zowe Explorer has implemented a class for writing logs to the log file and the VS Code output channel `Zowe Explorer` to be used by developers.  This class is called `ZoweLogger`, use of it will handle writing to both locations in one call and handle writing to log locations according to the log level setting.
 
 **Log Levels**
 
