@@ -1,6 +1,6 @@
 ## Welcome to the Zowe Explorer Wiki
 
-In the Wiki's sidebar you will find links to documentation on how we handle different processess, how to extend Zowe Explorer, and information on the conformance criteria for Zowe Explorer extenders.
+In the Wiki's sidebar you will find links to documentation on how we handle different processes, how to contribute, how to extend Zowe Explorer, and information on the conformance criteria for Zowe Explorer extenders.
 
 ### The Zowe Explorer repository is comprised of 3 projects:
 
