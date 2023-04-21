@@ -22,7 +22,7 @@
 
 - [[Preparing for a release]]
 
-**Issue Pruning Process**
+**Backlog Grooming Process**
 
 - [[How to handle GitHub issues]]
 
