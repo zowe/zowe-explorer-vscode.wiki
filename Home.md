@@ -1,6 +1,6 @@
 ## Welcome to the Zowe Explorer Wiki
 
-In the Wiki's sidebar you will find links to documentation on how we handle different processess, how to extend Zowe Explorer, and information on the conformance process.
+In the Wiki's sidebar you will find links to documentation on how we handle different processess, how to extend Zowe Explorer, and information on the conformance criteria for Zowe Explorer extenders.
 
 ### The Zowe Explorer repository is comprised of 3 projects:
 
@@ -14,3 +14,4 @@ In the Wiki's sidebar you will find links to documentation on how we handle diff
 - [Zowe Documentation](https://docs.zowe.org)
 - [Zowe Release Schedule](https://github.com/zowe/community/blob/master/Project%20Management/Schedule/Zowe%20PI%20%26%20Sprint%20Cadence.md#releases)
 - [Zowe Planning Schedule](https://github.com/zowe/community/blob/master/Project%20Management/Schedule/Zowe%20PI%20%26%20Sprint%20Cadence.md#pi-schedule)
+- [Conformance Process](https://www.openmainframeproject.org/all-projects/zowe/conformance)
