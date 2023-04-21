@@ -6,8 +6,9 @@
 
 - [[Contributor Guidance]]
 - [[Developer Setup]]
-- [[Menu Commands]]
 - [[File Save Flow]]
+- [[Logging]]
+- [[Menu Commands]]
 
 **Testing process**
 
@@ -33,3 +34,4 @@
 
 - [[v1 Conformance Criteria]]
 - [[v2 Conformance Criteria]]
+- [[v3 Conformance Criteria]]
