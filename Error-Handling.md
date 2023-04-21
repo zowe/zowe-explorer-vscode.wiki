@@ -1,5 +1,3 @@
-# Error Handling Best Practices
-
 This page contains best practices in handling errors for Zowe Explorer extenders.
 
 ## Contents

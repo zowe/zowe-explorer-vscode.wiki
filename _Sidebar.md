@@ -2,6 +2,9 @@
 
 - [[Home]]
 - [[Contributor Guidance]]
+- [[Developer Setup]]
+- [[Menu Commands]]
+- [[File Save Flow]]
 
 **Testing process**
 
@@ -19,6 +22,6 @@
 
 **Extend Zowe Explorer**
 
-- [[Extending]]
+- [[Extending Zowe Explorer]]
 - [[Error Handling]]
 - [[Secure Credentials]]
