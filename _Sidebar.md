@@ -26,8 +26,8 @@
 **How to Extend Zowe Explorer**
 
 - [[Extending Zowe Explorer]]
-- [[Error Handling]]
-- [[Secure Credentials]]
+- [[Error Handling for Extenders]]
+- [[Secure Credentials for Extenders]]
 
 **Conformance Criteria**
 

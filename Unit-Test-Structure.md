@@ -1,5 +1,3 @@
-# Best Practices: Unit Test Structure
-
 In this article we will try to explain the expected way to write Unit Tests for the project. Generally the entire work starts from the test file, so we will start from there and go to closer scale. So once you **create** _(be sure that you keep the original file position, but inside **unit** folder, and use `[filename].unit.test.ts` name pattern)_ or **find the existing test file** which you would like to extend.
 
 ## File Structure

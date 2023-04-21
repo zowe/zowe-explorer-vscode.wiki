@@ -1,5 +1,3 @@
-# Manual Test Cases
-
 ## Types of v1 Profiles to test:
 - Service Profiles (z/OSMF Profile and FTP Profile)
 - Optional Credentials Profiles (z/OSMF Profile without stored Username and Password

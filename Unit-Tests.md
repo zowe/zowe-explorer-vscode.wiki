@@ -1,4 +1,3 @@
-# Best Practices: Unit Tests
 The following article provides a general understanding of the best practices which are expected for writing unit tests in Zowe Explorer. We will start from the set of rules and anti-patterns and move to an example of a “bad” unit test and how it should be fixed. We use Jest for the project unit testing and its documentation is available here: https://jestjs.io/en/
 
 ## Best practices
