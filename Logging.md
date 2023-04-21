@@ -1,2 +1,2 @@
-
-<h3 style="text-align: center;">Coming Soon</h3>
+<div align="center">
+Coming Soon
