@@ -10,7 +10,6 @@
 - [[File Save Flow]]
 - [[Logging]]
 - [[Menu Commands]]
-- [[Security]]
 
 **Testing process**
 
