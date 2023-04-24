@@ -2,6 +2,8 @@
 
 In the Wiki's sidebar you will find links to documentation on how we handle different processes, how to contribute, how to extend Zowe Explorer, and information on the conformance criteria for Zowe Explorer extenders.
 
+Interested in contributing, feel free to join our open Stand-up calls held on Tuesdays and Thursdays.  The Zowe Open Mainframe Project [calendar](https://lists.openmainframeproject.org/g/zowe-dev/calendar) has all the info needed to join any Zowe meeting open to the community.
+
 ### The Zowe Explorer repository is comprised of 3 projects:
 
 - [Zowe Explorer](https://marketplace.visualstudio.com/items?itemName=Zowe.vscode-extension-for-zowe)
