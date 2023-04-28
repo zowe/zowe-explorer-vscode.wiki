@@ -1,17 +1,3 @@
-## [Multi-selection support for all applicable functionalities](https://github.com/zowe/vscode-extension-for-zowe/issues/1286) 
-
-*COMPLETED*
-
-- *What problem are you solving?*
-  - Users would like more tree view actions in Zowe Explorer to have multi-select functionality.
-- *What are you doing to solve it?
-  - Bringing in more multi-select capabilities for Zowe Explorer tree views.
-- *When do you plan to start the work?*
-  - 22Q3
-- *When do you plan to deliver the solution?*
-  - 23Q1
-- Delivered 23Q1
-
 ## [Zowe Explorer Supported Environments](https://github.com/zowe/vscode-extension-for-zowe/issues/1862)
 
 *COMPLETED*
