@@ -8,7 +8,7 @@ The following steps describe how to configure Zowe Explorer to use Zowe profiles
 
 **Follow these steps:**
 
-1. Activate and initialize the Zowe Explorer API. Follow the steps in [Zowe Explorer extension dependencies and activation](../Extending-Zowe-Explorer.md#zowe-explorer-extension-dependencies-and-activation).
+1. Activate and initialize the Zowe Explorer API. Follow the steps in [Zowe Explorer extension dependencies and activation](https://github.com/zowe/vscode-extension-for-zowe/wiki/Extending-Zowe-Explorer#zowe-explorer-extension-dependencies-and-activation).
 
 2. Use the following code snippet to gain access to `KeytarApi()`:
 
