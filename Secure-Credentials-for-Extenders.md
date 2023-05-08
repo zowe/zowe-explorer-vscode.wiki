@@ -19,3 +19,20 @@ The following steps describe how to configure Zowe Explorer to use Zowe profiles
      await keytarApi.activateKeytar(imperative.CredentialManagerFactory.initialized, EnvironmentManager.isTheia());
    }
    ```
+
+## Using a custom credential manager
+
+When a new custom credential manager extension is installed, this being through a VS Code extension. Zowe Explorer will activate that extension and handle credentials for Zowe Profiles through the custom credential manager override that is automatically setup for the user after the custom credential manager has activated successfully. 
+
+The common workflow when installing the custom credential manager is as follows when using the [Kubernetes credential manager extension](https://github.com/zowe/zowe-cli-secrets-for-kubernetes) in this case:
+
+1. The user installs Kubernetes secrets credential manager extension (through the VS Code marketplace or a `.vsix` file)
+1. `imperative.json` is set to `Secrets for Kubernetes`
+1. Zowe Explorer activates the extension and begins securing/storing credentials with Kubernetes secrets
+1. User uninstalls Kubernetes secrets credential manager extension
+1. Refresh is required for changes to happen
+1. `imperative.json` is set to the default `@zowe/cli`
+1. Zowe Explorer begins to secure credentials with Keytar
+
+If you wish to develop your own custom credential manager when extending Zowe Explorer, please take a look at the [Kubernetes credential manager extension](https://github.com/zowe/zowe-cli-secrets-for-kubernetes) repository for a sample monorepo on how integrating your own credential manager can be performed for Zowe Explorer and Zowe CLI.
+
