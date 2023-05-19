@@ -22,6 +22,8 @@ In order to add a command to a core Zowe Explorer menu, the command must first b
 
 - **`title`** property: Be sure to localize the command's title. This can be done by following the steps for adding a new string to the `package.json` file in the [Developer Setup](https://github.com/zowe/vscode-extension-for-zowe/wiki/Developer-Setup#adding-strings).
 
+- **`when`** property: Allows you to specify a [context value](https://code.visualstudio.com/api/references/when-clause-contexts) for when the command should execute. Make sure to add a when clause if applicable, and to make it as specific as possible. This especially applies when creating commands that support [keyboard shortcuts](https://code.visualstudio.com/docs/getstarted/keybindings#_when-clause-contexts). If a command is created to support a keyboard shortcut, but the clause is not specific enough, it may introduce conflicts with other keyboard shortcuts or commands.
+
   - **Tip:** When choosing the command's key name, consider prefixing it with `ds.`, `uss.`, or `jobs.` to indicate if the key is for the Data Sets, USS, or Jobs view, respectively. (For example, the key `%uss.addFavorite%` is used for the `addFavorite` command in the USS view.) If the command is more related to profiles than to a specific view, consider prefixing the key name with `profile.`.
 
 - **`category`** property: The value of this should be "Zowe Explorer".
