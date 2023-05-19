@@ -24,9 +24,9 @@ In order to add a command to a core Zowe Explorer menu, the command must first b
 
 - **`when`** property: Allows you to specify a [context value](https://code.visualstudio.com/api/references/when-clause-contexts) for when the command should execute. Make sure to add a when clause if applicable, and to make it as specific as possible. This especially applies when creating commands that support [keyboard shortcuts](https://code.visualstudio.com/docs/getstarted/keybindings#_when-clause-contexts). If a command is created to support a keyboard shortcut, but the clause is not specific enough, it may introduce conflicts with other keyboard shortcuts or commands.
 
-  - **Tip:** When choosing the command's key name, consider prefixing it with `ds.`, `uss.`, or `jobs.` to indicate if the key is for the Data Sets, USS, or Jobs view, respectively. (For example, the key `%uss.addFavorite%` is used for the `addFavorite` command in the USS view.) If the command is more related to profiles than to a specific view, consider prefixing the key name with `profile.`.
-
 - **`category`** property: The value of this should be "Zowe Explorer".
+
+**Tip:** When choosing the command's key name, consider prefixing it with `ds.`, `uss.`, or `jobs.` to indicate if the key is for the Data Sets, USS, or Jobs view, respectively. (For example, the key `%uss.addFavorite%` is used for the `addFavorite` command in the USS view.) If the command is more related to profiles than to a specific view, consider prefixing the key name with `profile.`.
 
 **Note:** If the command being added is not designed to work from the Command Palette, be sure to add an entry for the command in the `contributes.menus.commandPalette` section of `packages/zowe-explorer/package.json`, and specify `"when": "never"`. Otherwise, the command will appear in the Command Palette by default, and may cause errors or other unexpected behavior. (For more details, see VS Code's documentation on [specifying command visibility in the Command Palette](https://code.visualstudio.com/api/references/contribution-points#Context-specific-visibility-of-Command-Palette-menu-items).)
 
