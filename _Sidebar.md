@@ -35,6 +35,7 @@
 - [[Extending Zowe Explorer]]
 - [[Error Handling for Extenders]]
 - [[Secure Credentials for Extenders]]
+- [[Sample Extender Repositories]]
 
 **Conformance Criteria**
 
