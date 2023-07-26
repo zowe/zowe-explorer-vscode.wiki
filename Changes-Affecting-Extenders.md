@@ -2,7 +2,7 @@
 
 ### No longer supported
 
-- Removed support for v1 Profiles
+- v1 YAML Profiles
 
 ### Removal of deprecated APIs from Extensibility API for Zowe Explorer
 
