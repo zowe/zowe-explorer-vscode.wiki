@@ -1,4 +1,4 @@
-> ### :rotating_light: v3 Pre-release coming soon with the removal of v1 profile support.  Extenders, check out [breaking changes](https://github.com/zowe/vscode-extension-for-zowe/wiki/Changes-Affecting-Extenders) for the full list of changes. 
+> ### :rotating_light: v3 Pre-release coming soon with the removal of v1 profile support.  Extenders, check out [changes affecting extenders](https://github.com/zowe/vscode-extension-for-zowe/wiki/Changes-Affecting-Extenders) for the full list of changes. 
 
 ## Welcome to the Zowe Explorer Wiki
 
