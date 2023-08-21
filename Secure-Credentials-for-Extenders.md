@@ -1,8 +1,10 @@
 ## Managing Zowe Explorer credential security
 
+### Please note that an additional, required step has been added to this section. VS Code will no longer provide the keytar shim starting October 2023, and the replacement is now in place to interact with secure credentials.
+
 Zowe Explorer extenders can adopt the Zowe Explorer Secure Credentials API to enable extensions to use Zowe profiles that are managed by the Secure Credential Store. The Secure Credentials API enables extenders to utilize the [Zowe security practices](https://docs.zowe.org/stable/user-guide/cli-scsplugin/) when performing z/OS actions outside of the core Zowe Explorer functions. The API is available in `@zowe/zowe-explorer-api` version 1.15.1 and higher.
 
-You can access the Zowe Explorer Secure Credentials API, using the `KeytarApi()` class. The class lets you handle profiles that are managed by Secure Credential Store. Initialize the API before any extension is [registered with Zowe Explorer](../README-Extending.md#accessing-the-zowe-explorer-extender-api), so that extenders can access the Data Sets, USS, and Jobs views.
+You can access the Zowe Explorer Secure Credentials API using the `KeytarApi()` class. The class lets you handle profiles that are managed by Secure Credential Store. Initialize the API before any extension is [registered with Zowe Explorer](../README-Extending.md#accessing-the-zowe-explorer-extender-api), so that extenders can access the Data Sets, USS, and Jobs views.
 
 The following steps describe how to configure Zowe Explorer to use Zowe profiles that are managed by the Secure Credentials API.
 
@@ -19,6 +21,7 @@ The following steps describe how to configure Zowe Explorer to use Zowe profiles
      await keytarApi.activateKeytar(imperative.CredentialManagerFactory.initialized, EnvironmentManager.isTheia());
    }
    ```
+3. Setup the required Node binaries so that the Zowe Secrets SDK can interact with secure credentials. Follow the webpacking/bundling instructions found [here](https://github.com/zowe/zowe-cli/blob/master/packages/secrets/src/keyring/EXTENDERS.md#webpackingbundling-alongside-your-project).
 
 ## Using a custom credential manager
 
