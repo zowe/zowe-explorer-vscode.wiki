@@ -1,6 +1,6 @@
 ## Managing Zowe Explorer credential security
 
-### Please note that an additional, required step has been added to this section. VS Code will no longer provide the keytar shim starting October 2023, and the replacement is now in place to interact with secure credentials.
+### Please note that an additional, <ins>_required_</ins> step has been added to this section. VS Code will no longer provide the keytar shim starting October 2023, and the replacement is now in place to interact with secure credentials.
 
 Zowe Explorer extenders can adopt the Zowe Explorer Secure Credentials API to enable extensions to use Zowe profiles that are managed by the Secure Credential Store. The Secure Credentials API enables extenders to utilize the [Zowe security practices](https://docs.zowe.org/stable/user-guide/cli-scsplugin/) when performing z/OS actions outside of the core Zowe Explorer functions. The API is available in `@zowe/zowe-explorer-api` version 1.15.1 and higher.
 
