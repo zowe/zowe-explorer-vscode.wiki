@@ -4,7 +4,7 @@
 
 **Using Zowe Explorer**
 
-- [[Using in Remote Environments]]
+- [[Usage in Remote Environments]]
 
 **Roadmaps**
 
