@@ -1,5 +1,3 @@
-# Using in Remote Environments
-
 Now that Zowe Explorer and Zowe Explorer API no longer use `node-keytar`, some users might encounter issues when trying to interact with remote environments.  
 This applies to:  
 - Remote Docker
