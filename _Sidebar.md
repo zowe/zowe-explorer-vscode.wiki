@@ -2,6 +2,10 @@
 
 - [[Home]]
 
+**Using Zowe Explorer**
+
+- [[Using in Remote Environments]]
+
 **Roadmaps**
 
 - [[2023 Zowe Explorer Roadmap]]
