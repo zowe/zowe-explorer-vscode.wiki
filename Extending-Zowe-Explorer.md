@@ -36,7 +36,7 @@ Extender packages are created as new VS Code extensions. For general information
 - [VS Code Extension API](https://code.visualstudio.com/api)
 - [vscode-extension-samples](https://github.com/Microsoft/vscode-extension-samples)
 
-It is also recommended to set-up a development environment for Zowe Explorer itself following the instructions in [Developer Setup](README-Developer.md) to learn its codebase and study the extensibility API's implementations.
+It is also recommended to set-up a development environment for Zowe Explorer itself following the instructions in [Developer Setup](https://github.com/zowe/vscode-extension-for-zowe/wiki/Developer-Setup) to learn its codebase and study the extensibility API's implementations.
 
 The Zowe Explorer API package provided in this GitHub repository is comprised of three sub-packages for different use cases. Modules from these sub-packages will be used in the description of the various extension cases below:
 
