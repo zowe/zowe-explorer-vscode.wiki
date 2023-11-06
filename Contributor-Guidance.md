@@ -16,6 +16,11 @@ This is feedback from contributors who review code contributions and contains so
 - If the debugger is already running and new changes are introduced to the package that's running in debugger, restart the debugger to see the changes.
 - If changes are introduced to the zowe-explorer-api package, run command `yarn build` to bring in changes to the VS Code extensions and restart the debugger.
 
+## Keybinding reference chart for different OSs/apps
+
+Use the reference chart to assist when deciding on a new keybinding for an action in VS Code.
+https://en.wikipedia.org/wiki/Table_of_keyboard_shortcuts
+
 ## Review and Merge guidance for contributors
 
 ### When creating the PR
