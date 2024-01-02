@@ -3,6 +3,7 @@
 ### No longer supported
 
 - v1 YAML Profiles
+- Theia IDE
 
 ### Removal of deprecated APIs from Extensibility API for Zowe Explorer
 
