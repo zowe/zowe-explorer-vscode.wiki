@@ -1,11 +1,12 @@
-## Version 3.0.0 Changes Affecting Zowe Explorer Extenders
+# Version 3.0.0 Changes Affecting Zowe Explorer Extenders
 
-### No longer supported
+## No longer supported
 
-- v1 YAML Profiles
-- Theia IDE
+- Removed support for v1 Profiles
+- Removed support for Theia IDE
+- Updated supported for VS Code engine to v1.79.0+
 
-### Removal of deprecated APIs from Extensibility API for Zowe Explorer
+## Removal of deprecated APIs from Extensibility API for Zowe Explorer
 
 - Logger type `MessageSeverityEnum` removed in favor of `MessageSeverity`.
 - `IUss.putContents` removed in favor of `IUss.putContent`.
@@ -14,5 +15,11 @@
 - `ZoweVsCodeExtension.showVsCodeMessage` removed in favor of `Gui.showMessage`.
 - `ZoweVsCodeExtension.inputBox` removed in favor of `Gui.showInputBox`.
 - `ZoweVsCodeExtension.promptCredentials` removed in favor of `ZoweVsCodeExtension.updateCredentials`.
+
+## New APIs Added
+
+- `ICommand.issueUnixCommand` added for issuing Unix Commands
+- Optional `ICommand.sshProfileRequired` API returning a boolean value for extenders that would like to use the ssh profile for issuing UNIX commands via Zowe Explorer.
+
 
 [live file](https://github.com/zowe/vscode-extension-for-zowe/blob/next/docs/early-access/v3/Extenders.md)
