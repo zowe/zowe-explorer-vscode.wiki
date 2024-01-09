@@ -59,6 +59,8 @@
 
 ## [v3 Pre-Release availability](https://github.com/zowe/vscode-extension-for-zowe/issues/2070)
 
+*COMPLETED*
+
 - *What problem are you solving?*
   - Extenders will need to be aware of breaking changes in the upcoming major release of 3.0.0.
 - *What are you doing to solve it?*
