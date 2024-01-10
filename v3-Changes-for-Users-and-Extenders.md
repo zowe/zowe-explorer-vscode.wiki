@@ -36,6 +36,3 @@
 
 - `ICommand.issueUnixCommand` added for issuing Unix Commands
 - Optional `ICommand.sshProfileRequired` API returning a boolean value for extenders that would like to use the ssh profile for issuing UNIX commands via Zowe Explorer.
-
-
-[live file](https://github.com/zowe/vscode-extension-for-zowe/blob/next/docs/early-access/v3/Extenders.md)
