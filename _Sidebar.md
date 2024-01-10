@@ -49,4 +49,4 @@
 
 **Early Access**
 
-- [[Changes Affecting Extenders]]
+- [[v3 Changes for Users and Extenders]]
