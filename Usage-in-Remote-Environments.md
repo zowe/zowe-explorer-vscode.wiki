@@ -17,4 +17,10 @@ Export `DBUS_SESSION_BUS_ADDRESS` in your `.bashrc` file.
 - `Remote-SSH: Kill Current VS Code Server`
 - `Developer: Reload Window`
 
-_(credits to @zFernand0 in [#2430](https://github.com/zowe/vscode-extension-for-zowe/issues/2430))_
+### Using Zowe Explorer in remote environments with multiple VSCode windows 
+
+When using Zowe Explorer on more than one window, you might encounter the error above. If so, follow the steps to [Unlock the keyring manually](https://docs.zowe.org/stable/user-guide/cli-configure-scs-on-headless-linux-os/#unlocking-the-keyring-manually) and then reload the window. Here is a summary of the steps to follow:
+- Open an integrated terminal on the VSCode windows with the error (``` Ctrl + ` ```)
+- Run the `echo root | gnome-keyring-daemon -r --unlock --components=secrets`
+- Open the command palette (`Ctrl + Shift + P`)
+- Issue the `> Developer: Reload Window` command.
