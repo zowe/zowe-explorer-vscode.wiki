@@ -83,6 +83,8 @@
 
 ## [Improve error handling](https://github.com/zowe/vscode-extension-for-zowe/issues/1982)
 
+*COMPLETED*
+
 - *What problem are you solving?*
   - Users would like error messages returned to be relevant to the error encountered and describe the issue clearly.
 - *What are you doing to solve it?*
