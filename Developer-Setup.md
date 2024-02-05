@@ -207,6 +207,52 @@ All localized strings must be string literals, you cannot include variables or u
 
 3. You should receive a response within 3 business days and be added to the Zanata Zowe VS Code Extension project. Click [here](http://docs.zanata.org/en/release/user-guide/translator-guide/) for more information about how to use Zanata to translate.
 
+## Localization (v3/next)
+
+All localized strings must be string literals, you can include variables by using `{0}`, `{1}`, etc, and defining the variables later
+
+### Adding a New Language
+
+1. Navigate to the l10n folder found in `/packages/zowe-explorer`.
+
+1. In the folder create a file named `package.nls.<my-language>.json`.
+
+1. In this file you can define translated versions of the original `package.nls.json` file to the language you wish to contribute.
+
+For more information about l10n and contributing visit this readme: https://github.com/microsoft/vscode-l10n/tree/main?tab=readme-ov-file#packagenlsjson
+
+### Adding Strings
+
+1. Create a new key for your string. Existing keys follow the convention of including the functions/properties the string is nested in and a short one/two word description of the string.
+
+2. There are two places to localize strings: in the package.json file and in the typescript files in the src directory.
+
+   - If you want to add a new string to the package.json file, replace the string with your key enclosed by the percent sign as such \% **key** \% i.e. `"This is a string"` becomes `"%exampleProperty.exDescription%"`. Then go to the package.nls.json file found in the root directory of the repository and include your newly created key and string inside as a json key/value pair.
+
+   - There is [different ways to localize l10n](https://code.visualstudio.com/api/references/vscode-api#l10n) in a TypeScript file, but this could be one of the methods for localizing:
+
+       ```Typescript
+           vscode.l10n.t({
+                message: `My {0} localized string`,
+                args: ["First"],
+                comments: ["The amount of times a string was localized"]
+           });
+       ```
+
+3. After adding/updating/removing any string, run `pnpm --filter vscode-extension-for-zowe vscode:prepublish`. This will update the sample directory under the l10n folder with the newly added strings. Upload these files to Zanata or email a maintainer to do so.
+
+### How to Donate Translations
+
+1. Click [here](https://translate.zanata.org/?dswid=8786) and follow instructions under the Sign Up heading to sign up to Zanata.
+
+2. Send an email to one of the maintainers with the email heading as ZANATA TRANSLATOR REQUEST and include the following information in the body of the email.
+
+   1. Zanata username
+   2. Language(s) you wish to translate
+   3. Affiliation with Zowe
+
+3. You should receive a response within 3 business days and be added to the Zanata Zowe VS Code Extension project. Click [here](http://docs.zanata.org/en/release/user-guide/translator-guide/) for more information about how to use Zanata to translate.
+
 ## Packaging
 
 Run this command to create packages in the "dist" directory: `yarn package`
