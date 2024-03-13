@@ -24,13 +24,14 @@ The following steps describe how to configure Zowe Explorer to use Zowe profiles
      await keytarApi.activateKeytar(imperative.CredentialManagerFactory.initialized, EnvironmentManager.isTheia());
    }
    ```
+
 3. Setup the required Node binaries so that the Zowe Secrets SDK can interact with secure credentials. Follow the webpacking/bundling instructions found [here](https://github.com/zowe/zowe-cli/blob/master/packages/secrets/src/keyring/EXTENDERS.md#webpackingbundling-alongside-your-project).
 </details>
 
 <details>
 <summary>V2 instructions</summary>
 
-If you are using Zowe Explorer API, we recommend using the `ProfilesCache` class to access profiles. Setup the required Node binaries so that the Zowe Secrets SDK can interact with secure credentials. Follow the webpacking/bundling instructions found [here](https://github.com/zowe/zowe-cli/blob/master/packages/secrets/src/keyring/EXTENDERS.md#webpackingbundling-alongside-your-project). 
+If you are using Zowe Explorer API, we recommend using the `ProfilesCache` class to access profiles. If you are using Webpack or another bundler, you must setup the required Node binaries so that the Zowe Secrets SDK can interact with secure credentials. Follow the webpacking/bundling instructions found [here](https://github.com/zowe/zowe-cli/blob/master/packages/secrets/src/keyring/EXTENDERS.md#webpackingbundling-alongside-your-project). 
 
 This class handles the import procedure for the Secrets SDK, so as long as the Secret SDK binaries are accessible, your extension is ready to use secure credentials.
 
@@ -39,20 +40,22 @@ This class handles the import procedure for the Secrets SDK, so as long as the S
 However, if your extension does not use Zowe Explorer API, please follow these instructions:
 
 1. Construct a `ProfileInfo` instance from Imperative, setting the Secrets SDK as the default credential manager using the `credMgrOverride` option:
-```typescript
-const profileInfo = new imperative.ProfileInfo("zowe", {
-    credMgrOverride: imperative.ProfileCredentials.defaultCredMgrWithKeytar(requireSecretsSdk)
-});
-```
+    ```typescript
+    const profileInfo = new imperative.ProfileInfo("zowe", {
+        credMgrOverride: imperative.ProfileCredentials.defaultCredMgrWithKeytar(requireSecretsSdk)
+    });
+    ```
 
 2. Define the `requireSecretsSdk` function (from the above snippet) that will provide the Secrets SDK module to `ProfileInfo`:
-```typescript
-function requireSecretsSdk(): NodeModule {
-    require("@zowe/secrets-for-zowe-sdk");
-}
-```
+    ```typescript
+    function requireSecretsSdk(): NodeModule {
+        require("@zowe/secrets-for-zowe-sdk");
+    }
+   ```
 
-If you are using Webpack or another bundler, be sure to use the native `require` module from Node.js and _not_ `__webpack_require__` to import the Secrets SDK. Webpack users can use `__non_webpack_require__` as Webpack replaces the standard `require` function.
+    **If you are using Webpack or another bundler**: be sure to use the native `require` module from Node.js and _not_ `__webpack_require__` to import the Secrets SDK. Webpack users can use `__non_webpack_require__` as Webpack replaces the standard `require` function. Then, proceed to step 3.
+
+    If you are not using a bundler, you can stop here.
 
 3. Setup the required Node binaries so that the Zowe Secrets SDK can interact with secure credentials. Follow the webpacking/bundling instructions found [here](https://github.com/zowe/zowe-cli/blob/master/packages/secrets/src/keyring/EXTENDERS.md#webpackingbundling-alongside-your-project).
 
