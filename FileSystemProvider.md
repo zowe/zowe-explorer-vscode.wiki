@@ -4,13 +4,11 @@
 <summary><b>Table of Contents</b></summary>
 
 - [File paths vs. URIs](#file-paths-vs-uris)
-  - Relation to tree nodes
-- Operations
-  - Creating directories
-  - Copy/paste
-  - Reading and writing files
-  - Rename
-  - Delete
+  - [Coupling with tree nodes](#coupling-with-tree-nodes)
+- [Operations for Extenders](#operations-for-extenders)
+  - [Get entries of a USS folder, PDS or Job](#get-entries-of-a-uss-folder-pds-or-job)
+  - [Retrieve contents for resources](#retrieve-contents-for-resources)
+  - [Get statistics of a resource](#get-statistics-of-a-resource)
 
 </details>
 
@@ -18,12 +16,16 @@
 
 In v3 of Zowe Explorer, we have made an architectural shift from using temporary, on-disk files to using the `FileSystemProvider` interface provided by VS Code. Starting with v3, the three "core" tree views in Zowe Explorer will use implementations of the `FileSystemProvider` to encapsulate remote operations (reading/writing, renaming, deleting, etc.):
 
-- Data Sets
-- Jobs
-- Unix System Services (USS)
+| Tree view | FileSystemProvider implementation |
+| -------------------------- | ----------------------------- |
+| Data Sets                  | `DatasetFSProvider`           |
+| Jobs                       | `JobsFSProvider`              |
+| Unix System Services (USS) | `UssFSProvider`               |
 
-We have also exposed a `BaseProvider` class in Zowe Explorer API to help extenders create their own `FileSystemProvider` implementations if needed.
+We will no longer write files to the temporary, on-disk directory that was created for previous versions. 
 
+We have also exposed a `BaseProvider` class in Zowe Explorer API to help extenders create their own `FileSystemProvider` implementations if needed.  
+However, the implementations above are not directly accessible through Zowe Explorer API. Extenders should use the `vscode.workspace.fs` façade to access information instead.
 
 ## File paths vs. URIs
 
@@ -83,3 +85,33 @@ Extenders can leverage the `buildUniqueSpoolName` function in Zowe Explorer API 
 The **`Job ID`** segment [matches the `jobid` parameter on the `IJobFile` object](https://docs.zowe.org/stable/typedoc/interfaces/_zowe_zos_jobs_for_zowe_sdk.ijobfile#jobid).
 
 </details>
+
+### Coupling with tree nodes
+
+When instantiating a VS Code `TreeItem`, each item can be paired with a `resourceUri` to establish a relationship between the URI and the tree node.
+We recommend that extenders pair their URIs alongside their tree nodes so the resource is easily accessible and so that updates to the URI are reflected in the tree view (such as when a URI is deleted from a provider).
+
+## Operations for Extenders
+
+Please note that all of these operations assume that the given resource URI exists in the FileSystemProvider.
+If the resource does not exist, an exception may be thrown - these should be caught and handled by your extension as needed.
+
+### Get statistics of a resource
+
+To retrieve statistics for a resource URI, use the `vscode.workspace.fs.stat` function.
+- Returns a `FileStat` object containing metadata about the URI, such as its type, size, and timestamps.
+  - For USS files and Data Sets, this also contains e-tag and encoding information
+  - For Jobs, this contains the `IJob` or `IJobFile` object depending on the resource (job or spool)
+
+### Get entries of a USS folder, PDS or Job
+
+To list the contents of a USS directory, PDS, or job specified by a given URI, use the `vscode.workspace.fs.readDirectory` function.
+- Returns an array of tuples, where each tuple represents a child entry in the directory.
+- For Jobs, use this to return a list of spool files under a given job URI
+- For USS files, use this to a list of files and folders at the given path.
+- For Data Sets, use this to get the members for a given PDS.
+
+### Retrieve contents for resources
+
+To read the contents of a spool file, data set or USS file, use the `vscode.workspace.fs.readFile` function.
+- Returns a `Uint8Array` with the contents of the resource.
