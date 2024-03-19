@@ -16,7 +16,7 @@
 
 ---
 
-In v3 of Zowe Explorer, we have made an architectural shift to the `FileSystemProvider` interface provided by VS Code. Starting with v3, the three "core" tree views in Zowe Explorer will use implementations of the `FileSystemProvider` to encapsulate remote operations (reading/writing, renaming, deleting, etc.):
+In v3 of Zowe Explorer, we have made an architectural shift from using temporary, on-disk files to using the `FileSystemProvider` interface provided by VS Code. Starting with v3, the three "core" tree views in Zowe Explorer will use implementations of the `FileSystemProvider` to encapsulate remote operations (reading/writing, renaming, deleting, etc.):
 
 - Data Sets
 - Jobs
