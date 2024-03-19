@@ -6,9 +6,9 @@
 - [File paths vs. URIs](#file-paths-vs-uris)
   - [Coupling with tree nodes](#coupling-with-tree-nodes)
 - [Operations for Extenders](#operations-for-extenders)
-  - [Get entries of a USS folder, PDS or Job](#get-entries-of-a-uss-folder-pds-or-job)
-  - [Retrieve contents for resources](#retrieve-contents-for-resources)
-  - [Get statistics of a resource](#get-statistics-of-a-resource)
+  - [Get contents of a USS file, Data Set or spool file](#get-contents-of-a-uss-file-data-set-or-spool-file)
+  - [Get entries of a USS folder, PDS or job](#get-entries-of-a-uss-folder-pds-or-job)
+  - [Get resource statistics](#get-resource-statistics)
 
 </details>
 
@@ -96,22 +96,22 @@ We recommend that extenders pair their URIs alongside their tree nodes so the re
 Please note that all of these operations assume that the given resource URI exists in the FileSystemProvider.
 If the resource does not exist, an exception may be thrown - these should be caught and handled by your extension as needed.
 
-### Get statistics of a resource
-
-To retrieve statistics for a resource URI, use the `vscode.workspace.fs.stat` function.
-- Returns a `FileStat` object containing metadata about the URI, such as its type, size, and timestamps.
-- For USS files and Data Sets, this also contains e-tag and encoding information
-- For Jobs, this contains the `IJob` or `IJobFile` object depending on the resource (job or spool)
-
-### Get entries of a USS folder, PDS or Job
-
-To list the contents of a USS directory, PDS, or job specified by a given URI, use the `vscode.workspace.fs.readDirectory` function.
-- Returns an array of tuples, where each tuple represents a child entry in the directory.
-- For Jobs, use this to return a list of spool files under a given job URI
-- For USS files, use this to a list of files and folders at the given path.
-- For Data Sets, use this to get the members for a given PDS.
-
-### Retrieve contents for resources
+### Get contents of a USS file, Data Set or spool file
 
 To read the contents of a spool file, data set or USS file, use the `vscode.workspace.fs.readFile` function.
-- Returns a `Uint8Array` with the contents of the resource.
+- Returns a `Uint8Array` with the contents of the resource
+
+### Get entries of a USS folder, PDS or job
+
+To list the contents of a USS directory, PDS, or job specified by a given URI, use the `vscode.workspace.fs.readDirectory` function.
+- Returns an array of tuples, where each tuple represents a child entry in the directory
+- For jobs, use this to return a list of spool files under a given job URI
+- For USS files, use this to a list of files and folders at the given path
+- For Data Sets, use this to get the members for a given PDS
+
+### Get resource statistics
+
+To retrieve statistics for any resource URI, use the `vscode.workspace.fs.stat` function.
+- Returns a `FileStat` object containing metadata about the URI, such as its type, size, and timestamps
+- For USS files and Data Sets, this also contains e-tag and encoding information
+- For jobs, this contains the `IJob` or `IJobFile` object depending on the resource (job or spool)
