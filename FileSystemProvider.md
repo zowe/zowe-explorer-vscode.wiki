@@ -100,8 +100,8 @@ If the resource does not exist, an exception may be thrown - these should be cau
 
 To retrieve statistics for a resource URI, use the `vscode.workspace.fs.stat` function.
 - Returns a `FileStat` object containing metadata about the URI, such as its type, size, and timestamps.
-  - For USS files and Data Sets, this also contains e-tag and encoding information
-  - For Jobs, this contains the `IJob` or `IJobFile` object depending on the resource (job or spool)
+- For USS files and Data Sets, this also contains e-tag and encoding information
+- For Jobs, this contains the `IJob` or `IJobFile` object depending on the resource (job or spool)
 
 ### Get entries of a USS folder, PDS or Job
 
