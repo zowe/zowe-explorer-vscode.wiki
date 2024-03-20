@@ -22,7 +22,7 @@ In v3 of Zowe Explorer, we have made an architectural shift from using temporary
 | Jobs                       | `JobsFSProvider`              |
 | Unix System Services (USS) | `UssFSProvider`               |
 
-We will no longer write files to the temporary, on-disk directory that was created for previous versions. 
+We will no longer write files to the temporary, on-disk directory that was created for previous versions. **All data is now managed in-memory.**
 
 We have also exposed a `BaseProvider` class in Zowe Explorer API to help extenders create their own `FileSystemProvider` implementations if needed.  
 However, the implementations above are not directly accessible through Zowe Explorer API. Extenders should use the `vscode.workspace.fs` façade to access information instead.
