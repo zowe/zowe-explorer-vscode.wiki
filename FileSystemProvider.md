@@ -6,8 +6,8 @@
 - [File paths vs. URIs](#file-paths-vs-uris)
   - [Coupling with tree nodes](#coupling-with-tree-nodes)
 - [Operations for Extenders](#operations-for-extenders)
-  - [Get contents of a USS file, Data Set or spool file](#get-contents-of-a-uss-file-data-set-or-spool-file)
-  - [Get entries of a USS folder, PDS or job](#get-entries-of-a-uss-folder-pds-or-job)
+  - [Get contents of a USS file, Data Set, or spool file](#get-contents-of-a-uss-file-data-set-or-spool-file)
+  - [Get entries of a USS folder, PDS, or job](#get-entries-of-a-uss-folder-pds-or-job)
   - [Get resource statistics](#get-resource-statistics)
 
 </details>
@@ -22,14 +22,14 @@ In v3 of Zowe Explorer, we have made an architectural shift from using temporary
 | Jobs                       | `JobsFSProvider`              |
 | Unix System Services (USS) | `UssFSProvider`               |
 
-We will no longer write files to the temporary, on-disk directory that was created for previous versions. **All data is now managed in-memory.**
+We will no longer write files to the temporary, on-disk directory used in previous versions. **All data is now managed in memory.**
 
 We have also exposed a `BaseProvider` class in Zowe Explorer API to help extenders create their own `FileSystemProvider` implementations if needed.  
 However, the implementations above are not directly accessible through Zowe Explorer API. Extenders should use the `vscode.workspace.fs` façade to access information instead.
 
 ## File paths vs. URIs
 
-The `FileSystemProvider` interface largely operates on the concept of [resource URIs](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier). Our FileSystemProvider implementations leverage these URIs to build a path structure for the providers to operate. Note that each segment is important when building correct URIs for Zowe Explorer resources.
+The `FileSystemProvider` interface largely operates on the concept of [resource URIs](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier). Our FileSystemProvider implementations leverage these URIs to build a path structure for the providers to operate. Each segment is important when building correct URIs for Zowe Explorer resources.
 
 All core resource URIs for Zowe Explorer use this general structure:
 
@@ -37,7 +37,7 @@ All core resource URIs for Zowe Explorer use this general structure:
 zowe-*:/<Profile Name (LPAR)>/<Resource Path>
 ```
 
-Where `zowe-*` is a scheme that starts with the `zowe-` prefix. The core schemes are exposed in Zowe Explorer API as the `ZoweScheme` enum and are defined as the following:
+`zowe-*` refers to a scheme with the `zowe-` prefix. The core schemes are exposed in Zowe Explorer API as the `ZoweScheme` enum and are defined as the following:
 
 - Data Sets: `zowe-ds`
 - Jobs: `zowe-jobs`
@@ -70,7 +70,7 @@ A file at path `/u/users/fruit/apple.txt` on the `food.zosmf` LPAR would look li
 zowe-uss:/food.zosmf/u/users/fruit/apple.txt
 ```
 
-It's parent folder, `/u/users/fruit/` would look like this:
+Its parent folder `/u/users/fruit/` would look like this:
 
 ```
 zowe-uss:/food.zosmf/u/users/fruit/
@@ -89,19 +89,21 @@ The **`Job ID`** segment [matches the `jobid` parameter on the `IJobFile` object
 ### Coupling with tree nodes
 
 When instantiating a VS Code `TreeItem`, each item can be paired with a `resourceUri` to establish a relationship between the URI and the tree node.
-We recommend that extenders pair their URIs alongside their tree nodes so the resource is easily accessible and so that updates to the URI are reflected in the tree view (such as when a URI is deleted from a provider).
+We recommend that extenders pair their URIs alongside their tree nodes to establish a connection between the node and the resource, and to allow URI changes to propagate to the item in the tree view (such as when a URI is deleted from a provider).
+
+With Zowe Explorer core resources, the URIs are generated and added to the FileSystemProvider as the user interacts with the tree view. However, extenders can create empty files and folders in the provider using `writeFile` and `createDirectory` as needed.
 
 ## Operations for Extenders
 
-Please note that all of these operations assume that the given resource URI exists in the FileSystemProvider.
+Please note: These operations assume that the given resource URI exists in the FileSystemProvider.
 If the resource does not exist, an exception may be thrown - these should be caught and handled by your extension as needed.
 
-### Get contents of a USS file, Data Set or spool file
+### Get contents of a USS file, Data Set, or spool file
 
-To read the contents of a spool file, data set or USS file, use the `vscode.workspace.fs.readFile` function.
+To read the contents of a spool file, data set, or USS file, use the `vscode.workspace.fs.readFile` function.
 - Returns a `Uint8Array` with the contents of the resource
 
-### Get entries of a USS folder, PDS or job
+### Get entries of a USS folder, PDS, or job
 
 To list the contents of a USS directory, PDS, or job specified by a given URI, use the `vscode.workspace.fs.readDirectory` function.
 - Returns an array of tuples, where each tuple represents a child entry in the directory
