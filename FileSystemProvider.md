@@ -29,7 +29,7 @@ However, the implementations above are not directly accessible through Zowe Expl
 
 ## File paths vs. URIs
 
-The `FileSystemProvider` interface largely operates on the concept of [resource URIs](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier). Our FileSystemProvider implementations leverage these URIs to build a path structure for the providers to operate. Each segment is important when building correct URIs for Zowe Explorer resources.
+The `FileSystemProvider` interface largely operates on the concept of [resource URIs](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier). Our FileSystemProvider implementations handle all data in memory and the temporary files used in previous versions of Zowe Explorer will no longer exist. Instead, our implementations leverage Zowe-specific resource URIs to build a path structure in memory. Each segment is important when building a correct URI for a Zowe Explorer resource.
 
 All core resource URIs for Zowe Explorer use this general structure:
 
