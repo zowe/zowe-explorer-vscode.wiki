@@ -72,6 +72,8 @@
 
 ## [Add more functionality to the Jobs tree view](https://github.com/zowe/vscode-extension-for-zowe/issues/1597)
 
+*COMPLETED*
+
 - *What problem are you solving?*
   - Users would like a comparable experience working with JES files, Zowe Explorer doesn't have a lot of functionality in that tree compared to others.
 - *What are you doing to solve it?*
