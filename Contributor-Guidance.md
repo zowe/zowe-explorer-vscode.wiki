@@ -56,3 +56,8 @@ Code migration is still underway to create generic command related methods and s
 - Unit test code coverage. Must maintain +90% currently dropped to 91% using CodeCov may be problematic so before commiting you should check your local unit test coverage matrix. For example the % Lines for the All Files row
 ![image](https://user-images.githubusercontent.com/30794003/77044505-77ea5900-69b7-11ea-9242-c10d6ab824a8.png)
   - We should not rest until all files have >90% lines covered
+
+## References
+
+- [Typescript Coding Standards](https://gist.github.com/anichitiandreea/e1d466022d772ea22db56399a7af576b)
+
