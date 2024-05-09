@@ -12,6 +12,9 @@ Before the release is published, we need to prepare the following:
    ```
 3. Review the release notes in `CHANGELOG.md` for each package and make any updates needed.
 4. Once the changes are done, push the branch to GitHub and open a pull request.
+5. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
+    1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/next/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
+    2. In the POEditor project, select the "Import" tab and upload the JSON file.
 
 **Note:** If you ever need to manually update the version number across all files in your branch, follow the steps in [Manual versioning](#manual-versioning).
 
