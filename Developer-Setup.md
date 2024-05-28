@@ -34,76 +34,47 @@ After you create a VSIX file, install the extension to VSC:
 
 The extension is installed.
 
-## Run System Tests
+## End-to-end Tests (`next` branch)
 
-The following topics describe how to run system tests on the Visual Studio Code extension.
+Set up and execute end-to-end tests for Zowe Explorer.
 
 ### Test Profile Data
 
-In your copy of this repository, create a `testProfileData.ts` file in the `resources` directory. In this file, include the following text with your credentials:
+In order to run the integration tests, you must define a `.env` file in the `packages/zowe-explorer/__tests__/__e2e__` folder with environment variables specifying profile information, credentials and the items to test with. Refer to the contents in `.env.example` for all environment variables that must be defined:
 
-```typescript
-import { IProfile } from "@zowe/imperative";
+```yaml
+# Path to the Zowe home folder where configurations are stored (relative to current directory)
+ZOWE_TEST_DIR=".zowe"
 
-export const profile: IProfile = {
-  type: "zosmf",
-  host: "",
-  port: 0,
-  user: "",
-  pass: "",
-  rejectUnauthorized: false,
-  name: "", // @NOTE: This profile name must match an existing zowe profile in the ~/.zowe/profiles/zosmf folder
-};
+# Profile variables
+ZE_TEST_PROFILE_NAME="<profileName>" # The name of the profile in your Zowe config to use for testing
+ZE_TEST_PROFILE_USER="testUser" # The user to leverage during the e2e tests
 
-export const normalPattern = "";
-export const orPattern = "";
+# USS variables
+ZE_TEST_USS_FILTER="/u/users/testUser" # The filter to apply when searching on a USS profile*
+ZE_TEST_USS_DIR="test" # The USS directory to use for edit and list testing - should be relative to USS filter*
+ZE_TEST_USS_FILE="testFile.txt" # The USS file to edit and save with, relative to USS dir*
+
+# Data Set variables
+ZE_TEST_DS_FILTER="TESTUSER.*" # The filter to apply when searching on a Data Sets profile
+ZE_TEST_PDS="TESTUSER.C" # The PDS to use for edit and list testing - matched by the defined filter*
+ZE_TEST_PDS_MEMBER="TESTC" # The PDS member to use for edit and list testing - relative to the defined PDS*
+ZE_TEST_PS="TESTUSER.TESTPS" # The PS to use for editing - matched by the defined filter*
+
+# * means that the item must exist on the test system for it to be considered valid
 ```
 
-**Note:** You can copy the above example content from `packages/zowe-explorer/resources/testProfileData.example.ts`.
+Once the environment variables are configured in a `.env` file, `cd` into the `packages/zowe-explorer` folder and build the extension using `pnpm build`. After the build process is complete, run the tests using `pnpm test:e2e`.
 
-#### Normal pattern
+### Executing from VS Code
 
-To test the extension, the mainframe data sets under `normalPattern` must match the following structures:
+1. Open the repository folder in VS Code, [build the extension](#build-the-extension), and open the **"Run and Debug"** panel on the left.
 
-- `normalPattern` + ".EXT.PDS"
-  - "MEMBER"
-- `normalPattern` + ".EXT.PS"
-- `normalPattern` + ".EXT.SAMPLE.PDS"
-- `normalPattern` + ".PUBLIC.BIN"
-- `normalPattern` + ".PUBLIC.TCLASSIC"
-  - "NEW"
-- `normalPattern` + ".PUBLIC.TPDS"
-  - "TCHILD1"
-  - "TCHILD2"
-- `normalPattern` + ".PUBLIC.TPS"
+2. Expand the drop-down at the top of the panel, select **"End-to-end Tests,"** and then click the **"Play" ▶** button.
 
-#### Or pattern
+The tests run and the output goes to your VS Code debug console. JUnit reporter logs are also available in the `packages/zowe-explorer/results` folder.
 
-There is no required structure for the mainframe data sets under `orPattern`.
-
-#### Prerequisites
-
-To run the system tests, ensure that you have `ts-node` insalled globally by running the following command:
-
-`npm install -g ts-node`
-
-### Executing from VSC
-
-1. To run the tests, open your copy of the repository in VSC, [build the extension](#build-the-extension), and open the **Debug** panel on the left.
-
-2. From the drop-down next to the green play button, click **Integration Tests Mocha** and click the **Play** button.
-
-The tests run and the output goes to your VSC debug console.
-
-### Profile notes
-
-- As mentioned in the example test properties file, there must be at least one valid zosmf profile corresponding to the name in your properties file.
-
-  **Example:** When your test properties define a profile named `test-vscode-extension`, a corresponding profile should exist in the `.zowe` profiles directory of your `zowe-cli`. The profile definitions **must** be identical to allow your tests to execute properly.
-
-- The tests need at least two profiles to work properly. The second profile does not require valid credentials, however, it must exist on disk.
-
-## Run Zowe Explorer Regression Tests for Theia
+## Run Zowe Explorer Regression Tests for Theia (v2 and below)
 
 Run regression tests to ensure that the latest release of Zowe Explorer is compatible with a Theia enviroment.
 
@@ -142,7 +113,7 @@ Set up your Theia workspace for development purposes.
 yarn run test:theia
 ```
 
-The output from the tests appears in your VSCode debug console.
+The output from the tests appears in your VSCode debug console. 
 
 ### Run Tests with Firefox UI Visibility Components
 
