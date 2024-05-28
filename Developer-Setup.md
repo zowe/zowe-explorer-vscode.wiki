@@ -5,31 +5,45 @@ Developers can install the Visual Studio Code Extension for Zowe, which lets use
 ## Contents
 
 - [Install to VSC from source](#install-to-vsc-from-source)
-- [Run System Tests](#run-system-tests)
-- [Run Zowe Explorer Regression Tests for Theia](#run-zowe-explorer-regression-tests-for-theia)
+- [(v3) End-to-end Tests](#end-to-end-tests-next-branch)
+- [Theia Regression Tests](#theia-regression-tests-v2-and-below)
 - [Localization](#localization)
 - [Packaging](#packaging)
 
-## Install to VSC from source
+## Install in VS Code from source
 
-You can build the extension (VSIX file) from this source repository and install it to VSC.
+Build Zowe Explorer as a VSIX file and install it in VS Code.
 
 **Important!** Follow the [instructions for creating testProfileData.ts](#run-system-tests) before performing these steps.
 
-### Build the extension
+### Building the extension
 
 From your local copy of this repository, issue the following commands to create the VSIX package file from source:
 
-1. `yarn install`
-2. `yarn workspace vscode-extension-for-zowe package`
-   This creates a `.vsix` file in your local copy of the project.
+<details>
+<summary>v2 and below</summary>
+<pre>
+yarn install
+yarn workspace vscode-extension-for-zowe package
+</pre>
+</details>
 
-### Install the extension to VSC
+<details>
+<summary>v3</summary>
+<pre>
+pnpm install
+pnpm --filter vscode-extension-for-zowe package
+</pre>
+</details>
 
-After you create a VSIX file, install the extension to VSC:
+After these steps, a `.vsix` file will be created in the `packages/zowe-explorer/dist` folder.
 
-1. Navigate to the Extensions menu in Visual Studio Code and click the **...** menu on the top-left.
-2. Select Install from VSIX and select the `.vsix` file that was created by your `yarn workspace vscode-extension-for-zowe package` command.
+### Installing the extension in VS Code
+
+After you create a VSIX file, install the extension in VS Code:
+
+1. Navigate to the Extensions menu in VS Code and click the **...** menu on the top-left.
+2. Select **"Install from VSIX"** and select the `.vsix` file that was created by the package command.
 3. Restart Visual Studio Code.
 
 The extension is installed.
@@ -74,9 +88,9 @@ Once the environment variables are configured in a `.env` file, `cd` into the `p
 
 The tests run and the output goes to your VS Code debug console. JUnit reporter logs are also available in the `packages/zowe-explorer/results` folder.
 
-## Run Zowe Explorer Regression Tests for Theia (v2 and below)
+## Theia Regression Tests (v2 and below)
 
-Run regression tests to ensure that the latest release of Zowe Explorer is compatible with a Theia enviroment.
+Run regression tests to ensure that the latest release of Zowe Explorer is compatible with the Theia environment.
 
 ### Set up Theia Workspace
 
@@ -90,7 +104,7 @@ Set up your Theia workspace for development purposes.
    - [Google Chrome](https://www.google.com/chrome/)
    - [Mozilla Geckodriver](https://github.com/mozilla/geckodriver/releases/) (and add it to your PATH)
    - [ChromeDriver](https://sites.google.com/chromium.org/driver/) (and add it to your PATH)
-   - Selenium webdriver with `npm i -g selenium-webdriver`
+   - [Selenium WebDriver](https://www.npmjs.com/package/selenium-webdriver) (install as a global package)
 
 2. Build a VSIX file that contains your changes.
 
