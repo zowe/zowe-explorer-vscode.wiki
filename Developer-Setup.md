@@ -6,6 +6,7 @@ Developers can install the Visual Studio Code Extension for Zowe, which lets use
 
 - [Install to VSC from source](#install-to-vsc-from-source)
 - [(v3) End-to-end Tests](#end-to-end-tests-next-branch)
+- [(v3) Behavior-driven Integration Tests](#behavior-driven-integration-tests-next-branch)
 - [Theia Regression Tests](#theia-regression-tests-v2-and-below)
 - [Localization](#localization)
 - [Packaging](#packaging)
@@ -54,7 +55,7 @@ Set up and execute end-to-end tests for Zowe Explorer.
 
 ### Test Profile Data
 
-In order to run the integration tests, you must define a `.env` file in the `packages/zowe-explorer/__tests__/__e2e__` folder with environment variables specifying profile information, credentials and the items to test with. Refer to the contents in `.env.example` for all environment variables that must be defined:
+In order to run the end-to-end tests, you must define a `.env` file in the `packages/zowe-explorer/__tests__/__e2e__` folder with environment variables specifying profile information, credentials and the items to test with. Refer to the contents in `.env.example` for all environment variables that must be defined:
 
 ```yaml
 # Path to the Zowe home folder where configurations are stored (relative to current directory)
@@ -83,8 +84,26 @@ Once the environment variables are configured in a `.env` file, `cd` into the `p
 ### Executing from VS Code
 
 1. Open the repository folder in VS Code, [build the extension](#build-the-extension), and open the **"Run and Debug"** panel on the left.
-
 2. Expand the drop-down at the top of the panel, select **"End-to-end Tests,"** and then click the **"Play" ▶** button.
+
+The tests run and the output goes to your VS Code debug console. JUnit reporter logs are also available in the `packages/zowe-explorer/results` folder.
+
+## Behavior-driven Integration Tests (`next` branch)
+
+Prepare your environment and execute behavior-driven integration tests for Zowe Explorer.
+
+For v3 we have added new integration testing that leverages the UI to verify specific actions. Developers can run these tests to ensure that tree items and commands are still behaving as intended.
+
+### Test Profile Data
+
+In order to run integration tests successfully, ensure that there are at least 3 profiles present in your Zowe config. The profiles do not have to have valid credentials as test credentials will be used when needed, but the hostnames need to be valid connections at the time the tests are run (in order to pass Zowe Explorer profile validation, specifically when issuing TSO/MVS/SSH commands).
+
+In addition, a default profile needs to be specified for the `zosmf` profile type.
+
+### Executing from VS Code
+
+1. Open the repository folder in VS Code, [build the extension](#build-the-extension), and open the **"Run and Debug"** panel on the left.
+2. Expand the drop-down at the top of the panel, select **"Behavior-driven Integration Tests,"** and then click the **"Play" ▶** button.
 
 The tests run and the output goes to your VS Code debug console. JUnit reporter logs are also available in the `packages/zowe-explorer/results` folder.
 
