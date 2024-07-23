@@ -1,6 +1,6 @@
 ## Before release
 
-Before the release is published, perform the following steps:
+Before publishing a release, we must first follow these steps:
 
 1. Create a new branch based off of `main`, that's named after the version to publish. The name should be in this format: `release/X.Y` (e.g. "release/3.0")
 2. Review the release notes in `CHANGELOG.md` for each package and make any updates needed.
