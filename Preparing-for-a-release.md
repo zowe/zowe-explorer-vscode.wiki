@@ -32,7 +32,7 @@ Once v3 becomes the active major version, we can create a `v2-lts` branch that w
 
 The release is automatically published when a pull request is merged that meets the following conditions:
 
-- The PR's base branch is a release branch defined in `.github/release.config.js`. Currently our release branches are `next`, `main` and `v1-lts`.
+- The PR's base branch is a release branch defined in `.github/release.config.js`. Currently our release branches are `next`, `v1-lts`, and all branches prefixed with `release/`.
 - The version number in `lerna.json` is not a snapshot version. If the version ends with "-SNAPSHOT", it will not be published.
 
 The deployment workflow will perform the following steps:
