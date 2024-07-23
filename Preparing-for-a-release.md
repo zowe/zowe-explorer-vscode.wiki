@@ -2,11 +2,11 @@
 
 Before the release is published, we need to prepare the following:
 
-1. Create a new branch based off of `main`, that's named after the version to publish. The name should be in this format: `release/X.Y.Z` (e.g. "release/2.1.0")
+1. Create a new branch based off of `main`, that's named after the version to publish. The name should be in this format: `release/X.Y` (e.g. "release/3.0")
 2. Review the release notes in `CHANGELOG.md` for each package and make any updates needed.
 3. Once the changes are done, push the branch to GitHub.
 4. Make another small branch based off of this one, that removes the `-SNAPSHOT` suffix from the version number.
-5. Push up this branch to GitHub, and create a pull request for this new branch that will merge into the `release/X.Y.Z` branch.
+5. Push up this branch to GitHub, and create a pull request for this new branch that will merge into the `release/X.Y` branch.
     - This pull request will serve as the "release PR"
 6. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/next/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
@@ -15,7 +15,7 @@ Before the release is published, we need to prepare the following:
 
 ### Handling bug fixes
 
-If a bug is spotted during code freeze, we should try to introduce the bug fix into the `main` branch, and then cherry-pick that fix into the release branch.
+If a bug is spotted during code freeze, we should try to introduce the bug fix into the `main` branch, and then cherry-pick that fix into the `release/X.Y` branch.
 
 If there is a reason we need to push a fix directly into the release branch, we can merge that branch back into `main` so that we keep those bug fixes in the codebase. However, we should avoid this approach and prefer merging bug fixes into `main` whenever possible.
 
