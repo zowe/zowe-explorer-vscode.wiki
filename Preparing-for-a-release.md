@@ -110,4 +110,4 @@ After the release is published, one more step remains. Review the draft GitHub r
 
 - `pre-release` format for publishing follows as version (ie: 2.0.0) followed by `-next.<year><month><day><militaryTime>` for example `2.0.0-next.202204041200`
 - If you ever need to manually generate the vsix and tgz files, run the command `yarn && yarn run package`. They will be generated in `dist` folder.
-- Open VSX and VSC Marketplace Tokens will expire on July 15 2022. Please make sure that these are renewed before doing a release. Contact Fernando Rijo Cedeno or Mark Ackert for more info about renewing tokens
+- Open VSX and VSC Marketplace Tokens will expire on July 15th, 2025. Please make sure that these are renewed before doing a release. Contact Fernando Rijo Cedeno or Mark Ackert for more info about renewing tokens.
