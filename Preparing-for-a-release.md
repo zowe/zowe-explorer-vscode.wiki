@@ -2,19 +2,22 @@
 
 Before the release is published, we need to prepare the following:
 
-1. Create a new branch named after the version to publish. The name should be in this format: `X.Y.Z-release` (e.g. "2.1.0-release")
-2. Edit the `lerna.json` file and change the version number:
-   ```
-   {
-     "version": "2.1.0", <---
-     ...
-   }
-   ```
-3. Review the release notes in `CHANGELOG.md` for each package and make any updates needed.
-4. Once the changes are done, push the branch to GitHub and open a pull request.
-5. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
+1. Create a new branch based off of `main`, that's named after the version to publish. The name should be in this format: `release/X.Y.Z` (e.g. "release/2.1.0")
+2. Review the release notes in `CHANGELOG.md` for each package and make any updates needed.
+3. Once the changes are done, push the branch to GitHub.
+4. Make another small branch based off of this one, that removes the `-SNAPSHOT` suffix from the version number.
+5. Push up this branch to GitHub, and create a pull request for this new branch that will merge into the `release/X.Y.Z` branch.
+    - This pull request will serve as the "release PR"
+6. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/next/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
+7. Once the release is ready to publish, merge this release PR and the new release will be published.
+
+### Handling bug fixes
+
+If a bug is spotted during code freeze, we should try to introduce the bug fix into the `main` branch, and then cherry-pick that fix into the release branch.
+
+If there is a reason we need to push a fix directly into the release branch, we can merge that branch back into `main` so that we keep those bug fixes in the codebase. However, we should avoid this approach and prefer merging bug fixes into `main` whenever possible.
 
 **Note:** If you ever need to manually update the version number across all files in your branch, follow the steps in [Manual versioning](#manual-versioning).
 
@@ -22,8 +25,8 @@ Before the release is published, we need to prepare the following:
 
 The release is automatically published when a pull request is merged that meets the following conditions:
 
-- The PR's base branch is a release branch defined in `.github/release.config.js`. Currently our release branches are `main`, `maintenance`, and `v1-lts`.
-- The version number in `lerna.json` is not a snapshot version. If the version ends with "-SNAPSHOT" it will not be published.
+- The PR's base branch is a release branch defined in `.github/release.config.js`. Currently our release branches are `next`, `main` and `v1-lts`.
+- The version number in `lerna.json` is not a snapshot version. If the version ends with "-SNAPSHOT", it will not be published.
 
 The deployment workflow will perform the following steps:
 
