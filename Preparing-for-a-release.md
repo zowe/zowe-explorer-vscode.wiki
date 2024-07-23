@@ -21,6 +21,13 @@ If there is a reason we need to push a fix directly into the release branch, we 
 
 **Note:** If you ever need to manually update the version number across all files in your branch, follow the steps in [Manual versioning](#manual-versioning).
 
+### Removing stale release branches
+
+To keep release branches from piling up, we can choose keep a number of "previous release branches" to keep in the repository.
+The "last 2 minor versions" of a major release should be sufficient for our case. This could be considered a reference point for where a feature was working properly (or before a bug was introduced).
+
+Once v3 becomes the active major version, we can create a `v2-lts` branch that would serve as a checkpoint for any v2 maintenance releases. We would follow this same release process for the `v2-lts` branch.
+
 ## Release
 
 The release is automatically published when a pull request is merged that meets the following conditions:
