@@ -1,3 +1,6 @@
+> ### 🚨 Support for Theia has been removed in version 3 of Zowe Explorer.<br>These steps may be used for developing and testing Zowe Explorer version 2 in a Theia environment.
+
+
 # Developing for Eclipse Theia
 
 VS Code extensions are not only limited to run inside VS Code, but the editor has become so popular that there are other editors out there now that provide a compatibility API to also consume VS Code extensions. One of the most popular ones is the Web-based [Eclipse Theia](https://theia-ide.org/). Theia is also the default editor for the container-based [Eclipse Che](https://www.eclipse.org/che/) platform as well. Hence, developing Zowe Explorer for not only VS Code, but also Theia will open the project up for an even larger community than VS Code already provides.
