@@ -84,12 +84,12 @@
 
 | What's new | API |
 | ---- | ---- |
-| Issue UNIX commands | `ICommand.issueUnixCommand` |
-| Boolean value used if SSH profile required for issuing UNIX commands with Zowe Explorer | `ICommand.sshProfileRequired` optional |
+| Issue UNIX commands | `MainframeInteraction.ICommand.issueUnixCommand` |
+| Boolean value used if SSH profile required for issuing UNIX commands with Zowe Explorer | `MainframeInteraction.ICommand.sshProfileRequired` optional |
 | Migrate v1 profiles to global team configuration file | `ProfilesCache.convertV1ProfToConfig` |
 | New required API in `MainframeInteraction.IMvs` and `MainframeInteraction.IUss` to upload contents of data sets and USS files to the mainframe | `uploadFromBuffer` |
 | Move USS folders/files from one path to another in `MainframeInteraction.IUss` | `move` |
-| Build spool names for Zowe resource URIs and VS Code editor tabs | `buildUniqueSpoolName` |
+| Build spool names for Zowe Explorer resource URIs and VS Code editor tabs | `buildUniqueSpoolName` |
 | Determine if tree node's resource URI is open in VS Code editor | `isNodeInEditor` |
 
 [Live file](https://github.com/zowe/zowe-explorer-vscode/blob/next/docs/early-access/v3/Extenders.md)
