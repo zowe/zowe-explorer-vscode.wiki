@@ -2,7 +2,7 @@
 
 Before publishing a release, we must first follow these steps:
 
-1. Create a branch based off of `main` to prepare the branch for release. This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
+1. Create a branch based off of `main` to prepare the release. This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
 2. Remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub.
 3. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/next/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
