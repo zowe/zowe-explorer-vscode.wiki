@@ -8,6 +8,9 @@ Before publishing a **minor** release, we must first follow these steps:
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/next/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
 4. Create a PR for this branch to merge into `main`. Once reviewed and approved, the branch can be merged into `main` to kick off the release process. Once the workflows finish, the release will be published.
+5. **As soon as the PR has been merged,** create a branch based off of `main` with the following format: `release/X.Y`
+  - `X` represents the major version number
+  - `Y` represents the minor version number
 
 **For patch releases,** create a branch based off of the `release/X.Y` branch (from the last minor release) instead. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
