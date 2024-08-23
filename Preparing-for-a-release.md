@@ -2,16 +2,14 @@
 
 Before publishing a release, we must first follow these steps:
 
-1. Create a new branch based off of `main`, that's named after the version to publish. The name should be in this format: `release/X.Y` (e.g. "release/3.0")
-2. Review the release notes in `CHANGELOG.md` for each package and make any updates needed.
-3. Once the changes are done, push the branch to GitHub.
-4. Make another small branch based off of this one, that removes the `-SNAPSHOT` suffix from the version number.
-5. Push up this branch to GitHub, and create a pull request for this new branch that will merge into the `release/X.Y` branch.
-    - This pull request will serve as the "release PR"
-6. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
+1. Create a branch based off of `main` to prepare the branch for release. This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
+2. Remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub.
+3. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/next/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
-7. Once the release is ready to publish, merge this release PR and the new release will be published.
+4. Create a PR for this branch to merge into `main`. Once reviewed and approved, the branch can be merged into `main` to kick off the release process. Once the workflows finish, the release will be published.
+
+**For patch releases,** you can create a branch based off of the `release/X.Y` branch from the last minor release. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
 ### Handling bug fixes
 
