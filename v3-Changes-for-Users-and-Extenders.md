@@ -1,6 +1,7 @@
 # Version 3.0.0 Changes Affecting Zowe Explorer Users and Extenders
 
 - [Changes affecting all](#changes-affecting-all)
+- [Changes affecting Users](#changes-affecting-users)
 - [Changes affecting Extenders](#changes-affecting-extenders)
 
 ## Changes affecting all
@@ -13,6 +14,18 @@
 - **Zowe Explorer no longer uses a temporary directory for storing Data Sets and USS files. All settings related to the temporary downloads folder have been removed.** In order to access resources stored by Zowe Explorer v3, refer to the [FileSystemProvider documentation](https://github.com/zowe/zowe-explorer-vscode/wiki/FileSystemProvider) for information on how to build and access resource URIs. Extenders can detect changes to resources using the `onResourceChanged` function in the `ZoweExplorerApiRegister` class.
 - Moved Data Set Templates, formerly in `zowe.ds.history` that has moved to internal storage. With the request to have data set templates shareable via workspace it will now migrate existing to `zowe.ds.templates` when other history items are moved.
 - Deprecated the `getUSSDocumentFilePath` function on the `IZoweTreeNode` interface as Zowe Explorer no longer uses the local file system for storing USS files. **No replacement is planned**; please access data from tree nodes using their [resource URIs](https://github.com/zowe/zowe-explorer-vscode/wiki/FileSystemProvider#operations-for-extenders) instead.
+
+### New support
+
+- Added PEM certificate support as an authentication method for logging into the API ML.
+
+## Changes affecting Users
+
+### New functionality
+
+- Issue Unix commands with Zowe zosmf and ssh profiles working together in Zowe Explorer for VS Code.
+- Compare files in MVS and USS treeviews and across the two treeviews.
+- Option to convert v1 Profiles in use to team configuration file.
 
 ## Changes affecting Extenders
 
@@ -48,6 +61,7 @@
 | Removal of deprecated | `ZoweVsCodeExtension.showVsCodeMessage` | `Gui.showMessage` |
 | Removal of deprecated | `ZoweVsCodeExtension.inputBox` | `Gui.showInputBox` |
 | Removal of deprecated | `ZoweVsCodeExtension.promptCredentials` | `ZoweVsCodeExtension.updateCredentials` |
+| Removed | filesystem class `MemberEntry` | `DsEntry.isMember`: true |
 | Renamed | `NodeInteraction` | `ZoweNodeInteraction` |
 | Renamed | `IUrlValidator` | `IValidationUrl` |
 | Renamed | `IProfileValidation` | `IValidationProfile` |
@@ -63,6 +77,7 @@
 | Renamed | `IPromptCredentialsCommonOptions` | `CommonOptions` |
 | Renamed | `IPromptcredentialsOptions` | `ComplexOptions` |
 | Renamed | `IPromptUserPassOptions` | `UserPassOptions` |
+| Renamed | `BaseProvider._lookup` (depracated) | `BaseProvider.lookup` |
 | Moved and renamed enum to its own class | `NodeAction` | `ZoweTreeNodeActions` |
 | Moved | `getZoweDir`, `getFullPath` | `FileManagement` class |
 | Changed interfaces to be in namespace | `ICommon`, `IMvs`, `IUss`, `IJes`, `ICommand` | under `MainframeInteraction` |
@@ -73,23 +88,60 @@
 | Changed interfaces to be in namespace | `DataSetSortOpts`, `SortDirection`, `DatasetFilterOpts`, `DatasetFilter`, `NodeSort`, `JobSortOpts` | under `Sorting` |
 | Changed interfaces to be in namespace | `CommonApi`, `UssApi`, `MvsApi`, `JesApi`, `CommandApi` | under `ZoweExplorerZosmf` |
 | Changed interfaces to be in namespace | `IPromptCredentialsCommonOptions`, `IPromptCredentialsOptions`, `IPromptUserPassOptions` | under `PromptCredentialsOptions` |
+| Changed in `IZoweTree` | n/a | `openWithEncoding` optional |
+| Changed in `IZoweTree.editSession` | `zoweFileProvider` | removed |
+| Changed in `IZoweTree.addSession` | all parameters optional | requires `AddSessionOpts` object |
 | Changed in `IZoweTreeNode` | `refreshAndReopen` | `reopen` |
 | Changed in `IZoweTreeNode` | `copyUssFile` | `pasteUssTree` |
+| Changed in `IZoweTreeNode` | `stats` | `getStats` & `setStats` |
+| Changed in `IZoweDatasetTreeNode` | `binary` | `getEncoding` & `setEncoding` |
+| Changed in `IZoweDatasetTreeNode` and `IZoweUSSTreeNode` | `encodingMap` | `getEncodingInMap` & `updateEncodingInMap` |
+| Changed in `IZoweUSSTreeNode` | `shortLabel` | `getBaseName` |
+| Changed in `IZoweUSSTreeNode` | `attributes` | `getAttributes` & `setAttributes` |
+| Changed in `IZoweDatasetTreeNode` and `IZoweUSSTreeNode` | `encoding` | `getEncoding` & `setEncoding` |
 | Changed in `ZoweExplorerExtender.initForZowe` | `profileTypeConfigurations: imperative.ICommandProfileTypeConfiguration[]` not required | now a required argument |
-| Changed in `IApiExplorerExtenders.initForZowe` | `profileTypeConfigurations: imperative.ICommandProfileTypeConfiguration[]` not required | now a required argument |
+| Changed in `IApiExplorerExtenders.initForZowe` | `profileTypeConfigurations: imperative.ICommandProfileTypeConfiguration[]` not required | now a required argument and synchronous method |
+| Changed in `MainframeInteraction` | `getStatus` | optional parm `profileType` type string |
 | Changed in `MainframeInteraction.IJes` | `getJobsByParameters` not required | now a required API |
+| Changed in `ProfilesCache.getProfile` | return `undefined` if no profiles | return `[]` if no profiles |
 | Removed v1 profile manipulation APIs | `ProfilesCache.getSchema`, `ProfilesCache.getCliProfileManager`, `ProfilesCache.saveProfile`, `ProfilesCache.deleteProfileOnDisk` | n/a |
+| Changed Return types `IZoweTree.addDsTemplate` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.flipState` | Promise | syncronous |
+| Changed Return types `IZoweTree.setItem` | Promise | syncronous |
+| Changed Return types `IZoweTree.addSearchHistory` | Promise | syncronous |
+| Changed Return types `IZoweTree.deleteSession` | Promise | syncronous |
+| Changed Return types `IZoweTree.addFileHistory` | Promise | syncronous |
+| Changed Return types `IZoweTree.removeFileHistory` | Promise | syncronous |
+| Changed Return types `MainframeInteractions.ICommon.logout` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.addFavorite` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.removeFavorite` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.removeFavProfile` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.ssoLogin` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.ssoLogout` | n/a | `Promise<void>` |
+| Changed Return types `IZoweTree.checkCurrentProfile` | n/a | `Validation.IValidationProfile` or `Promise<Validation.IValidationProfile>` |
+| Changed Return types `IZoweTree.getSearchHistory` | n/a | `string[]` |
+| Changed Return types `IZoweTree.getAllLoadedItems` | n/a | `IZoweTreeNode[]` or `Promise<IZoweTreeNode[]>` |
+| Changed Return types `IZoweTree.getFileHistory` | n/a | `string[]` |
+| Changed Return types `IZoweTree.createFilterString` | n/a | `string` |
+| Changed Return types `IZoweTreeNode.rename` | n/a | `Promise<IZosFilesResponse>` |
+| Changed Return types `ZoweVsCodeExtension.logoutWithBaseProfile` | `void` | `boolean` |
+| Depracated | `IZoweTree.openFiles` | open files are tracked by the `FileSystemProvider` |
+| Depracated | `IZoweTreeNode.getUSSDocumentFilePath` | No replacement is planned; please access data from tree nodes using their resource URIs instead |
 
 ### New APIs
 
 | What's new | API |
 | ---- | ---- |
-| Issue UNIX commands | `MainframeInteraction.ICommand.issueUnixCommand` |
-| Boolean value used if SSH profile required for issuing UNIX commands with Zowe Explorer | `MainframeInteraction.ICommand.sshProfileRequired` optional |
+| Issue UNIX commands | `ICommand.issueUnixCommand` |
+| Boolean value used if SSH profile required for issuing UNIX commands with Zowe Explorer | `ICommand.sshProfileRequired` optional |
 | Migrate v1 profiles to global team configuration file | `ProfilesCache.convertV1ProfToConfig` |
 | New required API in `MainframeInteraction.IMvs` and `MainframeInteraction.IUss` to upload contents of data sets and USS files to the mainframe | `uploadFromBuffer` |
 | Move USS folders/files from one path to another in `MainframeInteraction.IUss` | `move` |
-| Build spool names for Zowe Explorer resource URIs and VS Code editor tabs | `buildUniqueSpoolName` |
+| Build spool names for Zowe resource URIs and VS Code editor tabs | `buildUniqueSpoolName` |
 | Determine if tree node's resource URI is open in VS Code editor | `isNodeInEditor` |
+| Added VS Code event to notify OS vault credential updates made | `IRegisterClient.onVaultUpdate` |
+| Added VS Code event to notify PC's credential manager updates made | `IRegisterClient.onCredMgrsUpdate` |
+| Added support for building, exposing and displaying table views within Zowe Explorer | `TableBuilder` & `TableMediator` |
+| store SSO token in parent profile when nested profiles are in use | `ZoweVsCodeExtension.loginWithBaseProfile` & `ZoweVsCodeExtension.logoutWithBaseProfile` |
 
 [Live file](https://github.com/zowe/zowe-explorer-vscode/blob/next/docs/early-access/v3/Extenders.md)
