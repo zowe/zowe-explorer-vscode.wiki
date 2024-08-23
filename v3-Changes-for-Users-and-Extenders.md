@@ -23,15 +23,15 @@
 
 ### New functionality
 
-- Issue Unix commands with Zowe zosmf and ssh profiles working together in Zowe Explorer for VS Code.
+- Added support to issue Unix commands with Zowe zosmf and ssh profiles working together in Zowe Explorer for VS Code.
 - Added support to compare files in the MVS and USS treeviews and across the two treeviews.
 - Added option to convert v1 Profiles in use to team configuration file.
 - Added support for `consoleName` property in z/OSMF profiles when issuing MVS commands.
-- Updated default base profile naming scheme in newly generated configuration files to prevent name and property conflicts between Global and Project profiles.
 - Added support for logging in to multiple API ML instances per team config file.
 - Added remote lookup functionality for Data Sets and USS, allowing Zowe Explorer to locate and resolve mainframe resources on demand.
 - Added change detection in the Data Sets and USS filesystems, so that changes on the mainframe will be reflected in opened editors for Data Sets and USS files.
 - Added a "Show as Table" option for profile nodes in the Jobs tree, displaying lists of jobs in a tabular view. Jobs can be filtered and sorted within this view, and users can select jobs to cancel, delete or download.
+- Updated default base profile naming scheme in newly generated configuration files to prevent name and property conflicts between Global and Project profiles.
 
 ## Changes affecting Extenders
 
