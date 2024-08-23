@@ -15,10 +15,6 @@
 - Moved Data Set Templates, formerly in `zowe.ds.history` that has moved to internal storage. With the request to have data set templates shareable via workspace it will now migrate existing to `zowe.ds.templates` when other history items are moved.
 - Deprecated the `getUSSDocumentFilePath` function on the `IZoweTreeNode` interface as Zowe Explorer no longer uses the local file system for storing USS files. **No replacement is planned**; please access data from tree nodes using their [resource URIs](https://github.com/zowe/zowe-explorer-vscode/wiki/FileSystemProvider#operations-for-extenders) instead.
 
-### New support
-
-- Added PEM certificate support as an authentication method for logging into the API ML.
-
 ## Changes affecting Users
 
 ### New functionality
@@ -27,6 +23,7 @@
 - Added support to compare files in the MVS and USS treeviews and across the two treeviews.
 - Added option to convert v1 Profiles in use to team configuration file.
 - Added support for `consoleName` property in z/OSMF profiles when issuing MVS commands.
+- Added PEM certificate support as an authentication method for logging into the API ML.
 - Added support for logging in to multiple API ML instances per team config file.
 - Added remote lookup functionality for Data Sets and USS, allowing Zowe Explorer to locate and resolve mainframe resources on demand.
 - Added change detection in the Data Sets and USS filesystems, so that changes on the mainframe will be reflected in opened editors for Data Sets and USS files.
