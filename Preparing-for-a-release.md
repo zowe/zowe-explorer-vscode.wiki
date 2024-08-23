@@ -1,6 +1,6 @@
 ## Before release
 
-Before publishing a release, we must first follow these steps:
+Before publishing a **minor** release, we must first follow these steps:
 
 1. Create a branch based off of `main` to prepare the release. This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
 2. Remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub.
@@ -9,7 +9,7 @@ Before publishing a release, we must first follow these steps:
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
 4. Create a PR for this branch to merge into `main`. Once reviewed and approved, the branch can be merged into `main` to kick off the release process. Once the workflows finish, the release will be published.
 
-**For patch releases,** create a branch based off of the `release/X.Y` branch (from the last minor release) instead. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those changes and patch notes.
+**For patch releases,** create a branch based off of the `release/X.Y` branch (from the last minor release) instead. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
 ### Handling bug fixes
 
