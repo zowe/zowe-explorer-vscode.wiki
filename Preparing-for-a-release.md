@@ -9,7 +9,7 @@ Before publishing a release, we must first follow these steps:
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
 4. Create a PR for this branch to merge into `main`. Once reviewed and approved, the branch can be merged into `main` to kick off the release process. Once the workflows finish, the release will be published.
 
-**For patch releases,** you can create a branch based off of the `release/X.Y` branch from the last minor release. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
+**For patch releases,** create a branch based off of the `release/X.Y` branch (from the last minor release) instead. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
 ### Handling bug fixes
 
