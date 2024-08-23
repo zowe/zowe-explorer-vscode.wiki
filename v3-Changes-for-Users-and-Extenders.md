@@ -72,7 +72,7 @@
 | Changed interfaces to be in namespace | `IZoweNodeType`, `IZoweUSSNodeType`, `ZoweNodeInteraction`, `IApiRegisterClient`, `WebviewUris`, `FileAttributes`, `PollRequest`, `DatasetStats`, `KeytarModule`, `DataSetAllocTemplate`, `Appender`, `LogJsConfig` | under `Types` |
 | Changed interfaces to be in namespace | `DataSetSortOpts`, `SortDirection`, `DatasetFilterOpts`, `DatasetFilter`, `NodeSort`, `JobSortOpts` | under `Sorting` |
 | Changed interfaces to be in namespace | `CommonApi`, `UssApi`, `MvsApi`, `JesApi`, `CommandApi` | under `ZoweExplorerZosmf` |
-| Changed interfaces to be in namespace | `IPromptCredentialsCommonOptions`, `IPromptCredentialsOptions`, `IPromptUserPassOptions` | `PromptCredentialsOptions` |
+| Changed interfaces to be in namespace | `IPromptCredentialsCommonOptions`, `IPromptCredentialsOptions`, `IPromptUserPassOptions` | under `PromptCredentialsOptions` |
 | Changed in `IZoweTreeNode` | `refreshAndReopen` | `reopen` |
 | Changed in `IZoweTreeNode` | `copyUssFile` | `pasteUssTree` |
 | Changed in `ZoweExplorerExtender.initForZowe` | `profileTypeConfigurations: imperative.ICommandProfileTypeConfiguration[]` not required | now a required argument |
