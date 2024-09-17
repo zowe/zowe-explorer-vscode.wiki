@@ -86,6 +86,14 @@ The **`Job ID`** segment [matches the `jobid` parameter on the `IJobFile` object
 
 </details>
 
+### Fetching a resource on-demand
+
+Zowe Explorer will create entries in the file system as needed to represent mainframe resources. This means that URIs by default will not be fetched unless explicitly specified as part of the request. In order to fetch a Data Set or USS file on-demand, add the `fetch=true` query parameter to the resource URI to perform a remote lookup of the resource:
+```
+// When this URI is opened, Zowe Explorer will attempt to fetch the MEM member in the EXAMPLE.PART PDS if it does not already exist.
+zowe-ds:/lpar.zosmf/EXAMPLE.PART/MEM?fetch=true
+```
+
 ### Coupling with tree nodes
 
 When instantiating a VS Code `TreeItem`, each item can be paired with a `resourceUri` to establish a relationship between the URI and the tree node.
