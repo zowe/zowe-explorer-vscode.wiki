@@ -88,7 +88,7 @@ The **`Job ID`** segment [matches the `jobid` parameter on the `IJobFile` object
 
 ### Fetching a resource on-demand
 
-Zowe Explorer will create entries in the file system as needed to represent mainframe resources. This means that URIs by default will not be fetched unless explicitly specified as part of the request. In order to fetch a Data Set or USS file on-demand, you can call the `vscode.workspace.fs.stat` function with a Zowe URI containing the `fetch=true` query parameter. Zowe Explorer will attempt to lookup the resource URI, and will return a valid entry if it exists on the remote system:
+Zowe Explorer will create entries in the file system as needed to represent mainframe resources. This means that URIs by default will not be fetched unless explicitly specified. In order to fetch a Data Set or USS file on-demand, you can call the `vscode.workspace.fs.stat` function with a Zowe URI containing the `fetch=true` query parameter. Zowe Explorer will attempt to lookup the resource URI, and will return a valid entry if it exists on the remote system:
 ```typescript
 // When this URI is opened, Zowe Explorer will attempt to fetch the MEM member in the EXAMPLE.PART PDS if it does not already exist.
 let pdsMemberUri = vscode.Uri.from("zowe-ds:/lpar.zosmf/EXAMPLE.PART/MEM?fetch=true");
@@ -101,7 +101,11 @@ try {
     console.log(err);
     return;
 }
+```
 
+Alternatively, you can call `vscode.workspace.fs.readFile` **(no fetch query parameter needed)** with the URI to try looking up the resource if it does not exist:
+```typescript
+// This will attempt to fetch EXAMPLE.PART(MEM) if it doesn't already exist locally.
 const contents = await vscode.workspace.fs.readFile(pdsMemberUri);
 ```
 
