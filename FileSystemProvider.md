@@ -88,10 +88,17 @@ The **`Job ID`** segment [matches the `jobid` parameter on the `IJobFile` object
 
 ### Fetching a resource on-demand
 
-Zowe Explorer will create entries in the file system as needed to represent mainframe resources. This means that URIs by default will not be fetched unless explicitly specified as part of the request. In order to fetch a Data Set or USS file on-demand, add the `fetch=true` query parameter to the resource URI to perform a remote lookup of the resource:
-```
+Zowe Explorer will create entries in the file system as needed to represent mainframe resources. This means that URIs by default will not be fetched unless explicitly specified as part of the request. In order to fetch a Data Set or USS file on-demand, you can call the `vscode.workspace.fs.stat` function with a Zowe URI containing the `fetch=true` query parameter. Zowe Explorer will attempt to lookup the resource URI, and will return a valid entry if it exists on the remote system:
+```typescript
 // When this URI is opened, Zowe Explorer will attempt to fetch the MEM member in the EXAMPLE.PART PDS if it does not already exist.
-zowe-ds:/lpar.zosmf/EXAMPLE.PART/MEM?fetch=true
+const pdsMemberUri = vscode.Uri.from("zowe-ds:/lpar.zosmf/EXAMPLE.PART/MEM?fetch=true");
+try {
+    const fsEntry = await vscode.workspace.fs.stat(pdsMemberUri);
+} catch (err) {
+    // an error occurred while trying to fetch the resource; return.
+}
+
+const contents = await vscode.workspace.fs.readFile(pdsMemberUri);
 ```
 
 ### Coupling with tree nodes
