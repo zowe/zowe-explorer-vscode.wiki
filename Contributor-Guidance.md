@@ -5,10 +5,10 @@ This is feedback from contributors who review code contributions and contains so
 - Make sure all [client side pre-requisites](https://github.com/zowe/vscode-extension-for-zowe/blob/main/README.md#requirements) are installed.
 - Clone the repository if you have write access.  Otherwise, fork the repository and clone the fork.
 - Create a branch for the contributing work.
-- `v2-lts`
+- Zowe v2 development base branch is `v2-lts`
   - Run `yarn` at top level of the repository to install all dependencies.
   - Run `yarn build` to compile and build the packages.
-- `v3-lts`
+- Zowe v3 development base branch is `main`
   - Run `pnpm install` at top level of the repository to install all dependencies.
   - Run `pnpm run build` to compile and build the packages.
 
