@@ -11,7 +11,7 @@ This is feedback from contributors who review code contributions and contains so
 - Zowe v3 development base branch is `main`
   - Run `pnpm install` at top level of the repository to install all dependencies.
   - Run `pnpm run build` to compile and build the packages.
-- Make sure to sign off all commits into the feature or fix branch.
+- Make sure to sign-off all commits into the feature or fix branch.
 
 ## Testing changes
 
