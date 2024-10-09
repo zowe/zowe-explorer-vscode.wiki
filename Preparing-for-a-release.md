@@ -12,7 +12,7 @@ Before publishing a **minor** release, we must first follow these steps:
     - `X` represents the major version number
     - `Y` represents the minor version number
 
-**For patch releases,** create a branch based off of the `release/X.Y` branch (from the last minor release) instead. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
+**For patch releases,** create a temporary branch based off of the `release/X.Y` branch (from the last minor release) instead - this temporary branch should not be named after a protected rule. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
 ### Handling bug fixes
 
