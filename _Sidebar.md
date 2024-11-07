@@ -48,7 +48,7 @@
 - [[v2 Conformance Criteria]]
 - [[v3 Conformance Criteria]]
 
-**Early Access**
+**v3 Features and Information**
 
 - [[v3 Changes for Users and Extenders]]
 - [[FileSystemProvider]]
