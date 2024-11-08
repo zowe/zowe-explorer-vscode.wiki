@@ -1,6 +1,6 @@
 ## Accessing local storage
 
-In Zowe Explorer v3.1.0 and newer, extenders can accessing and modifying keys in Zowe Explorer's local storage. To do so, use the Zowe Explorer extender API through Zowe Explorer's exports, and call the `getLocalStorage` function.
+In Zowe Explorer v3.1.0 and newer, extenders can access and modify keys in Zowe Explorer's local storage. To do so, use the Zowe Explorer extender API through Zowe Explorer's exports, and call the `getLocalStorage` function.
 ```typescript
 const zeApi = vscode.extensions.getExtension("Zowe.vscode-extension-for-zowe")?.exports;
 const localStorage = zeApi.getExplorerExtenderApi().getLocalStorage();
