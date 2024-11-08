@@ -29,7 +29,7 @@ zowe.uss.history
 zowe.jobs.history
 ```
 
-**Keys not listed above are not accessible through Zowe Explorer local storage.** If there is a key missing from this list that you would like to access, please file an issue with the desired keys and the squad will evaluate exposing them.
+**Only keys listed above are accessible through Zowe Explorer local storage.** If there is a key missing from this list that you would like to access, please file an issue with the desired keys and the squad will evaluate exposing them.
 
 ## Accessing a value from local storage
 
