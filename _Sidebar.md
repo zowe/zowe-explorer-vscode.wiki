@@ -39,6 +39,7 @@
 
 - [[Extending Zowe Explorer]]
 - [[Error Handling for Extenders]]
+  - [[Adding correlations for error messages]]
 - [[Secure Credentials for Extenders]]
 - [[Sample Extender Repositories]]
 
