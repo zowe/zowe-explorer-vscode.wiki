@@ -38,6 +38,7 @@
 **How to Extend Zowe Explorer**
 
 - [[Extending Zowe Explorer]]
+- [[Using Zowe Explorer Local Storage]]
 - [[Error Handling for Extenders]]
   - [[Adding correlations for error messages]]
 - [[Secure Credentials for Extenders]]
