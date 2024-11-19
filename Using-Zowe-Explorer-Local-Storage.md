@@ -29,7 +29,7 @@ zowe.uss.history
 zowe.jobs.history
 ```
 
-**Only keys listed above are accessible through Zowe Explorer local storage.** If there is a key missing from this list that you would like to access, please file an issue with the desired keys and the squad will evaluate exposing them.
+**Only keys listed above are accessible through Zowe Explorer local storage.** If there is a key missing from this list that you would like to access, please [file an issue](https://github.com/zowe/zowe-explorer-vscode/issues/new?assignees=&labels=enhancement%2C+new&projects=&template=feature_request.md) with the desired keys and the squad will evaluate exposing them.
 
 ## Accessing a value from local storage
 
@@ -43,7 +43,7 @@ zowe.jobs.history
 getValue<T>(key: string): T;
 ```
 
-Call the `getValue` function and provide the desired key. If the key is readable, the value will be returned. Otherwise, an "insufficient read permissions" error will be returned.
+Call the `getValue` function and provide the desired key. If the key is readable, the value is returned. Otherwise, an "insufficient read permissions" error is returned.
 
 ## Setting a value in local storage
 
@@ -57,4 +57,4 @@ Call the `getValue` function and provide the desired key. If the key is readable
 setValue<T>(key: string, value: T): Thenable<void>;
 ```
 
-Call the `setValue` function and provide the desired key and new value. If the key is writable, the value will be updated in local storage. Otherwise, an "insufficient write permissions" error will be returned.
+Call the `setValue` function and provide the desired key and new value. If the key is writable, the value is updated in local storage. Otherwise, an "insufficient write permissions" error is returned.
