@@ -17,6 +17,8 @@ await AuthHandler.lockProfile("lpar1.zosmf");
 AuthHandler.unlockProfile("lpar1.zosmf");
 ```
 
+**Note that** `AuthHandler.lockProfile` is blocking and will wait for the lock to be available if it is currently in use. Extenders should ensure that a profile is unlocked after the lock is no longer needed so that the profile can be used elsewhere (either by Zowe Explorer or another extender).
+
 Extenders can pass `true` for the second parameter of `AuthHandler.unlockProfile` to update "active resources" after unlocking the profile (such as virtual workspaces or active text editors).
 
 If an authentication error occurs after locking the profile, call the `AuthHandler.promptForAuthentication` method with the respective login methods (`promptCredentials` and `ssoLogin`) to prompt the user to re-authenticate their profile. Once the profile has been re-authenticated, the profile is unlocked and can be used again.
@@ -24,6 +26,8 @@ If an authentication error occurs after locking the profile, call the `AuthHandl
 ## Checking whether a profile is locked
 
 Call the `AuthHandler.isProfileLocked` function with a profile (either an `imperative.IProfileLoaded` object or the profile name) to determine whether a profile is locked. The function returns `true` when the profile is locked and returns `false` otherwise.
+
+Extenders can call this function to check whether the profile is available before trying to acquire the lock. This prevents busy waiting for the lock, which helps when an extender wants to perform an action with a profile without waiting for the profile to be available.
 
 ## Checking if a profile uses token-based authentication
 
