@@ -1,0 +1,37 @@
+When using profiles in Zowe Explorer, API calls may sometimes fail with an authentication error. In the event of an authentication error, use the `AuthHandler` class exposed in Zowe Explorer API v3.1.0 and above to lock a profile and prevent further use. Once the profile is re-authenticated, the profile is unlocked and can be used again.
+
+While we highly recommend using the locking mechanism for profiles, this is an opt-in implementation and profiles can still be used without the locks. However, as the advantages of the locking mechanism outweigh the downsides of not using it, extenders should consider adopting it when necessary. The filesystem currently leverages the locks, so the locking mechanism is not needed when interfacing with Zowe Explorer's `FileSystemProvider` resources.
+
+## Benefits
+
+- Avoids mainframe lockouts by waiting for a profile to be "unlocked" (available) before continuing 
+- Allows extenders to prompt a user to re-authenticate their profile in event of a 401/authentication error
+- Attempts to synchronize profile status between extenders by preventing repeated calls when a profile was used with invalid credentials
+
+## Locking profiles before API calls
+
+We recommend that extenders call the `AuthHandler.lockProfile` function before making a request with a specific profile. After the operation is completed, call the `AuthHandler.unlockProfile` function to allow the profile to be used outside of the current context.
+```typescript
+await AuthHandler.lockProfile("lpar1.zosmf");
+// ... make the API call, then unlock the profile
+AuthHandler.unlockProfile("lpar1.zosmf");
+```
+
+Extenders can pass `true` for the second parameter of `AuthHandler.unlockProfile` to update "active resources" after unlocking the profile (such as virtual workspaces or active text editors).
+
+If an authentication error occurs after locking the profile, call the `AuthHandler.promptForAuthentication` method with the respective login methods (`promptCredentials` and `ssoLogin`) to prompt the user to re-authenticate their profile. Once the profile has been re-authenticated, the profile is unlocked and can be used again.
+
+## Checking whether a profile is locked
+
+Call the `AuthHandler.isProfileLocked` function with a profile (either an `imperative.IProfileLoaded` object or the profile name) to determine whether a profile is locked. The function returns `true` when the profile is locked and returns `false` otherwise.
+
+### Checking if a profile uses token-based authentication
+
+To determine whether a profile uses token-based authentication, call the `AuthHandler.isUsingTokenAuth` method with the service profile's secure properties and the base profile's secure properties. 
+
+The function returns `true` if:
+- The service profile's secure properties contains a `tokenValue`
+- The service profile's secure properties **does not** contain `user` and `password`
+- The base profile's secure properties contains a `tokenValue`
+
+If these conditions are not met, the function returns `false`.
