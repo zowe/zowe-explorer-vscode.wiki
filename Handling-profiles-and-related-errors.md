@@ -21,6 +21,8 @@ AuthHandler.unlockProfile("lpar1.zosmf");
 
 Extenders can pass `true` for the second parameter of `AuthHandler.unlockProfile` to update "active resources" after unlocking the profile (such as virtual workspaces or active text editors).
 
+## Prompt users to authenticate a profile
+
 If an authentication error occurs after locking the profile, call the `AuthHandler.promptForAuthentication` method with the respective login methods (`promptCredentials` and `ssoLogin`) to prompt the user to re-authenticate their profile. Once the profile has been re-authenticated, the profile is unlocked and can be used again.
 
 ## Checking whether a profile is locked
