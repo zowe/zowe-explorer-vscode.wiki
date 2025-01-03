@@ -25,7 +25,7 @@ If an authentication error occurs after locking the profile, call the `AuthHandl
 
 Call the `AuthHandler.isProfileLocked` function with a profile (either an `imperative.IProfileLoaded` object or the profile name) to determine whether a profile is locked. The function returns `true` when the profile is locked and returns `false` otherwise.
 
-### Checking if a profile uses token-based authentication
+## Checking if a profile uses token-based authentication
 
 To determine whether a profile uses token-based authentication, call the `AuthHandler.isUsingTokenAuth` method with the service profile's secure properties and the base profile's secure properties. 
 
