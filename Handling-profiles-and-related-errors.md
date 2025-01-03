@@ -36,8 +36,7 @@ Extenders can call this function to check whether the profile is available befor
 To determine whether a profile uses token-based authentication, call the `AuthHandler.isUsingTokenAuth` method with the service profile's secure properties and the base profile's secure properties. 
 
 The function returns `true` if:
-- The service profile's secure properties contains a `tokenValue`
-- The service profile's secure properties **does not** contain `user` and `password`
+- The service profile's secure properties contains a `tokenValue` and **does not** contain `user` and `password`
 - The base profile's secure properties contains a `tokenValue`
 
-If these conditions are not met, the function returns `false`.
+If either of these conditions are not met, the function returns `false`.
