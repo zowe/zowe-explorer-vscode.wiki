@@ -27,8 +27,7 @@ If an authentication error occurs after locking the profile, call the `AuthHandl
 
 ```typescript
 await AuthHandler.promptForAuthentication(err, profile, {
-    ssoLogin: Constants.PROFILES_CACHE.ssoLogin.bind(Constants.PROFILES_CACHE),
-    promptCredentials: Constants.PROFILES_CACHE.promptCredentials.bind(Constants.PROFILES_CACHE)
+    authMethods: Constants.PROFILES_CACHE // This parameter supports a ProfilesCache instance or individual callbacks
 });
 ```
 
