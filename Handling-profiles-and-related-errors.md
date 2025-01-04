@@ -1,6 +1,6 @@
-When using profiles in Zowe Explorer, API calls may sometimes fail with an authentication error. In the event of an authentication error, use the `AuthHandler` class exposed in Zowe Explorer API v3.1.0 and above to lock a profile and prevent further use. Once the profile is re-authenticated, the profile is unlocked and can be used again.
+When using profiles in Zowe Explorer, API calls may sometimes fail with an authentication error. In the event of an authentication error, use the `AuthHandler` class exposed in Zowe Explorer API (v3.1.0 and above) to lock a profile and prevent further use. Once the profile is re-authenticated, the profile is unlocked and can be used again.
 
-While we highly recommend using the locking mechanism for profiles, this is an opt-in implementation and profiles can still be used without the locks. However, as the advantages of the locking mechanism outweigh the downsides of not using it, extenders should consider adopting it when necessary. The filesystem currently leverages the locks, so the locking mechanism is not needed when interfacing with Zowe Explorer's `FileSystemProvider` resources.
+While we recommend using the locking mechanism for profiles, this is an opt-in implementation and profiles can still be used without the locks. However, as the advantages of the locking mechanism outweigh the downsides of not using it, extenders should consider adopting it when necessary. The filesystem currently leverages the locks, so the locking mechanism is not needed when interfacing with Zowe Explorer's `FileSystemProvider` resources.
 
 ## Benefits
 
@@ -17,7 +17,7 @@ await AuthHandler.lockProfile("lpar1.zosmf");
 AuthHandler.unlockProfile("lpar1.zosmf");
 ```
 
-**Note that** `AuthHandler.lockProfile` is blocking and will wait for the lock to be available if it is currently in use. Extenders should ensure that a profile is unlocked after the lock is no longer needed so that the profile can be used elsewhere (either by Zowe Explorer or another extender).
+**Note that** `AuthHandler.lockProfile` is blocking and waits for the lock to be available if it is currently in use. Extenders should ensure that a profile is unlocked after the desired API calls are handled for a profile, so that the profile can be used elsewhere (either by Zowe Explorer or another extender).
 
 Extenders can pass `true` for the second parameter of `AuthHandler.unlockProfile` to update "active resources" after unlocking the profile (such as virtual workspaces or active text editors).
 
