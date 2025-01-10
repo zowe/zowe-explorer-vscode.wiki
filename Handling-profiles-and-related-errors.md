@@ -47,3 +47,15 @@ The function returns `true` if:
 - The base profile's secure properties contains a `tokenValue`
 
 If either of these conditions are not met, the function returns `false`.
+
+### Detecting when a profile has been updated
+
+If a profile was re-authenticated through Zowe Explorer, the `ZoweVsCodeExtension.onProfileUpdated` event is fired with the updated profile object.
+This allows extenders to subscribe to changes to a profile and proceed forward once a profile has been successfully re-authenticated. 
+
+Subscribe to the `ZoweVsCodeExtension.onProfileUpdated` event to detect changes to profile credentials:
+```typescript
+ZoweVsCodeExtension.onProfileUpdated(async (profile) => {
+    Gui.showMessage(`Profile updated: ${profile.name}`);
+})
+```
