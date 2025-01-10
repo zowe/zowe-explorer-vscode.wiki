@@ -40,6 +40,7 @@
 - [[Extending Zowe Explorer]]
 - [[Using Zowe Explorer Local Storage]]
 - [[Error Handling for Extenders]]
+  - [[Handling profiles and related errors]]
   - [[Adding correlations for error messages]]
 - [[Secure Credentials for Extenders]]
 - [[Sample Extender Repositories]]
