@@ -48,7 +48,7 @@ The function returns `true` if:
 
 If either of these conditions are not met, the function returns `false`.
 
-### Detecting when a profile has been updated
+## Detecting when a profile has been updated
 
 If a profile was re-authenticated through Zowe Explorer, the `ZoweVsCodeExtension.onProfileUpdated` event is fired with the updated profile object.
 This allows extenders to subscribe to changes to a profile and proceed forward once a profile has been successfully re-authenticated. 
