@@ -8,6 +8,16 @@ While we recommend using the locking mechanism for profiles, this is an opt-in i
 - Allows extenders to prompt a user to re-authenticate their profile in event of a 401/authentication error
 - Attempts to synchronize profile status between extenders by preventing repeated calls when a profile was used with invalid credentials
 
+## Opting in to locks for a profile type
+
+By default, profiles with type `zosmf` use the locking mechanism. This avoids API calls with invalid credentials, which can occur during asynchronous event/request processing (such as actions fired by VS Code within our filesystem providers).
+
+To opt-in to locks for a specific profile type, call the `AuthHandler.enableLocksForType` function with the profile type as the parameter:
+
+```typescript
+AuthHandler.enableLocksForType("your-custom-type");
+```
+
 ## Locking profiles before API calls
 
 We recommend that extenders call the `AuthHandler.lockProfile` function before making a request with a specific profile. After the operation is completed, call the `AuthHandler.unlockProfile` function to allow the profile to be used outside of the current context.
