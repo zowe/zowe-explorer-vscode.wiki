@@ -2,23 +2,19 @@
 
 Before publishing a **minor** release, we must first follow these steps:
 
-1. Create a branch based off of `main` to prepare the release. This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
-2. Remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub.
-3. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
+1. Create a branch based off of `main` at beginning of code freeze to act as a checkpoint for the release (`release/X.Y`). This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
+2. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
-4. Create a PR for this branch to merge into `main`. Once reviewed and approved, the branch can be merged into `main` to kick off the release process. Once the workflows finish, the release will be published.
-5. **As soon as the PR has been merged,** create a branch based off of `main` with the following format: `release/X.Y`
-    - `X` represents the major version number
-    - `Y` represents the minor version number
+3. Create a branch based off of the release branch. In this branch, remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub. Cherry-pick any recent bug fixes from `main` into this branch. Once reviewed and approved, the branch can be merged to kick off the release process. Once the workflows finish, the release will be published.
 
 **For patch releases,** create a temporary branch based off of the `release/X.Y` branch (from the last minor release) instead - this temporary branch should not be named after a protected rule. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
 ### Handling bug fixes
 
-If a bug is spotted during code freeze, we should try to introduce the bug fix into the `main` branch, and then cherry-pick that fix into the `release/X.Y` branch.
+If a bug is spotted during code freeze, we should try to introduce the bug fix into the `main` branch, and then cherry-pick that fix into the **preparation** branch for `release/X.Y`.
 
-If there is a reason we need to push a fix directly into the release branch, we can merge that branch back into `main` so that we keep those bug fixes in the codebase. However, we should avoid this approach and prefer merging bug fixes into `main` whenever possible.
+If there is a reason we need to push a fix directly into the release branch, we can merge that branch back into `main` so that we keep those bug fixes in the codebase. However, **we should avoid this approach** and prefer merging bug fixes into `main` whenever possible.
 
 **Note:** If you ever need to manually update the version number across all files in your branch, follow the steps in [Manual versioning](#manual-versioning).
 
