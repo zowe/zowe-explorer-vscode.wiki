@@ -1,6 +1,6 @@
 ## Before release
 
-Let **X** be the major release version and **Y** be the minor release. For example, for releasing version v3.1, X is 3 and Y is 1.
+Let **X** be the major version number and **Y** be the minor version number. For example, for releasing version v3.1, X is 3 and Y is 1.
 
 Before publishing a **minor** release, we must first follow these steps:
 
