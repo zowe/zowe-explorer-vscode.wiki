@@ -1,5 +1,7 @@
 ## Before release
 
+Let **X** be the major release version and **Y** be the minor release. For example, for releasing version v3.1, X is 3 and Y is 1.
+
 Before publishing a **minor** release, we must first follow these steps:
 
 1. Create a branch based off of `main` at beginning of code freeze to act as a checkpoint for the release (`release/X.Y`). This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
