@@ -6,7 +6,8 @@ Before publishing a **minor** release, we must first follow these steps:
 2. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
     2. In the POEditor project, select the "Import" tab and upload the JSON file.
-3. Create a branch based off of the release branch. In this branch, remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub. Cherry-pick any recent bug fixes from `main` into this branch. Once reviewed and approved, the branch can be merged to kick off the release process. Once the workflows finish, the release will be published.
+3. Create a branch based off of the release branch (`prep-rel-X.Y`). In this branch, remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub. 
+4. Cherry-pick any recent bug fixes from `main` into this branch. Once reviewed and approved, the branch can be merged to kick off the release process. Once the workflows finish, the release will be published.
 
 **For patch releases,** create a temporary branch based off of the `release/X.Y` branch (from the last minor release) instead - this temporary branch should not be named after a protected rule. The changes will be merged into that release branch. Depending on the changes made for each patch, you may have to introduce a separate, small PR into `main` that incorporates those patch notes into the latest versions of the changelogs.
 
