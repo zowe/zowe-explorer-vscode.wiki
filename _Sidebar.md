@@ -5,6 +5,7 @@
 **Using Zowe Explorer**
 
 - [[Usage in Remote Environments]]
+- [[Working with Proxy Servers]]
 
 **Roadmaps**
 
