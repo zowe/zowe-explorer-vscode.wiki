@@ -9,6 +9,7 @@
 
 **Roadmaps**
 
+- [[2025 Zowe Explorer Roadmap]]
 - [[2024 Zowe Explorer Roadmap]]
 - [[2023 Zowe Explorer Roadmap]]
 - [[2022 Zowe Explorer Roadmap]]
