@@ -1,5 +1,7 @@
 ### [Zowe Explorer v3 GA]()
 
+#### COMPLETED
+
 - *What problem are you solving?*
   - We have a great deal of items to complete for the v3 GA date and we don't want to miss anything important.
 - *What are you doing to solve it?
@@ -23,6 +25,8 @@
   - 24Q1
 
 ### [Improve experience for using API ML sessions in Zowe Explorer](https://github.com/zowe/vscode-extension-for-zowe/issues/2252)
+
+#### COMPLETED
 
 - *What problem are you solving?*
   - Many users of Zowe Explorer aren't familiar with or are unaware of authentication methods supported by Zowe Explorer, like token authentication, SSO, & MFA. 
