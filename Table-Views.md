@@ -3,8 +3,10 @@
 * To quickly build a table instance, use the `TableBuilder` facility exported from Zowe Explorer API.
 * The `TableBuilder` facility has multiple helper functions to facilitate creating tables. To start, create a new instance of a `TableBuilder`. 
 
+**NOTE:** It's important to specify **Zowe Explorer's extension path**
+
 ```typescript
-const builder = new TableBuilder();
+const builder = new TableBuilder({ extensionPath: vscode.extensions.getExtension("zowe.vscode-extension-for-zowe").extensionPath } as vscode.ExtensionContext);
 ```
 
 * Properties, sections of the table, and other options can be provided by calling functions directly on the builder:
