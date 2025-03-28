@@ -109,6 +109,28 @@ Alternatively, you can call `vscode.workspace.fs.readFile` **(no fetch query par
 const contents = await vscode.workspace.fs.readFile(pdsMemberUri);
 ```
 
+### Writing a resource to disk
+
+You can also write these in-memory resources to a local file if needed, for example:
+
+```ts
+try {
+    const pdsMemberUri = vscode.Uri.parse("zowe-ds:/zosmf/TEST.PDS/MEMBER1?fetch=true");
+    const entry = vscode.workspace.fs.stat(pdsMemberUri);
+    // if an error did not occur at this point, the entry was successfully located/fetched from the mainframe.
+    // get the contents of the PDS member.
+    const contents = vscode.workspace.fs.readFile(pdsMemberUri);
+    // save the contents to a local file.
+    await vscode.workspace.fs.writeFile(vscode.Uri.file("/path/to/your/localfile.txt"));
+} catch (err) {
+    // either the data set does not exist, or it failed to read the contents of the data set - log error and return
+    console.error(err);
+    return;
+}
+
+// If this point in the code is reached, the data set member was successfully fetched from mainframe and written to a local file on disk.
+```
+
 ### Coupling with tree nodes
 
 When instantiating a VS Code `TreeItem`, each item can be paired with a `resourceUri` to establish a relationship between the URI and the tree node.
