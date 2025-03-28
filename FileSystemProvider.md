@@ -109,7 +109,7 @@ Alternatively, you can call `vscode.workspace.fs.readFile` **(no fetch query par
 const contents = await vscode.workspace.fs.readFile(pdsMemberUri);
 ```
 
-### Writing a resource to disk
+### Saving a resource to disk
 
 You can also write these in-memory resources to a local file if needed, for example:
 
