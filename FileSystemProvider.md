@@ -117,13 +117,13 @@ You can also write these in-memory resources to a local file if needed, for exam
 try {
     const pdsMemberUri = vscode.Uri.parse("zowe-ds:/zosmf/TEST.PDS/MEMBER1?fetch=true");
     const entry = vscode.workspace.fs.stat(pdsMemberUri);
-    // if an error did not occur at this point, the entry was successfully located/fetched from the mainframe.
-    // get the contents of the PDS member.
+    // If an error did not occur at this point, the entry was successfully fetched from the mainframe.
+    // Access the contents of the PDS member.
     const contents = await vscode.workspace.fs.readFile(pdsMemberUri.with({ query: "" }));
-    // save the contents to a local file.
+    // Save its contents to a local file.
     await vscode.workspace.fs.writeFile(vscode.Uri.file("/path/to/your/localfile.txt"), contents);
 } catch (err) {
-    // either the data set does not exist, or it failed to read the contents of the data set - log error and return
+    // Either the data set does not exist, or it failed to read the contents of the data set - log error and return
     console.error(err);
     return;
 }
