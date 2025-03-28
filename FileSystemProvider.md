@@ -121,7 +121,7 @@ try {
     // get the contents of the PDS member.
     const contents = vscode.workspace.fs.readFile(pdsMemberUri.with({ query: "" }));
     // save the contents to a local file.
-    await vscode.workspace.fs.writeFile(vscode.Uri.file("/path/to/your/localfile.txt"));
+    await vscode.workspace.fs.writeFile(vscode.Uri.file("/path/to/your/localfile.txt"), contents);
 } catch (err) {
     // either the data set does not exist, or it failed to read the contents of the data set - log error and return
     console.error(err);
