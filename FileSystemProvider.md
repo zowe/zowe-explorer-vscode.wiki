@@ -119,7 +119,7 @@ try {
     const entry = vscode.workspace.fs.stat(pdsMemberUri);
     // if an error did not occur at this point, the entry was successfully located/fetched from the mainframe.
     // get the contents of the PDS member.
-    const contents = vscode.workspace.fs.readFile(pdsMemberUri);
+    const contents = vscode.workspace.fs.readFile(pdsMemberUri.with({ query: "" }));
     // save the contents to a local file.
     await vscode.workspace.fs.writeFile(vscode.Uri.file("/path/to/your/localfile.txt"));
 } catch (err) {
