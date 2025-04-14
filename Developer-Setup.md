@@ -5,8 +5,8 @@ Developers can install the Visual Studio Code Extension for Zowe, which lets use
 ## Contents
 
 - [Install to VSC from source](#install-to-vsc-from-source)
-- [(v3) End-to-end Tests](#end-to-end-tests-next-branch)
-- [(v3) Behavior-driven Integration Tests](#behavior-driven-integration-tests-next-branch)
+- [(v3) End-to-end Tests](#end-to-end-tests-v3)
+- [(v3) Behavior-driven Integration Tests](#behavior-driven-integration-tests-v3)
 - [Theia Regression Tests](#theia-regression-tests-v2-and-below)
 - [Localization](#localization)
 - [Packaging](#packaging)
