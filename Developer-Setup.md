@@ -49,7 +49,7 @@ After you create a VSIX file, install the extension in VS Code:
 
 The extension is installed.
 
-## End-to-end Tests (`next` branch)
+## End-to-end Tests (v3)
 
 Set up and execute end-to-end tests for Zowe Explorer.
 
@@ -81,6 +81,9 @@ ZE_TEST_PS="TESTUSER.TESTPS" # The PS to use for editing - matched by the define
 
 Once the environment variables are configured in a `.env` file, `cd` into the `packages/zowe-explorer` folder and build the extension using `pnpm build`. After the build process is complete, run the tests using `pnpm test:e2e`.
 
+> [!NOTE]  
+> On MacOS, tests fail to pass with the latest VS Code version due to an incompatibility with Webdriver v8. To override the VS Code version, define an environment variable: `ZE_TEST_VSCODE_VER="1.93.1"`
+
 ### Executing from VS Code
 
 1. Open the repository folder in VS Code, [build the extension](#build-the-extension), and open the **"Run and Debug"** panel on the left.
@@ -88,7 +91,7 @@ Once the environment variables are configured in a `.env` file, `cd` into the `p
 
 The tests run and the output goes to your VS Code debug console. JUnit reporter logs are also available in the `packages/zowe-explorer/results` folder.
 
-## Behavior-driven Integration Tests (`next` branch)
+## Behavior-driven Integration Tests (v3)
 
 Prepare your environment and execute behavior-driven integration tests for Zowe Explorer.
 
