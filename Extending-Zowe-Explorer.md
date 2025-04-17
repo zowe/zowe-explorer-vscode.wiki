@@ -18,15 +18,14 @@ Table of contents:
 
 ## Kinds of extensions
 
-The following kinds of extensions can be certified as compliant for Zowe Explorer. See the [v2 Conformance Criteria](https://github.com/zowe/vscode-extension-for-zowe/wiki/v2-Conformance-Criteria) for
-the specific criteria. This document will deep dive into several of these to give extenders more guidance and examples.
+The following kinds of extensions can be certified as compliant for Zowe Explorer. Check out the [v3 Conformance Program](https://openmainframeproject.org/our-projects/zowe-conformance-program/) for the specific criteria. This document will deep dive into several of these to give extenders more guidance and examples.
 
-One extension offering needs to comply with at least one of these kinds, but it can also be in several or all of the kinds listed. In addition to fulfilling all the required criteria for at least one kind (1 to 3), the candidate extension also needs to fulfill the required criteria of the (0) General category.
+Extension offerings will need to comply with the General extension category along with at least one, but not limited to, of the other following categories.
 
-0. **General** extension. A generic VS Code extension that utilizes Zowe Explorer resources in any way.
-1. **Profiles access**: An extension that accesses the Zowe Explorer Zowe CLI profiles caches for read or write operations.
-2. **Data Provider**: An extension that provides an alternative Zowe CLI profile type for a different z/OS communication protocol for one or more Zowe Explorer views. The [Zowe Explorer FTP Extension](https://github.com/zowe/vscode-extension-for-zowe/tree/main/packages/zowe-explorer-ftp-extension) that is part of this repository is an example for a Data Provider.
-3. **Menus**: An extension that injects new menus into the existing Zowe Explorer tree views accessing contextual information from the tree nodes.
+1. General extension. A generic VS Code extension that utilizes Zowe Explorer resources in any way.
+1. Profiles access: An extension that accesses the Zowe Explorer Zowe CLI profiles caches for read or write operations.
+1. Data Provider: An extension that provides an alternative Zowe CLI profile type for a different z/OS communication protocol for one or more Zowe Explorer views.
+1. Menus: An extension that injects new menus into the existing Zowe Explorer tree views accessing contextual information from the tree nodes.
 
 ## Getting Started with extending Zowe Explorer
 
@@ -38,11 +37,9 @@ Extender packages are created as new VS Code extensions. For general information
 
 It is also recommended to set-up a development environment for Zowe Explorer itself following the instructions in [Developer Setup](https://github.com/zowe/vscode-extension-for-zowe/wiki/Developer-Setup) to learn its codebase and study the extensibility API's implementations.
 
-The Zowe Explorer API package provided in this GitHub repository is comprised of three sub-packages for different use cases. Modules from these sub-packages will be used in the description of the various extension cases below:
+The Zowe Explorer API package provided in this GitHub repository is comprised of numerous sub-packages that can assist with capabilities that include but are not limited to tree view management, Zowe profiles and security assistance, VS Code UI and logging utilities geared towards use in and with Zowe Explorer.
 
-- [profiles](https://github.com/zowe/vscode-extension-for-zowe/tree/main/packages/zowe-explorer-api/src/profiles): Contains the API declarations as well as an implementation for an in-memory Zowe CLI profiles cache. All modules in this folder have been written completely independent of VS Code and can therefore be reused also in other NPM packages such as Zowe CLI plugins.
-- [tree](https://github.com/zowe/vscode-extension-for-zowe/tree/main/packages/zowe-explorer-api/src/tree): Contains VS Code-specific APIs such as the interfaces used to overlay the VS Code tree views with additional Zowe Explorer data. These interfaces can be used to navigate the Zowe Explorer tree views for the implementation of extensions that implement additional menus and operations.
-- [security](https://github.com/zowe/vscode-extension-for-zowe/tree/main/packages/zowe-explorer-api/src/security): Contains VS Code-specific API for initializing and accessing the secure credentials store used by Zowe.
+The Zowe Explorer API does also bundle and export @zowe/imperative for access and use within a single dependency.
 
 ## Zowe Explorer extension dependencies and activation
 
@@ -69,7 +66,7 @@ A Zowe Explorer extension can also access this profiles store via Zowe Explorer 
 
 In case a new profile type is provided it is a recommended practice, but not required, to also provide a Zowe CLI plugin for this new profile type that implements the capabilities provided by the new profile type, which then can be reused when writing the Zowe Explorer extension. A Zowe CLI plugin is just a normal npm package that can be imported into VS Code extensions for reuse to enable code sharing between CLI plugin and VS Code extension. However, when such a Zowe CLI Plugin is provided by the extender the Zowe Explorer VS Code extension must not make the assumption that this Plugin is actually installed on the user's machine. All the code for creating and using the profile needs to be included into the VS Code extension to allow using it on development machines that did not install Zowe CLI as well.
 
-In other words the extension must be fully self-contained including all the code of the Zowe CLI Plugin that implements the new profile. This will not only simplify the end user experience, but also ensures that the extension can run in other VS Code compatible environments such as Cloud IDEs such as Eclipse Che that might or might not come with a sidecar that provide Zowe CLI. To test this requirement a user shall be able start the extension and use it without having Nodejs and Zowe CLI installed locally. Zowe Explorer provides APIs to call that ensure that the users can store and access new profile types in the Zowe home directory folders as well as the common secure credentials store, which should be utilized by the Zowe Explorer extensions as well.
+In other words the extension must be fully self-contained including all the code of the Zowe CLI Plugin that implements the new profile. This will not only simplify the end user experience, but also ensures that the extension can run in other VS Code compatible environments such as Cloud IDEs like Eclipse Che that might or might not come with a sidecar that provide Zowe CLI. To test this requirement a user shall be able start the extension and use it without having Nodejs and Zowe CLI installed locally. Zowe Explorer provides APIs to call that ensure that the users can store and access new profile types in the Zowe home directory folders as well as the common secure credentials store, which should be utilized by the Zowe Explorer extensions as well.
 
 ## Accessing the Zowe Explorer Extender API
 
@@ -80,7 +77,7 @@ To create a VS Code extension that accesses the Zowe Explorer API you need to
 
 ```json
 "dependencies": {
-    "@zowe/zowe-explorer-api": "1.16.1"
+    "@zowe/zowe-explorer-api": ">=3.0.0"
 }
 ```
 
@@ -90,7 +87,7 @@ Then you will be able to get access to initialized Zowe Explorer API objects pro
 export function activate(context: vscode.ExtensionContext) {
   // this is the main operation to call to retrieve the ZoweExplorerApi.IApiRegisterClient object
   // use the optional parameter to constrain the version or newer of Zowe Explorer your extension is supporting
-  const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("1.16.1");
+  const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("3.0.0");
   if (zoweExplorerApi) {
     // access the API such as registering new API implementations
     // <your code here>
@@ -124,7 +121,7 @@ Here is a simple example for loading and navigating the available profiles by ty
 ```typescript
 // Retrieve the Zowe Explorer API object from the currently running instance.
 // It must be at least Zowe Explorer 1.18.0 or newer or undefined will returned.
-const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("1.18.0");
+const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("3.0.0");
 if (zoweExplorerApi) {
   // Initialized the users ~/.zowe directory with the metadata for FTP profiles in case
   // the user does not have the FTP CLI Plugin installed and profiles created, yet.
@@ -170,7 +167,7 @@ To implement as data provider Zowe Explorer extension you need to
 3. Initialize the user's .zowe directory with meta-data for the new profile type.
 
 ```typescript
-const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("1.17.0");
+const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("3.0.0");
 if (zoweExplorerApi) {
   // Register new implementations of data provider using FTP for three Zowe Explorer views
   zoweExplorerApi.registerUssApi(new FtpUssApi());
