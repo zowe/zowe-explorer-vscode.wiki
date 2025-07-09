@@ -333,40 +333,6 @@ await tableView.updateRow(0, {
 await tableView.updateRow(1, null);
 ```
 
-## Hierarchical Data (Tree Mode)
-
-For hierarchical data structures, use the `_tree` property:
-
-```typescript
-const hierarchicalData = [
-  {
-    name: "Parent 1",
-    _tree: {
-      id: "parent1",
-      hasChildren: true,
-      isExpanded: true,
-    },
-    children: [
-      {
-        name: "Child 1.1",
-        _tree: {
-          id: "child1.1",
-          parentId: "parent1",
-          hasChildren: false,
-        },
-      },
-    ],
-  },
-];
-
-await tableView.setContent(hierarchicalData);
-await tableView.setOptions({
-  customTreeMode: true,
-  customTreeColumnField: "name",
-  customTreeInitialExpansionDepth: 1,
-});
-```
-
 # Table instances vs. views
 
 - Owned tables are represented by the `Table.Instance` class.
