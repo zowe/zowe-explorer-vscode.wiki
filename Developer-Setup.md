@@ -81,7 +81,7 @@ ZE_TEST_PS="TESTUSER.TESTPS" # The PS to use for editing - matched by the define
 
 Once the environment variables are configured in a `.env` file, `cd` into the `packages/zowe-explorer` folder and build the extension using `pnpm build`. After the build process is complete, run the tests using `pnpm test:e2e`.
 
-> [!NOTE]  
+> [!IMPORTANT]  
 > On MacOS, tests fail to pass with the latest VS Code version due to an incompatibility with Webdriver v8. To override the VS Code version, define an environment variable: `ZE_TEST_VSCODE_VER="1.93.1"`
 
 ### Executing from VS Code
