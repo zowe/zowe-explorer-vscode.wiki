@@ -5,9 +5,10 @@ Let **X** be the major version number and **Y** be the minor version number. For
 Before publishing a **minor** release, we must first follow these steps:
 
 1. Create a branch based off of `main` at beginning of code freeze to act as a checkpoint for the release (`release/X.Y`). This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
-2. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
+2. Create a pull request in the [zowe-install-packaging](https://github.com/zowe/zowe-install-packaging/blob/v3.x/rc/manifest.json.template) repo (`v3.x/rc` or `v2.x/rc` branch) that updates the Zowe Explorer release branch in the `manifest.json.template` file.
+<!-- 2. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
-    2. In the POEditor project, select the "Import" tab and upload the JSON file.
+    2. In the POEditor project, select the "Import" tab and upload the JSON file. -->
 3. Create a branch based off of the release branch (`prep-rel-X.Y`). In this branch, remove the `-SNAPSHOT` suffix from the version number in `lerna.json` to prepare the automation for the release. Push this branch up to GitHub. 
 4. Cherry-pick any recent bug fixes from `main` into this branch. Once reviewed and approved, the branch can be merged to kick off the release process. Once the workflows finish, the release will be published.
 
