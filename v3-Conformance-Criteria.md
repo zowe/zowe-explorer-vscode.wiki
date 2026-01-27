@@ -1,11 +1,11 @@
+## Zowe Explorer for Visual Studio Code
+
 - [Zowe Explorer for Visual Studio Code](#zowe-explorer-for-visual-studio-code)
     - [General Extension](#general-extension)
     - [\[a\] Extension Interacts with mainframe assets delivered by Zowe Explorer](#a-extension-interacts-with-mainframe-assets-delivered-by-zowe-explorer)
     - [\[b\] Extension Accessing Profiles](#b-extension-accessing-profiles)
     - [\[c\] Extension Serves as a Data Provider](#c-extension-serves-as-a-data-provider)
     - [\[d\] Extension Adding Menus](#d-extension-adding-menus)
-
-## Zowe Explorer for Visual Studio Code
 
 ### General Extension
 
