@@ -56,7 +56,7 @@ This dependency has then two important effects:
 1. It will enforce that Zowe Explorer is a pre-requisite package for the Zowe Explorer extension, which will automatically co-install Zowe Explorer if it is not yet present when the Zowe Explorer extension is installed.
 1. It will enforce that Zowe Explorer is activated first at startup before the dependent Zowe Explorer extension. This ensures that important data structures related to the extensibility API have been properly initialized and can be called in the activation of the Zowe Explorer extensions own activation.
 
-During the extension's activation and registration with Zowe Explorer, if the extension is a Data Provider it is important to include a schema version in the meta-data information passed to the `initForZowe` method.  Including the version number helps ensure global team configuration schemas are updated on file if there is a meta-data change in the profile properties during registration of a new version and it aids in user driven updates via the VS Code command palette option `Zowe Explorer: Update Profile Configuration Schema`.
+During the extension's activation and registration with Zowe Explorer, if the extension is a Data Provider it is important to include a schema version using [semantic versioning](https://semver.org/) in the meta-data information passed to the `initForZowe` method.  Including the version number helps ensure global team configuration schemas are updated on file if there is a meta-data change in the profile properties during registration of a new version and it aids in user driven updates via the VS Code command palette option `Zowe Explorer: Update Profile Configuration Schema`.
 
 ## About Zowe CLI profiles
 
