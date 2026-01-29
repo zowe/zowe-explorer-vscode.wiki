@@ -5,7 +5,7 @@ Let **X** be the major version number and **Y** be the minor version number. For
 Before publishing a **minor** release, we must first follow these steps:
 
 1. Create a branch based off of `main` at beginning of code freeze to act as a checkpoint for the release (`release/X.Y`). This branch should contain any final adjustments to the changelog, as well as last-minute necessary changes. 
-2. Create a pull request in the [zowe-install-packaging](https://github.com/zowe/zowe-install-packaging/blob/v3.x/rc/manifest.json.template) repo (`v3.x/rc` or `v2.x/rc` branch) that updates the Zowe Explorer release branch in the `manifest.json.template` file. This is used to generate NOTICES files.
+2. Create a pull request in the [zowe-install-packaging](https://github.com/zowe/zowe-install-packaging/blob/v3.x/rc/manifest.json.template) repo (`v3.x/rc` or `v2.x/rc` branch) that updates the Zowe Explorer release tag in the `manifest.json.template` file. You can use a commit hash instead of a tag if the new release hasn't been tagged yet. This is used to generate NOTICES files.
 <!-- 2. **For v3 only:** Upload l10n terms to [POEditor](https://poeditor.com/projects/view?id=698824) to give contributors an opportunity to translate new terms before the release is published.
     1. In GitHub, download the file [poeditor.json](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/l10n/poeditor.json) file from the release branch.
     2. In the POEditor project, select the "Import" tab and upload the JSON file. -->
