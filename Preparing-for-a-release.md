@@ -49,6 +49,12 @@ The deployment workflow will perform the following steps:
 
 After the release is published, one more step remains. Review the draft GitHub release, make any desired updates to the release notes, and publish it.
 
+## Consider updating VS Code minimum engine version
+
+If a major version of Node is no longer supported, we can remove that version from CI and update the Node build stages to align with the latest LTS releases. This allows us to keep our dependencies up-to-date and maintains alignment with Node.js version lifecycles.
+
+Then, we should update our VS Code minimum engine version to align with the earliest LTS release of Node.js still in support.
+
 ## Manual versioning
 
 **Note:** If you ever need to manually update the version number across all files in your branch, follow the steps below. Typically this is not necessary because the deployment workflow can now update the version number automatically.
