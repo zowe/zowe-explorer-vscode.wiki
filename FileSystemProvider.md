@@ -9,7 +9,7 @@
   - [Get contents of a USS file, Data Set, or spool file](#get-contents-of-a-uss-file-data-set-or-spool-file)
   - [Get entries of a USS folder, PDS, or job](#get-entries-of-a-uss-folder-pds-or-job)
   - [Get resource statistics](#get-resource-statistics)
-
+  - [Reuse similar ongoing requests](#Reuse similar ongoing requests)
 </details>
 
 ---
