@@ -162,3 +162,27 @@ To retrieve statistics for any resource URI, use the `vscode.workspace.fs.stat` 
 - Returns a `FileStat` object containing metadata about the URI, such as its type, size, and timestamps
 - For USS files and Data Sets, this also contains e-tag and encoding information
 - For jobs, this contains the `IJob` or `IJobFile` object depending on the resource (job or spool)
+
+### Reuse similar ongoing requests
+
+When building your own custom provider using BaseProvider, you can wrap your remote operations inside the executeWithReuse method.
+
+- This method executes your operation with reuse logic to avoid duplicate network requests for the same resource.
+
+- It requires an options object containing a keyGenerator to identify the request, a checkLocal function to see if a remote lookup is even necessary, and an execute function where your actual remote fetching logic lives.
+
+```typescript
+public async readDirectory(uri: vscode.Uri): Promise<[string, vscode.FileType][]> {
+    const dir = await this.executeWithReuse<MyCustomDirectory>(uri, {
+        // Generate a unique cache key for this request, this allows requests that generate the same key as another to be reused rather 
+        // than issuing another request
+        keyGenerator: (u) => "list_" + this.getQueryKey(u) + u.path,
+        // Check if the directory already exists locally in the provider
+        checkLocal: () => !!this._lookupAsDirectory(uri, true),
+        // The implementation containing your remote API calls
+        execute: () => this.readDirectoryImplementation(uri),
+    });
+
+    return Array.from(dir.entries.entries()).map((e) => [e[0], e[1].type]);
+}
+```
