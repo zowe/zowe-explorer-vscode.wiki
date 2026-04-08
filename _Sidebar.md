@@ -4,6 +4,7 @@
 
 **Using Zowe Explorer**
 
+- [[Zowe Explorer Architecture Map]]
 - [[Usage in Remote Environments]]
 - [[Working with Proxy Servers]]
 
