@@ -1,5 +1,3 @@
-# Zowe Explorer Architecture Map
-
 ## Overview
 
 This document provides a comprehensive architecture map of the Zowe Explorer VS Code extension ecosystem, detailing how the main extension connects to the Zowe Explorer API and extensibility framework, and how external extensions like the zFTP extension integrate with the system.
