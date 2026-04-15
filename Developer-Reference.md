@@ -4,7 +4,7 @@ Use this page for cross-cutting development references that do not fit setup, co
 
 ## Contents
 
-- [Localization (v2 and below)](#localization-v2-and-below)
+- [Localization (v2)](#localization-v2-and-below)
 - [Localization (v3 and next)](#localization-v3-and-next)
 - [Logging](#logging)
 - [Keybinding reference chart](#keybinding-reference-chart)
