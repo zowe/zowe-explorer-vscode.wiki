@@ -22,7 +22,6 @@
 - [[Developer Reference]]
 - [[Developing for Theia]]
 - [[File Save Flow]]
-- [[Logging]]
 - [[Menu Commands]]
 
 **Testing Process**

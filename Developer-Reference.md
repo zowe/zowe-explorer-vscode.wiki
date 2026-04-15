@@ -6,6 +6,7 @@ Use this page for cross-cutting development references that do not fit setup, co
 
 - [Localization (v2 and below)](#localization-v2-and-below)
 - [Localization (v3 and next)](#localization-v3-and-next)
+- [Logging](#logging)
 - [Keybinding reference chart](#keybinding-reference-chart)
 - [Related developer references](#related-developer-references)
 
@@ -111,9 +112,23 @@ Use this chart when assessing new keybinding choices across platforms and common
 
 - <https://en.wikipedia.org/wiki/Table_of_keyboard_shortcuts>
 
+## Logging
+
+Logging is essential for troubleshooting and debugging. Use `ZoweLogger` to write logs to both the Zowe Explorer log file and the VS Code output channel (`Zowe Explorer`) in one call.
+
+### Log levels
+
+- `ZoweLogger.trace`: Fine-grained application behavior details.
+- `ZoweLogger.debug`: Diagnostic information for troubleshooting.
+- `ZoweLogger.info`: Routine application operation messages.
+- `ZoweLogger.warn`: Potentially harmful occurrence messages.
+- `ZoweLogger.error`: Serious problem occurrence messages.
+- `ZoweLogger.fatal`: Catastrophic error event messages.
+
+The extension log level setting is `zowe.logger` and defaults to `INFO`. To read this setting in code, use `ZoweLogger.getLogSetting()`.
+
 ## Related developer references
 
-- [[Logging]]
 - [[Menu Commands]]
 - [[File Save Flow]]
 - [[Developing for Theia]]
