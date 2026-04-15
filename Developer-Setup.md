@@ -9,6 +9,7 @@ Developers can install the Visual Studio Code Extension for Zowe, which lets use
 - [(v3) Behavior-driven Integration Tests](#behavior-driven-integration-tests-v3)
 - [Theia Regression Tests](#theia-regression-tests-v2-and-below)
 - [Localization](#localization)
+- [Building with local changes to Zowe CLI](#building-with-local-changes-to-zowe-cli)
 - [Packaging](#packaging)
 
 ## Install in VS Code from source
@@ -261,6 +262,28 @@ For more information about l10n and contributing visit this readme: https://gith
    3. Affiliation with Zowe
 
 3. You should receive a response within 3 business days and be added to the Zanata Zowe VS Code Extension project. Click [here](http://docs.zanata.org/en/release/user-guide/translator-guide/) for more information about how to use Zanata to translate.
+
+## Building with local changes to Zowe CLI
+
+When you are working on upstream changes in Zowe CLI package and want to start consuming it in Zowe Explorer before the feature is merged and version bumped in Zowe Explorer package, it is difficult to get a working solution to override using public package version from `node_modules` with your local changes. 
+
+First, you need to make sure that your local changes in Zowe CLI are sitting on the same minor version as the one that Zowe Explorer is currently using. You may find that this sentence is irrelevant based on whatever changes are being made in the minor versions, however sometimes there are changes between minor versions that are not in sync with what is in Zowe Explorer and the ZE build will fail.
+
+Let's say in this scenario you have changed a method in `zowe-cli/packages/zosfiles`. 
+
+To pull in those changes, first run `npm build` in that location, then `npm pack`. This will create a temporary `.tgz` npm package file.
+
+Now in the Zowe Explorer `package.json`, in the dependencies, navigate to `@zowe/zos-files-for-zowe-sdk` and set it to `"file:<relative path to zowe-cli repo from zowe explorer repo>/packages/zosfiles/zowe-zos-files-for-zowe-sdk-<version>.tgz"`. For example, if zowe-explorer-vscode and zowe-cli repos are next to each other, and version is 8.15.3, it would be `"file:../../../zowe-cli/packages/zosfiles/zowe-zos-files-for-zowe-sdk-8.31.5.tgz"`.
+
+Remember that if your changes includes any other changes to other SDK packages, you also need to repeat the above steps for those packages.
+
+If your changes are being used in zowe-explorer-api, you also need to do the same in that area's `package.json` file.
+
+Finally, if you are facing issues with circular dependencies for no apparent reason, temporarily remove `&& pnpm madge` command from the `build` step in the package.json `scripts` section. 
+
+Now run `pnpm install && pnpm build` in the Zowe Explorer repository root to pull in the local packages and build with them. Now you can develop on top of your local changes.
+
+Note: there is also the ability to use `link:` syntax in the package.json files with just the path to the npm package root rather than building the npm package, however this is found to be a lot more fragile in that sometimes npm will still try to pull in dependencies from `node_modules` which will cause the build to fail. Sometimes it works, sometimes it doesn't but this whole process is already annoying so just see what works for you.
 
 ## Packaging
 
