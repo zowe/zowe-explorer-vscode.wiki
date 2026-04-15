@@ -36,7 +36,7 @@ Pick the branch first, then use the matching package manager commands in the sec
 Use commands for your target stream:
 
 <details>
-<summary>v2 (`v2-lts`)</summary>
+<summary>v2 (<code>v2-lts</code>)</summary>
 <pre>
 yarn
 yarn build
@@ -44,7 +44,7 @@ yarn build
 </details>
 
 <details>
-<summary>v3 (`main`)</summary>
+<summary>v3 (<code>main</code>)</summary>
 <pre>
 pnpm install
 pnpm run build
@@ -58,7 +58,7 @@ Build Zowe Explorer as a VSIX file and install it in VS Code.
 ### Build a VSIX
 
 <details>
-<summary>v2 (`v2-lts`)</summary>
+<summary>v2 (<code>v2-lts</code>)</summary>
 <pre>
 yarn install
 yarn workspace vscode-extension-for-zowe package
@@ -66,7 +66,7 @@ yarn workspace vscode-extension-for-zowe package
 </details>
 
 <details>
-<summary>v3 (`main`)</summary>
+<summary>v3 (<code>main</code>)</summary>
 <pre>
 pnpm install
 pnpm --filter vscode-extension-for-zowe package
