@@ -19,13 +19,15 @@
 
 - [[Contributor Guidance]]
 - [[Developer Setup]]
+- [[Developer Reference]]
 - [[Developing for Theia]]
 - [[File Save Flow]]
 - [[Logging]]
 - [[Menu Commands]]
 
-**Testing process**
+**Testing Process**
 
+- [[Testing Setup and Execution]]
 - [[Unit Tests]]
 - [[Unit Test Structure]]
 - [[Manual Profile Testing]]
