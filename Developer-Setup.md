@@ -101,14 +101,14 @@ For full testing setup and execution details (v3 E2E, v3 integration, v2 Theia r
 Use packaging commands based on your target stream to package all in the repository:
 
 <details>
-<summary>v2 (`v2-lts`)</summary>
+<summary>v2 (<code>v2-lts</code>)</summary>
 <pre>
 yarn package
 </pre>
 </details>
 
 <details>
-<summary>v3 (`main`)</summary>
+<summary>v3 (<code>main</code>)</summary>
 <pre>
 pnpm run package
 </pre>
