@@ -8,14 +8,6 @@ Import the Feature Flags from the Zowe Explorer API:
 import { FeatureFlags, FeatureFlagsAccess, FlagAccessLevel } from "@zowe/zowe-explorer-api";
 ```
 
-### Initialization
-
-Initialize the feature flags system during extension activation:
-
-```typescript
-await FeatureFlags.init();
-```
-
 ### Setting and Getting Flags
 
 ```typescript
