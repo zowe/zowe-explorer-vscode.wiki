@@ -1,5 +1,3 @@
-# Feature Flags
-
 The Feature Flags system provides a way to manage feature toggles and configuration options in Zowe Explorer extensions.
 
 ## Basic Usage
