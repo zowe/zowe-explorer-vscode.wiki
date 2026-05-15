@@ -8,18 +8,18 @@ So far you're expected to go level by level implementing the test.
 
 ### Level #1
 Here we expect you to do 3 things mainly:
-- `jest.mock` nodejs `fs` module if it's used inside of the tested functionality;
+- `vi.mock` nodejs `fs` module if it's used inside of the tested functionality;
 - Define `createGlobalMocks()` function (this one includes overrides for definitions of functions/methods in **global packages** of the app);
 - Define **`describe()`** blocks (simple, right? but there're still some rules);
 
-**`createGlobalMocks()`** is a function which has only one purpose - give you the centralised point to mock global dependencies. If you want to change the actual implementation of some function to `jest.fn()`, it's the right place to do it.
+**`createGlobalMocks()`** is a function which has only one purpose - give you the centralised point to mock global dependencies. If you want to change the actual implementation of some function to `vi.fn()`, it's the right place to do it.
 There are two ways of doing it, though.
 
 **First**, with transit object to access your mocks in the actual test:
 ```typescript
 function createGlobalMocks() {
     const newVariables = {
-        showInfoMessage: jest.fn()
+        showInfoMessage: vi.fn()
     };
 
     Object.defineProperty(vscode.window, "showInformationMessage", { value: newVariables.showInfoMessage });
@@ -32,12 +32,12 @@ So you use this function in the actual **it** block and the returned object now 
 **Second**, without transit object:
 ```typescript
 function createGlobalMocks() {
-   Object.defineProperty(vscode.window, "showInformationMessage", { value: jest.fn() });
+   Object.defineProperty(vscode.window, "showInformationMessage", { value: vi.fn() });
 }
 ```
 It is a shorter definition, but it contains one problem: the TypeScript compiler needs to be told about the mocked function, so after the definition of the function you need to define another one:
 ```typescript
-const mocked = <T extends (...args: any[]) => any>(fn: T): jest.Mock<ReturnType<T>> => fn as any;
+const mocked = <T extends (...args: any[]) => any>(fn: T): vi.Mock<ReturnType<T>> => fn as any;
 ```
 So you can wrap `vscode.window.showInformationMessage` and use its mocked functionality.
 
@@ -48,7 +48,7 @@ For **`describe()`** blocks we have only one requirement - _naming standard_. It
 ### Level #2
 In this section the whole work is going to happen inside the **`describe`** block. Here we do two things:
 - Define `createBlockMocks`;
-- (Optionally) restore function spies using `jest.restoreAllMocks()`;
+- (Optionally) restore function spies using `vi.restoreAllMocks()`;
 - Define **`it()`** blocks;
 
 **`createBlockMocks()`** is a sibling of **`createGlobalMocks()`** but it always returns an object with mocks and you generate things which are related to the scope of the current test only. Let's say you need the Imperative Profile mock and Dataset Tree to be used as dependencies.
@@ -67,9 +67,9 @@ function createBlockMocks() {
 
 After you can just use your function inside of **`it()`** block and utilise those mocks. Also you can see that we use so called **creators**; they are meant to be used inside of the above function, so if you need some mock check in **creators** folder first.
 
-Also if you used the `jest.spyOn()` method inside of your test it would good idea to add:
+Also if you used the `vi.spyOn()` method inside of your test it would good idea to add:
 ```typescript
-afterAll(() => jest.restoreAllMocks());
+afterAll(() => vi.restoreAllMocks());
 ```
 So your other tests won't be affected after the current **`describe()`** block is finished.
 
