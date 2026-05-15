@@ -130,7 +130,7 @@ In brief——your unit tests shouldn’t share dependencies, otherwise they wil
 
 If you still need to share some mocks between test cases, be sure that you move them outside of the exact test case (to **describe** block level at the very least, or preferably to a `__mocks__` folder and a logically named file).
 
-If your tests are isolated properly you can use a simple _[resetAllMocks](https://vitest.dev/api/vi.html%23vi-resetallmocks)_ in _[beforeEach/afterEach](https://vitest.dev/api/%23setup-and-teardown)_ to be sure that your mocks are reset.
+If your tests are isolated properly you can use a simple _[resetAllMocks](https://vitest.dev/api/vi.html#vi-resetallmocks)_ in _[beforeEach/afterEach](https://vitest.dev/api/#setup-and-teardown)_ to be sure that your mocks are reset.
 
 ### Each Unit Test should have a clear purpose
 
@@ -176,9 +176,9 @@ Here I would like to give you some tips about the exact implementation of specif
 
 Don’t verify the **number** of calls, but instead **how** the target function was called. I’ve shown a bad example above, but generally speaking you should segregate possible scenarios on:
 
-1. **Function wasn’t executed** - here you shouldn't worry about the function arguments, because execution didn’t occur. The correct way would be to verify it using [toHaveBeenCalled](https://vitest.dev/api/expect.html%23tohavebeencalled).
+1. **Function wasn’t executed** - here you shouldn't worry about the function arguments, because execution didn’t occur. The correct way would be to verify it using [toHaveBeenCalled](https://vitest.dev/api/expect.html#tohavebeencalled).
     
-2. **Function was executed** - here the arguments/results are more important than simple function calls, because the number of calls give you no information about how exactly the function was executed. For better testing, verify the arguments which were [passed into the function](https://vitest.dev/api/expect.html%23tohavebeencalled) (`expect(executeCommand.mock.calls.map((call) => call[0])).toEqual(["workbench.action.nextEditor", "workbench.action.nextEditor", "workbench.action.nextEditor"]);`) or [check the results](https://vitest.dev/api/mock.html%23mock-results) of the call, if you don’t have direct access to the function in the test.
+2. **Function was executed** - here the arguments/results are more important than simple function calls, because the number of calls give you no information about how exactly the function was executed. For better testing, verify the arguments which were [passed into the function](https://vitest.dev/api/expect.html#tohavebeencalled) (`expect(executeCommand.mock.calls.map((call) => call[0])).toEqual(["workbench.action.nextEditor", "workbench.action.nextEditor", "workbench.action.nextEditor"]);`) or [check the results](https://vitest.dev/api/mock.html#mock-results) of the call, if you don’t have direct access to the function in the test.
 
 ### Know your mocks
 
@@ -195,12 +195,12 @@ When you want to mock data or a function, check under which category of usage it
 
 The principal question for this topic sounds like: do I need to override the function?
 
-- If **yes**, it means you would like to intentionally cut off the existing function implementation. One good example might be to prevent attempts to connect to the server. Or perhaps you don't care about the logic inside the function at all and you just want to [mock the return value](https://vitest.dev/api/mock.html%23mockreturnvalue);
+- If **yes**, it means you would like to intentionally cut off the existing function implementation. One good example might be to prevent attempts to connect to the server. Or perhaps you don't care about the logic inside the function at all and you just want to [mock the return value](https://vitest.dev/api/mock.html#mockreturnvalue);
     
 - If **no**, it means you need to keep the function's existing implementation, because what it does is valuable for the unit test (e.g. you are trying to verify calls to some util which formats data, and those results are used later);
     
 
-In the first case you should use [vi.fn()](https://vitest.dev/api/vi.html%23vi-fn); in the second [vi.spyOn](https://vitest.dev/api/vi.html%23vi-spyon). Also a good substitute for **spyOn** may be [mockRestore](https://vitest.dev/api/mock.html%23mockrestore) which will allow you to mock one function call in sequence, but will restore original implementation for others. Also keep in mind that the recommended way of mocking functions is to **keep mocks on the level of the module** where they’re used, e.g.:
+In the first case you should use [vi.fn()](https://vitest.dev/api/vi.html#vi-fn); in the second [vi.spyOn](https://vitest.dev/api/vi.html#vi-spyon). Also a good substitute for **spyOn** may be [mockRestore](https://vitest.dev/api/mock.html#mockrestore) which will allow you to mock one function call in sequence, but will restore original implementation for others. Also keep in mind that the recommended way of mocking functions is to **keep mocks on the level of the module** where they’re used, e.g.:
 
 JavaScript
 
