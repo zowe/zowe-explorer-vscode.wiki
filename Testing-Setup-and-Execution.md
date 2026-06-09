@@ -22,6 +22,7 @@ To run end-to-end tests, define a `.env` file in `packages/zowe-explorer/__tests
 
 ```yaml
 # Path to the Zowe home folder where configurations are stored (relative to current directory)
+# Absolute paths are allowed.
 ZOWE_TEST_DIR=".zowe"
 
 # Profile variables
