@@ -50,7 +50,6 @@ Once configured:
 
 > [!IMPORTANT]
 > On macOS, additional setup may be required:
-> - Tests may fail to launch with newer VS Code builds due to a Webdriver v8 incompatibility. Set `ZE_TEST_VSCODE_VER="1.93.1"`.
 > - Native context menus are not Webdriver-controlled, so AppleScript is used. Grant Accessibility permission to VS Code in macOS Settings (`Privacy & Security` -> `Accessibility`).
 
 ### Execute from VS Code
