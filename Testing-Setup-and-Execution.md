@@ -49,7 +49,7 @@ Once configured:
 3. Run tests with `pnpm test:e2e`.
 
 > [!IMPORTANT]
-> On macOS, additional setup may be required:
+> On macOS, additional setup is required:
 > - Native context menus are not Webdriver-controlled, so AppleScript is used. Grant Accessibility permission to VS Code in macOS Settings (`Privacy & Security` -> `Accessibility`).
 
 ### Execute from VS Code
