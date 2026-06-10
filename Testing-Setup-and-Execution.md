@@ -51,7 +51,9 @@ Once configured:
 3. Run tests with `pnpm test:e2e`.
 
 > [!IMPORTANT]
-> **On macOS, additional setup is required:** Native context menus are not Webdriver-controlled, so AppleScript is used. Grant Accessibility permission to VS Code in macOS Settings (`Privacy & Security` -> `Accessibility`).
+> **On macOS**:
+> - **Additional setup is required:** Native context menus are not Webdriver-controlled, so AppleScript is used. Grant Accessibility permission to VS Code in macOS Settings (`Privacy & Security` -> `Accessibility`).
+> - **ChromeDriver fails to launch:** If `chromedriver` fails to launch (seen in test logs) or the VS Code window never opens, ensure that your Zowe Explorer repo folder is not in a protected location. Apple's TCC protects user locations such as the Desktop, Documents, and Downloads folders. If the repository is located in one of these protected folders, try re-locating it and then re-run the tests from the new path. 
 
 ### Execute from VS Code
 
