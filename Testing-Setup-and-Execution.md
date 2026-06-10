@@ -15,6 +15,7 @@ For development setup and contribution expectations that also reference unit tes
 ## End-to-end tests (v3)
 
 Set up and execute end-to-end tests for Zowe Explorer.
+**Note:** We recommend using Node v22.x for the tests until an issue is resolved with Node v24.x around Chromedriver access.
 
 ### Test profile data
 
