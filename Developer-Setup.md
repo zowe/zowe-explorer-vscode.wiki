@@ -36,7 +36,7 @@ Pick the branch first, then use the matching package manager commands in the sec
 Use commands for your target stream:
 
 > [!NOTE]
-> (V2 only) If `npmjs.org` is blocked by your firewall, the `yarn` command will fail. Ensure you have Yarn V1 installed (`yarn -v`) and are logged into a private registry that mirrors NPM (`npm whoami`). Then run `yarn install-private` to install dependencies.
+> (V2 only) If `npmjs.org` is blocked by your firewall, the first `yarn` command will fail. Ensure you have Yarn V1 installed (`yarn -v`) and are logged into a private registry that mirrors NPM (`npm whoami`). Then run `yarn install-private` to install dependencies.
 
 <details>
 <summary>v2 (<code>v2-lts</code>)</summary>
