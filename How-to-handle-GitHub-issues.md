@@ -27,8 +27,8 @@ The following actions will be taken by individual engineers as they categorize a
     - The creator is **NOT** known to you as a high-profile / highly-motivated Zowe consumer.
     - Add the following comment to the issue:
       > The squad has reviewed this issue and determined the request lacks sufficient appeal for the broader Zowe community.
-
-While no dev work by the squad is planned for this item, we welcome contributions from the community for squad review. For now, this enhancement is being closed.
+      >
+      > While no dev work by the squad is planned for this item, we welcome contributions from the community for squad review. For now, this enhancement is being closed.
 
     - If the issue is not reproducible, or a duplicate, add an appropriate comment.
     - Ensure that the issue priority is priority-low.
