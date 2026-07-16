@@ -26,7 +26,10 @@ The following actions will be taken by individual engineers as they categorize a
     - You are unaware of any plans to address the issue in the current quarter, or in the next quarter.
     - The creator is **NOT** known to you as a high-profile / highly-motivated Zowe consumer.
     - Add the following comment to the issue:
-      > This enhancement has had no activity for 12 months. The issue also has less than 10 up-votes by the community. No action on this enhancement is targeted for the next 2 calendar quarters. Therefore, this enhancement is being closed. If you feel that this enhancement should continue to be available for community up-votes, you may reopen this issue.
+      > The squad has reviewed this issue and determined the request lacks sufficient appeal for the broader Zowe community.
+
+While no dev work by the squad is planned for this item, we welcome contributions from the community for squad review. For now, this enhancement is being closed.
+
     - If the issue is not reproducible, or a duplicate, add an appropriate comment.
     - Ensure that the issue priority is priority-low.
     - Close the issue as “not planned”.  To gather statistics, we want to differentiate issues for which we deliver a change (Close as completed) and those issues that were administratively closed (Close as not planned).
