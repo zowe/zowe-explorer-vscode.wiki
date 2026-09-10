@@ -58,6 +58,75 @@ The function returns `true` if:
 
 If either of these conditions are not met, the function returns `false`.
 
+## Logging in and out of an authentication service
+
+Starting with Zowe Explorer **v3.7.0**, extenders can trigger the same login and logout flows that Zowe Explorer's "Log in to Authentication Service" and "Log out from Authentication Service" tree actions use. Both are exposed in the Zowe Explorer API extender interface.
+
+Pass either the profile name or a loaded profile - only the profile name is used, and it must resolve to a profile that Zowe Explorer has loaded.
+
+```ts
+const zoweExplorerApi = ZoweVsCodeExtension.getZoweExplorerApi("3.7.0");
+const extenderApi = zoweExplorerApi?.getExplorerExtenderApi();
+
+const loggedIn = await extenderApi?.ssoLogin?.("my_profile");
+if (loggedIn) {
+    // token is stored; safe to retry the request that failed with 401
+}
+```
+
+Both methods are optional on the interface, so guard the call with `?.` (or request `"3.7.0"` from `getZoweExplorerApi`) to stay compatible with older Zowe Explorer versions.
+
+### What `ssoLogin` does
+
+`ssoLogin` looks up the token type reported by the registered `MainframeInteractions.ICommon` API for the profile's type (`getTokenTypeName()`) and branches on it:
+
+- **API ML token type** (`apimlAuthenticationToken`): performs an SSO login and prefers storing the token on the base profile.
+- **Any other token type**: performs a direct-connect login against the service and stores the token on the service profile.
+
+The user is prompted for credentials or a certificate as needed. On success, Zowe
+Explorer shows a confirmation message, fires [`ZoweVsCodeExtension.onProfileUpdated`](#detecting-when-a-profile-has-been-updated), and unlocks the profile through `AuthHandler.unlockProfile`.
+
+If the profile's type does not report a token type, login is not attempted and the method returns `false`.
+
+### What `ssoLogout` does
+
+`ssoLogout` revokes the token and removes it from whichever profile holds it (base or service), then fires `ZoweVsCodeExtension.onProfileUpdated`.
+
+Because there is no tree node involved when calling through this API, active filters
+on Zowe Explorer's Data Sets, USS, and Jobs trees are **not** cleared - unlike the tree
+context-menu action, which clears them. Refresh or clear any state on your side if
+your extension depends on the session being reset.
+
+### Return values and error handling
+
+Both methods resolve to `true` on success and `false` on failure. Failures are already
+reported to the user by Zowe Explorer with an error message and written to the Zowe
+Explorer
+log, so avoid showing a second error of your own - branch on the return value instead.
+
+Both methods **throw** if no profile exists with the given name, so wrap the call in
+`try`/`catch` if the name comes from user input or persisted state:
+
+```ts
+try {
+    if (!(await extenderApi?.ssoLogin?.(profileName))) {
+        // user cancelled, or login failed; Zowe Explorer already notified them
+        return;
+    }
+} catch (err) {
+    // no profile named `profileName` is loaded
+}
+```
+
+### When to use these
+
+Use `ssoLogin` when your extension detects an expired or missing token - typically after a 401 response - and you want the user re-authenticated through Zowe Explorer so the refreshed credentials are shared across every extension using the same profile.
+
+Both methods are interactive and may show prompts, so call them in response to a user action or a failed request. Do not call them in a loop, on activation, or on a timer.
+
+If you want Zowe Explorer to own the whole "profile is locked, ask the user, retry" flow instead, prefer
+[`AuthHandler.promptForAuthentication()`](#prompt-users-to-authenticate-a-profile), which calls into these same login paths and handles the profile lock for you.
+
 ## Detecting when a profile has been updated
 
 If a profile was re-authenticated through Zowe Explorer, the `ZoweVsCodeExtension.onProfileUpdated` event is fired with the updated profile object. This allows extenders to subscribe to profile changes and proceed forward once a specific profile was successfully re-authenticated. 
