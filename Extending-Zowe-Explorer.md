@@ -110,11 +110,16 @@ A Zowe CLI profiles access extension is a Zowe Explorer extension that uses the 
 
 When creating such an extension you need to follow the steps described above for accessing the Zowe Explorer API. Then by calling the `getExplorerExtenderApi()` operation on the returned object you have access to various operations on profiles. See the [ZoweExplorerExtender.ts](https://github.com/zowe/vscode-extension-for-zowe/blob/main/packages/zowe-explorer/src/ZoweExplorerExtender.ts) file in the main `zowe-explorer` package for details on the implementation of the various operations.
 
-The currently provided operations initialize the user's profiles directory with any new profile types provided by the extender, trigger a reload from disk to pick up any newly registered profile types and external user changes (for example, after the user adds/updates profiles via Zowe CLI), as well as provide full access to all currently loaded profiles available in Zowe Explorer.
+The currently provided operations initialize the user's profiles directory with any new profile types provided by the extender, trigger a reload from disk to pick up any newly registered profile types and external user changes (for example, after the user adds/updates profiles via Zowe CLI), provide full access to all currently loaded profiles available in Zowe Explorer, as well as log a profile in to or out of its authentication service.
 
-- `initForZowe(profileType: string, profileTypeConfigurations: ICommandProfileTypeConfiguration[]): Promise<void>`
+- `initForZowe(profileType: string, profileTypeConfigurations:
+ICommandProfileTypeConfiguration[]): Promise<void>`
 - `reloadProfiles(): Promise<void>`
 - `getProfilesCache(): ProfilesCache`
+- `ssoLogin(profile: string | imperative.IProfileLoaded): Promise<boolean>` - Zowe Explorer 3.7.0 or newer
+- `ssoLogout(profile: string | imperative.IProfileLoaded): Promise<boolean>` - Zowe Explorer 3.7.0 or newer
+
+`ssoLogin` and `ssoLogout` run the same token-based login and logout flows as the "Log in to Authentication Service" and "Log out from Authentication Service" tree actions, letting an extender re-authenticate a profile without the user going to the Zowe Explorer tree view. Both are optional on the interface, so guard the call with `?.` if your extension supports Zowe Explorer versions older than 3.7.0. See [Logging in and out of an authentication service](https://github.com/zowe/zowe-explorer-vscode/wiki/Handling-profiles-and-related-errors#logging-in-and-out-of-an-authentication-service) for details.
 
 Here is a simple example for loading and navigating the available profiles by type.
 
