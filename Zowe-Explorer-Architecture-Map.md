@@ -5,11 +5,11 @@ Zowe Explorer separates its user interface from the protocol implementations use
 The supported connection paths include:
 
 - **z/OSMF**, provided by the main extension.
-- **SSH**, powered by Zowe Remote SSH (ZRS) and integrated into Zowe Explorer starting with version 3.6.
+- **SSH**, powered by Zowe Remote SSH (ZO) and integrated into Zowe Explorer starting with version 3.6.
 - **FTP**, provided by the separately installed Zowe Explorer FTP extension.
 - Additional implementations registered through the extensibility API.
 
-SSH support does not require a separate Zowe Remote SSH VS Code extension. Its Explorer integration is maintained in the `zowex-for-zowe-explorer` workspace package, while its SDK and native z/OS implementation are maintained in the [Zowe Remote SSH repository](https://github.com/zowe/zowex).
+SSH support does not require a separate Zowe Remote SSH VS Code extension. Its Explorer integration is maintained in the `zowex-for-zowe-explorer` workspace package, while its SDK and native z/OS implementation are maintained in the [Zowe Remote SSH repository](https://github.com/zowe/zo).
 
 ## Repository Structure
 
@@ -172,7 +172,7 @@ Deployment and execution require:
 
 A compiler is a build-system requirement, not a normal deployment-target requirement.
 
-See the [ZRS target-system prerequisites](https://github.com/zowe/zowex#prerequisites) and [configuration and deployment guide](https://docs.zowe.org/stable/getting-started/ze-configuring-zowe-remote-ssh) for current requirements.
+See the [ZRS target-system prerequisites](https://github.com/zowe/zo#prerequisites) and [configuration and deployment guide](https://docs.zowe.org/stable/getting-started/ze-configuring-zowe-remote-ssh) for current requirements.
 
 ### Installation Directory
 
@@ -265,5 +265,5 @@ SSH demonstrates this separation while being integrated into the main extension.
 - [Integrated SSH implementation](https://github.com/zowe/zowe-explorer-vscode/tree/main/packages/zowex-for-zowe-explorer/src)
 - [SSH client cache and deployment decisions](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowex-for-zowe-explorer/src/SshClientCache.ts)
 - [Native artifact packaging](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/scripts/copyPrebuilds.js)
-- [Zowe Remote SSH SDK](https://github.com/zowe/zowex/tree/main/packages/sdk)
+- [Zowe Remote SSH SDK](https://github.com/zowe/zo/tree/main/packages/sdk)
 - [Zowe Remote SSH configuration and deployment](https://docs.zowe.org/stable/getting-started/ze-configuring-zowe-remote-ssh)
