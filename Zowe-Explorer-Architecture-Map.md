@@ -1,533 +1,269 @@
 ## Overview
 
-This document provides a comprehensive architecture map of the Zowe Explorer VS Code extension ecosystem, detailing how the main extension connects to the Zowe Explorer API and extensibility framework, and how external extensions like the zFTP extension integrate with the system.
+Zowe Explorer separates its user interface from the protocol implementations used to access z/OS resources. Tree views, filesystem providers, and command handlers use common API contracts; the selected profile determines which implementation handles an operation.
+
+The supported connection paths include:
+
+- **z/OSMF**, provided by the main extension.
+- **SSH**, powered by Zowe Remote SSH (ZRS) and integrated into Zowe Explorer starting with version 3.6.
+- **FTP**, provided by the separately installed Zowe Explorer FTP extension.
+- Additional implementations registered through the extensibility API.
+
+SSH support does not require a separate Zowe Remote SSH VS Code extension. Its Explorer integration is maintained in the `zowex-for-zowe-explorer` workspace package, while its SDK and native z/OS implementation are maintained in the [Zowe Remote SSH repository](https://github.com/zowe/zowex).
 
 ## Repository Structure
 
-The Zowe Explorer project is organized as a monorepo with three main packages:
+The main runtime packages in the Zowe Explorer monorepo are:
 
-```
+```text
 zowe-explorer-vscode/
-├── packages/
-│   ├── zowe-explorer/              # Main VS Code extension
-│   ├── zowe-explorer-api/          # API and extensibility framework
-│   └── zowe-explorer-ftp-extension/ # FTP protocol extension
+└── packages/
+    ├── zowe-explorer/                # Main extension, UI, and API registry
+    ├── zowe-explorer-api/            # Shared contracts and extensibility framework
+    ├── zowex-for-zowe-explorer/      # Integrated SSH APIs and server lifecycle integration
+    └── zowe-explorer-ftp-extension/  # Optional FTP extension
 ```
 
----
+The SSH integration depends on `@zowe/zowex-for-zowe-sdk`. That SDK provides the SSH/JSON-RPC client and the utilities used to deploy the native server.
 
 ## High-Level Architecture
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#fff','primaryTextColor':'#000','primaryBorderColor':'#666','lineColor':'#666','secondaryColor':'#f4f4f4','tertiaryColor':'#fff','edgeLabelBackground':'#fff'}}}%%
-graph TB
+flowchart TB
     subgraph VSCode["VS Code Extension Host"]
-        subgraph ZE["Zowe Explorer Extension<br/>(packages/zowe-explorer)"]
-            DSTree["Dataset<br/>Tree View"]
-            USSTree["USS<br/>Tree View"]
-            JobsTree["Jobs<br/>Tree View"]
-            APIReg["ZoweExplorerApi<br/>Register"]
+        UI["Zowe Explorer<br/>Tree views, filesystem providers, and commands"]
+        Registry["ZoweExplorerApiRegister<br/>Selects APIs by profile type"]
+        Contracts["Zowe Explorer API<br/>MainframeInteraction contracts"]
 
-            DSTree --> APIReg
-            USSTree --> APIReg
-            JobsTree --> APIReg
-        end
+        Zosmf["Built-in z/OSMF APIs"]
+        Ssh["Integrated SSH APIs<br/>zowex-for-zowe-explorer"]
+        Cache["SshClientCache"]
+        Sdk["Zowe Remote SSH SDK<br/>ZSshClient"]
+        Ftp["Optional zFTP extension"]
 
-        subgraph API["Zowe Explorer API Package<br/>(packages/zowe-explorer-api)"]
-            subgraph Interfaces["MainframeInteraction Interfaces"]
-                IMvs["IMvs"]
-                IUss["IUss"]
-                IJes["IJes"]
-                ICommand["ICommand"]
-            end
-
-            subgraph RegClient["IApiRegisterClient Interface"]
-                RegMethods["- registerMvsApi()<br/>- registerUssApi()<br/>- registerJesApi()<br/>- getExplorerExtenderApi()"]
-            end
-
-            subgraph Accessor["ZoweVsCodeExtension (Accessor)"]
-                GetAPI["- getZoweExplorerApi()"]
-            end
-        end
-
-        subgraph FTP["zFTP Extension (External Extension)<br/>(packages/zowe-explorer-ftp-extension)"]
-            FtpMvs["FtpMvsApi<br/>(implements IMvs)"]
-            FtpUss["FtpUssApi<br/>(implements IUss)"]
-            FtpJes["FtpJesApi<br/>(implements IJes)"]
-            FtpReg["Registers via<br/>ZoweVsCodeExtension.getZoweExplorerApi()"]
-
-            FtpMvs -.-> FtpReg
-            FtpUss -.-> FtpReg
-            FtpJes -.-> FtpReg
-        end
-
-        APIReg --> Interfaces
-        FtpReg --> Accessor
+        UI --> Registry
+        Registry -.-> Contracts
+        Registry -->|"zosmf"| Zosmf
+        Registry -->|"ssh"| Ssh
+        Registry -->|"zftp"| Ftp
+        Ssh --> Cache
+        Cache --> Sdk
     end
 
-    VSCode --> Mainframe["Mainframe Systems<br/>(z/OS via z/OSMF, FTP,<br/>or other protocols)"]
+    subgraph Mainframe["z/OS"]
+        ZosmfService["z/OSMF REST services"]
+        SshService["Existing OpenSSH service"]
+        Native["Native ZRS process<br/>zo server"]
+        FtpService["FTP service"]
+        Resources["Data sets, USS files, jobs,<br/>and other supported resources"]
 
-    style VSCode fill:#f9f9f9,stroke:#333,stroke-width:2px,color:#000
-    style ZE fill:#e1f5ff,stroke:#01579b,stroke-width:2px,color:#000
-    style API fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
-    style FTP fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
-    style Mainframe fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px,color:#000
+        SshService --> Native
+        Native --> Resources
+        ZosmfService --> Resources
+        FtpService --> Resources
+    end
+
+    Zosmf <-->|"HTTPS / REST"| ZosmfService
+    Sdk <-->|"SSH exec channel / JSON-RPC"| SshService
+    Ftp <-->|"FTP"| FtpService
 ```
 
----
+## Component Responsibilities
 
-## Component Details
+### 1. Zowe Explorer (`packages/zowe-explorer`)
 
-### 1. Zowe Explorer Extension (`packages/zowe-explorer`)
+The main extension owns:
 
-**Purpose**: Main VS Code extension providing tree views and user interface for interacting with z/OS systems.
+- Extension activation and initialization.
+- Data Sets, USS, and Jobs tree views.
+- Virtual filesystem providers and editor integration.
+- Command handlers, webviews, logging, and profile management.
+- API registration and profile-based API lookup.
 
-**Key Components**:
+`ZoweExplorerApiRegister` registers the built-in z/OSMF and SSH implementations. Tree views and command handlers obtain an implementation through this registry rather than selecting a transport themselves.
 
-#### Entry Point
-
-- **[`extension.ts`](packages/zowe-explorer/src/extension.ts)**: Main activation function
-  - Initializes local storage and logging
-  - Creates profile management
-  - Initializes tree providers (Dataset, USS, Jobs)
-  - Returns `ZoweExplorerApiRegister` instance for extensibility
-
-#### Tree Providers
-
-- **[`DatasetTree`](packages/zowe-explorer/src/trees/dataset/DatasetTree.ts)**: Manages dataset tree view
-- **[`USSTree`](packages/zowe-explorer/src/trees/uss/USSTree.ts)**: Manages USS file system tree view
-- **[`JobTree`](packages/zowe-explorer/src/trees/job/JobTree.ts)**: Manages jobs tree view
-
-#### Extensibility Layer
-
-- **[`ZoweExplorerApiRegister`](packages/zowe-explorer/src/extending/ZoweExplorerApiRegister.ts)**:
-
-  - Singleton registry for API implementations
-  - Provides static methods to get API instances by profile
-  - Implements `IApiRegisterClient` interface
-  - Manages API lookups for MVS, USS, JES, and Command operations
-
-- **[`ZoweExplorerExtender`](packages/zowe-explorer/src/extending/ZoweExplorerExtender.ts)**:
-  - Implements `IApiExplorerExtender` interface
-  - Provides profile management and initialization for external extensions
-  - Handles Zowe configuration errors and validation
-
-#### File System Providers
-
-- **[`DatasetFSProvider`](packages/zowe-explorer/src/trees/dataset/DatasetFSProvider.ts)**: Virtual file system for datasets
-- **[`UssFSProvider`](packages/zowe-explorer/src/trees/uss/UssFSProvider.ts)**: Virtual file system for USS files
-- **[`JobFSProvider`](packages/zowe-explorer/src/trees/job/JobFSProvider.ts)**: Virtual file system for job outputs
-
-#### Command Providers
-
-- **[`ZoweCommandProvider`](packages/zowe-explorer/src/commands/ZoweCommandProvider.ts)**: Abstract base class for mainframe command execution
-- **[`MvsCommandHandler`](packages/zowe-explorer/src/commands/MvsCommandHandler.ts)**: Handles MVS console commands
-- **[`TsoCommandHandler`](packages/zowe-explorer/src/commands/TsoCommandHandler.ts)**: Handles TSO commands
-- **[`UnixCommandHandler`](packages/zowe-explorer/src/commands/UnixCommandHandler.ts)**: Handles Unix System Services commands
-
-#### Webviews
-
-- **[`SharedHistoryView`](packages/zowe-explorer/src/trees/shared/SharedHistoryView.ts)**: Manages persistent history for datasets, USS files, and jobs
-- **[`USSAttributeView`](packages/zowe-explorer/src/trees/uss/USSAttributeView.ts)**: Provides UI for editing USS file attributes
-- **[`CertificateWizard`](packages/zowe-explorer/src/utils/CertificateWizard.ts)**: Interactive wizard for certificate configuration
-- **[`TroubleshootError`](packages/zowe-explorer/src/utils/TroubleshootError.ts)**: Error troubleshooting interface
-- **[`ReleaseNotes`](packages/zowe-explorer/src/utils/ReleaseNotes.ts)**: Displays release notes in webview
-- **[`ZosConsoleViewProvider`](packages/zowe-explorer/src/zosconsole/ZosConsolePanel.ts)**: z/OS console interface for issuing commands
-- **[`TableViewProvider`](packages/zowe-explorer-api/src/vscode/ui/TableViewProvider.ts)**: Provides table-based views for resources (from API package)
-
----
+During shared initialization, Explorer also registers the SSH utility commands and initializes the disposable `SshClientCache`.
 
 ### 2. Zowe Explorer API (`packages/zowe-explorer-api`)
 
-**Purpose**: Provides interfaces, types, and base implementations for extending Zowe Explorer functionality.
+This package defines the contracts shared by Explorer and its protocol implementations:
 
-**Key Components**:
+- `ICommon`: Profile identity, sessions, status, and other shared behavior.
+- `IMvs`: Data set operations.
+- `IUss`: USS file and directory operations.
+- `IJes`: Job and spool operations.
+- `ICommand`: Command operations.
 
-#### Core Interfaces
+The extensibility interfaces provide API registration, profile initialization, and access to Explorer services.
 
-- **[`MainframeInteraction`](packages/zowe-explorer-api/src/extend/MainframeInteraction.ts)**: Defines interfaces for mainframe operations
-  - `ICommon`: Base interface for all API types
-  - `IMvs`: Dataset operations (list, read, write, delete, etc.)
-  - `IUss`: USS file operations (list, read, write, delete, etc.)
-  - `IJes`: Job operations (submit, list, download spool files, etc.)
-  - `ICommand`: Tso, Console, and Unix command operations
+External extensions can obtain the registry through `ZoweVsCodeExtension.getZoweExplorerApi()` and register implementations with methods such as `registerMvsApi()`, `registerUssApi()`, `registerJesApi()`, and `registerCommandApi()`.
 
-#### Extensibility Interfaces
+Implementing the same interfaces does not imply identical capabilities across protocols. See the [Zowe Remote SSH functionality tables](https://docs.zowe.org/stable/user-guide/zowe-remote-ssh/) for current SSH support.
 
-- **[`IApiRegisterClient`](packages/zowe-explorer-api/src/Types.ts)**:
+### 3. Integrated SSH Support (`packages/zowex-for-zowe-explorer`)
 
-  - Type alias that extends [`IRegisterClient`](packages/zowe-explorer-api/src/extend/IRegisterClient.ts) interface
-  - Used for registering API implementations
-  - Methods: `registerMvsApi()`, `registerUssApi()`, `registerJesApi()`, `registerCommandApi()`
-  - Provides access to `IApiExplorerExtender` via `getExplorerExtenderApi()`
+The integrated SSH package supplies implementations for the `ssh` profile type:
 
-- **[`IApiExplorerExtender`](packages/zowe-explorer-api/src/extend/IApiExplorerExtender.ts)**:
-  - Interface for extension initialization
-  - Methods: `initForZowe()`, `reloadProfiles()`
-  - Allows extensions to register profile types and schemas
+- `SshCommonApi`: Shared profile, session, status, and client access.
+- `SshMvsApi`: Data set operations.
+- `SshUssApi`: USS operations.
+- `SshJesApi`: Job operations.
+- `SshCommandApi`: Supported command operations.
 
-#### Access Point
+These implementations use `SshClientCache` to obtain an SDK client. The cache coordinates connection setup, reuses live clients, checks the remote server version, and manages installation, restart, and connection-error handling.
 
-- **[`ZoweVsCodeExtension`](packages/zowe-explorer-api/src/vscode/ZoweVsCodeExtension.ts)**:
-  - Static accessor class for external extensions
-  - `getZoweExplorerApi(version)`: Returns the API register instance
-  - Validates minimum version requirements
+Live clients are associated with profiles. Installation-directory settings are associated with hostnames; sharing an installation directory does not mean profiles share the same live client.
 
-#### File System Types
+### 4. Zowe Remote SSH SDK and Native Server
 
-- **[`BaseProvider`](packages/zowe-explorer-api/src/fs/BaseProvider.ts)**: Base class for file system providers
-- **Dataset, USS, and Jobs types**: Type definitions for file system operations
+The `@zowe/zowex-for-zowe-sdk` package provides two distinct mechanisms:
 
-#### Profile Management
+- **Deployment utilities** upload and extract the packaged native server.
+- **`ZSshClient`** starts the native server over SSH and manages operational requests.
 
-- **[`ProfilesCache`](packages/zowe-explorer-api/src/profiles/ProfilesCache.ts)**: Manages Zowe CLI profiles
-- **[`ZoweExplorerZosmfApi`](packages/zowe-explorer-api/src/profiles/ZoweExplorerZosmfApi.ts)**: Default z/OSMF API implementation
+The SDK launches `<serverPath>/zo server` through an SSH exec channel. The native process accesses z/OS resources using native APIs; this connection path does not depend on z/OSMF.
 
----
+The process remains available for multiple requests rather than starting a new executable for every operation. Requests use newline-delimited JSON-RPC on the process's standard input. Successful responses and notifications use standard output; JSON-RPC errors and startup diagnostics use standard error.
 
-### 3. zFTP Extension (`packages/zowe-explorer-ftp-extension`)
+Streamed content can use additional SSH exec channels connected to server-created FIFOs. SFTP archive deployment should therefore not be confused with the runtime resource-transfer mechanism.
 
-**Purpose**: Provides FTP protocol support as an alternative to z/OSMF for connecting to z/OS systems.
+The native ZRS server is not a replacement for OpenSSH. OpenSSH must already be configured on the target system.
 
-**Key Components**:
+### 5. FTP Extension (`packages/zowe-explorer-ftp-extension`)
 
-#### Entry Point
+The optional FTP extension accesses Explorer through the extensibility API and registers implementations for the `zftp` profile type:
 
-- **[`extension.ts`](packages/zowe-explorer-ftp-extension/src/extension.ts)**:
-  - Activates and registers FTP API implementations
-  - Uses `ZoweVsCodeExtension.getZoweExplorerApi()` to access the main extension
-  - Registers FTP APIs: `FtpMvsApi`, `FtpUssApi`, `FtpJesApi`
-  - Initializes profile schema for "zftp" profile type
+- `FtpMvsApi`
+- `FtpUssApi`
+- `FtpJesApi`
 
-#### API Implementations
+It maintains FTP sessions and uses `@zowe/zos-ftp-for-zowe-cli` for protocol operations. Unlike the integrated SSH package, it has its own extension activation and installation lifecycle.
 
-- **[`AbstractFtpApi`](packages/zowe-explorer-ftp-extension/src/ZoweExplorerAbstractFtpApi.ts)**:
+## Activation and API Resolution
 
-  - Base class implementing `ICommon` interface
-  - Manages FTP session connections
-  - Provides profile type name: "zftp"
+1. The main extension initializes profiles, tree providers, filesystem providers, and shared services.
+2. The API registry registers the built-in z/OSMF and SSH implementations.
+3. Shared initialization registers SSH lifecycle commands and initializes the client cache.
+4. Optional extensions, such as zFTP, obtain the exported API and register their own implementations.
+5. When an operation is requested, Explorer uses the loaded profile's `type` to obtain the appropriate API.
+6. The implementation performs the operation and returns results in the form expected by Explorer.
 
-- **[`FtpMvsApi`](packages/zowe-explorer-ftp-extension/src/ZoweExplorerFtpMvsApi.ts)**:
+For example, listing data sets with an `ssh` profile obtains `SshMvsApi`, which delegates the request to the SDK's data set API. The resulting native-server response is adapted for the existing Explorer tree view.
 
-  - Implements `IMvs` interface
-  - Provides dataset operations via FTP protocol
-  - Uses `@zowe/zos-ftp-for-zowe-cli` package
+## SSH Binary Packaging and Deployment
 
-- **[`FtpUssApi`](packages/zowe-explorer-ftp-extension/src/ZoweExplorerFtpUssApi.ts)**:
+### Packaged Server Artifact
 
-  - Implements `IUss` interface
-  - Provides USS file operations via FTP protocol
+The native server is distributed as the prebuilt `zo` executable inside `server.pax.Z`.
 
-- **[`FtpJesApi`](packages/zowe-explorer-ftp-extension/src/ZoweExplorerFtpJesApi.ts)**:
-  - Implements `IJes` interface
-  - Provides job operations via FTP protocol
+The SDK includes this archive in its `bin` directory. Explorer's build copies the SDK's `bin` directory into the main extension, and extension packaging includes those files in the VSIX.
 
-#### Session Management
+Normal deployment uploads this bundled artifact. It does not compile the server on the target system or download the latest server release from GitHub during each connection.
 
-- **[`FtpSession`](packages/zowe-explorer-ftp-extension/src/ftpSession.ts)**:
-  - Manages FTP connection lifecycle
-  - Maintains separate connections for MVS, USS, and JES operations
-  - Stored in global `SESSION_MAP` for reuse
+### Target-System Requirements
 
----
+Deployment and execution require:
 
-## Data Flow
+- A supported z/OS system with the required Language Environment runtime maintenance.
+- An SSH login with permission to execute the native server.
+- An available SFTP subsystem for uploading the deployment archive.
+- A suitable USS installation directory and sufficient free space. The configuration guide specifies 20 MB.
+- Write access when installing or updating the server, and the permissions required to read and execute the installed binary.
 
-### 1. Extension Activation Flow
+A compiler is a build-system requirement, not a normal deployment-target requirement.
 
-```mermaid
-flowchart TD
-    Start["VS Code starts"] --> Activate["extension.activate() in zowe-explorer"]
-    Activate --> Storage["Initialize ZoweLocalStorage"]
-    Activate --> Logger["Initialize ZoweLogger"]
-    Activate --> Profiles["Initialize Profiles"]
-    Activate --> Trees["Create Tree Providers<br/>(Dataset, USS, Jobs)"]
-    Activate --> Extender["Create ZoweExplorerExtender instance"]
+See the [ZRS target-system prerequisites](https://github.com/zowe/zowex#prerequisites) and [configuration and deployment guide](https://docs.zowe.org/stable/getting-started/ze-configuring-zowe-remote-ssh) for current requirements.
 
-    Storage --> Return["Return ZoweExplorerApiRegister.getInstance()"]
-    Logger --> Return
-    Profiles --> Return
-    Trees --> Return
-    Extender --> Return
+### Installation Directory
 
-    Return --> FTPActivate["zFTP extension.activate()"]
-    FTPActivate --> GetAPI["Call ZoweVsCodeExtension.getZoweExplorerApi('1.15.0')"]
-    GetAPI --> RegMvs["Register FtpMvsApi via registerMvsApi()"]
-    RegMvs --> RegUss["Register FtpUssApi via registerUssApi()"]
-    RegUss --> RegJes["Register FtpJesApi via registerJesApi()"]
-    RegJes --> InitProfile["Initialize 'zftp' profile type via initForZowe()"]
+Explorer resolves the installation directory in the following order:
 
-    style Start fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
-    style Activate fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-    style Return fill:#fff3e0,stroke:#e65100,stroke-width:2px
-    style FTPActivate fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
-```
+1. The hostname entry in `zowe.zowex.serverInstallPath`.
+2. The `ZOWE_OPT_SERVER_PATH` environment variable.
+3. The SSH profile's `serverPath` property.
+4. The SDK default, `~/.zowe-server`.
 
-### 2. API Call Flow (Example: List Datasets)
+These values identify the directory containing `zo`, not the full executable pathname.
+
+Explorer can also discover an executable server on the remote user's `$PATH`. This supports centrally managed installations and avoids deploying a separate copy for every user. When a server is discovered, Explorer saves its containing directory as the host's installation path.
+
+### Connection and Update Decisions
+
+For an ordinary connection:
+
+1. Explorer reuses a cached client when one is available.
+2. Otherwise, it attempts to start the server from the selected installation directory.
+3. If the executable is missing, Explorer also searches the remote `$PATH` before deploying a new copy.
+4. After startup, Explorer compares the reported server version with the version bundled with the SDK.
+5. If installation or updating is required, Explorer checks destination write access and applies the deployment-confirmation setting before installing.
+
+The version check determines whether the remote server is older than the bundled version; it is not an exact-version equality requirement.
+
+Setting `autoUpdate: false` in an SSH profile disables automatic updates of an existing server. It does not remove the need to install a server when none is available.
+
+An existing server in a non-writable directory can be retained without updating. If no usable server exists and the destination is not writable, Explorer reports an error.
+
+### Deployment Sequence
+
+When installation or updating is required, the deployment utility performs the following sequence:
 
 ```mermaid
-flowchart TD
-    Click["User clicks on profile in Dataset tree"] --> GetChildren["DatasetTree.getChildren()"]
-    GetChildren --> GetAPI["ZoweExplorerApiRegister.getMvsApi(profile)"]
-    GetAPI --> CheckType{"Checks profile type"}
+sequenceDiagram
+    participant ZE as Zowe Explorer
+    participant SDK as Zowe Remote SSH SDK
+    participant Host as z/OS OpenSSH and USS
 
-    CheckType -->|"zosmf"| ZosmfAPI["Returns ZoweExplorerZosmfApi instance"]
-    ZosmfAPI --> ZosmfSDK["Uses @zowe/zos-files-for-zowe-sdk"]
+    ZE->>SDK: installServer(session, serverPath)
+    SDK->>Host: SSH: create/check deployment directory and space
+    SDK->>Host: SFTP: upload server.pax.Z
+    SDK->>Host: SSH: extract with pax -rzf server.pax.Z
+    SDK->>Host: SFTP: remove uploaded archive
+    SDK->>Host: SSH: run ./zo --version
+    Host-->>SDK: Executable load/version result
+    SDK-->>ZE: Deployment complete
 
-    CheckType -->|"zftp"| FtpAPI["Returns FtpMvsApi instance"]
-    FtpAPI --> FtpCLI["Uses @zowe/zos-ftp-for-zowe-cli"]
-
-    ZosmfSDK --> CallAPI["api.dataSet(filter, options)"]
-    FtpCLI --> CallAPI
-
-    CallAPI --> Response["Returns IZosFilesResponse with dataset list"]
-    Response --> Display["DatasetTree displays results in tree view"]
-
-    style Click fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
-    style CheckType fill:#fff3e0,stroke:#e65100,stroke-width:2px
-    style Display fill:#e1f5ff,stroke:#01579b,stroke-width:2px
+    ZE->>SDK: Create operational client
+    SDK->>Host: SSH exec: <serverPath>/zo server
+    Host-->>SDK: Ready status and server version
+    SDK-->>ZE: Connected client
 ```
 
-### 3. Extension Registration Flow
+After deployment, Explorer retains the operational client for subsequent requests. Disposing the client closes its SSH connection and associated channels.
 
-```mermaid
-flowchart TD
-    Ext["External Extension (e.g., zFTP)"] --> Import["Import: import { ZoweVsCodeExtension }<br/>from '@zowe/zowe-explorer-api'"]
-    Import --> Call["Call: ZoweVsCodeExtension.getZoweExplorerApi(minVersion)"]
-    Call --> Validate1["Validates Zowe Explorer is installed"]
-    Call --> Validate2["Validates version compatibility"]
+### Lifecycle Commands
 
-    Validate1 --> Returns["Returns: IApiRegisterClient instance"]
-    Validate2 --> Returns
+The Command Palette exposes these commands under **Zowe Explorer**:
 
-    Returns --> RegMvs["registerMvsApi(new CustomMvsApi())"]
-    Returns --> RegUss["registerUssApi(new CustomUssApi())"]
-    Returns --> RegJes["registerJesApi(new CustomJesApi())"]
+- **Deploy SSH server to host...** (`zowe.zowex.connect`)
+- **Restart SSH server on host...** (`zowe.zowex.restart`)
+- **Uninstall SSH server from host...** (`zowe.zowex.uninstall`)
 
-    RegMvs --> GetExtender["Call: getExplorerExtenderApi()"]
-    RegUss --> GetExtender
-    RegJes --> GetExtender
+The explicit deployment command provides profile selection/configuration and deployment-directory prompts. After successful deployment, it adds the SSH profile to the Data Sets, USS, and Jobs tree views.
 
-    GetExtender --> Init["initForZowe(profileType, schemas)"]
-    GetExtender --> Reload["reloadProfiles(profileType)"]
+The `zowe.confirmSshServerDeploy` setting controls deployment confirmation during automatic connection setup.
 
-    style Ext fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
-    style Import fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-    style Returns fill:#fff3e0,stroke:#e65100,stroke-width:2px
-    style GetExtender fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
-```
+## Security and Lifecycle Considerations
 
-**Note on API Access:**
-Extenders have two ways to access the Zowe Explorer API:
+- SSH authentication and encrypted transport use the target system's existing SSH service.
+- Native operations execute under the authenticated user's z/OS identity and remain subject to the system's authorization controls.
+- Profiles and credentials use Explorer's shared profile-management facilities; deployment does not grant additional resource permissions.
+- Shared server installations should have permissions appropriate for their users. Updating a shared installation requires write access and should follow the site's administration policy.
+- Cached clients and server installations have separate lifecycles: closing a connection does not uninstall the executable.
+- Explorer disposes cached SSH clients when the owning extension context is disposed.
 
-1. **Using the helper method** (shown above): Import `ZoweVsCodeExtension` from `@zowe/zowe-explorer-api` and call `getZoweExplorerApi(minVersion)`. This provides version validation and type safety.
+## Extensibility
 
-2. **Direct VS Code API access**: Call `vscode.extensions.getExtension("Zowe.vscode-extension-for-zowe")` directly without importing the API package. The extension's `exports` property returns the same `IApiRegisterClient` instance. This approach doesn't require the API package dependency but lacks built-in version checking.
+Additional protocols can be introduced by implementing the shared API contracts and registering them with Explorer. Existing tree views and filesystem providers can then use the new implementations through the registry.
 
-Both approaches return the same `IApiRegisterClient` instance that provides access to:
+SSH demonstrates this separation while being integrated into the main extension. FTP demonstrates the independently installed extension model.
 
-- **API registration methods**: `registerMvsApi()`, `registerUssApi()`, `registerJesApi()`, `registerCommandApi()`
-- **API lookup methods**: `getMvsApi()`, `getUssApi()`, `getJesApi()`, `getCommandApi()`, `getCommonApi()`
-- **Explorer extender API** via `getExplorerExtenderApi()`:
-  - [`ProfilesCache`](packages/zowe-explorer-api/src/profiles/ProfilesCache.ts): Access to loaded profiles and profile management
-  - Profile operations: `reloadProfiles()`, `initForZowe()` for profile type registration
-  - [`ErrorCorrelator`](packages/zowe-explorer-api/src/utils/ErrorCorrelator.ts): Contribute user-friendly error messages and tips
-  - [`ILocalStorageAccess`](packages/zowe-explorer-api/src/extend/ILocalStorageAccess.ts): Access to Zowe Explorer's local storage
-  - [`TableProviderRegistry`](packages/zowe-explorer-api/src/vscode/ui/utils/TableProviderRegistry.ts): Register custom table views
-- **Event emitters**: `onProfilesUpdate`, `onProfileUpdated`, `onVaultUpdate`, `onCredMgrUpdate`
-- **Dataset attributes provider**: `getDataSetAttrProvider()` for dataset attribute management
+## Implementation References
 
-Additionally, extenders can access Zowe Explorer's command handlers and utilities through the VS Code command palette:
-
-- MVS, TSO, and Unix command execution via [`MvsCommandHandler`](packages/zowe-explorer/src/commands/MvsCommandHandler.ts), [`TsoCommandHandler`](packages/zowe-explorer/src/commands/TsoCommandHandler.ts), [`UnixCommandHandler`](packages/zowe-explorer/src/commands/UnixCommandHandler.ts)
-- Certificate wizard, troubleshooting tools, and other UI components via registered VS Code commands
-
----
-
-## Key Design Patterns
-
-### 1. **Singleton Pattern**
-
-- `ZoweExplorerApiRegister`: Single instance manages all API registrations
-- `ZoweExplorerExtender`: Single instance manages extension functionality
-
-### 2. **Registry Pattern**
-
-- API implementations are registered by profile type
-- Lookup by profile returns the appropriate API implementation
-- Supports multiple implementations for the same interface (z/OSMF, FTP, custom)
-
-### 3. **Strategy Pattern**
-
-- Different API implementations (`IMvs`, `IUss`, `IJes`) can be swapped based on profile type
-- Tree providers use APIs through interfaces, not concrete implementations
-
-### 4. **Factory Pattern**
-
-- `ZoweExplorerApiRegister` acts as a factory for API instances
-- Static methods like `getMvsApi()`, `getUssApi()`, `getJesApi()` create/retrieve instances
-
-### 5. **Extension Point Pattern**
-
-- Well-defined interfaces (`IApiRegisterClient`, `IApiExplorerExtender`) for extensibility
-- External extensions can register implementations without modifying core code
-
----
-
-## Extension Points
-
-### For External Extensions
-
-1. **Access the API**:
-
-   ```typescript
-   import { ZoweVsCodeExtension } from "@zowe/zowe-explorer-api";
-   const api = ZoweVsCodeExtension.getZoweExplorerApi("1.15.0");
-   ```
-
-2. **Register API Implementations**:
-
-   ```typescript
-   api.registerMvsApi(new CustomMvsApi());
-   api.registerUssApi(new CustomUssApi());
-   api.registerJesApi(new CustomJesApi());
-   api.registerCommandApi(new CustomCommandApi());
-   ```
-
-3. **Initialize Profile Type**:
-   ```typescript
-   const extenderApi = api.getExplorerExtenderApi();
-   await extenderApi.initForZowe(profileType, schemas);
-   await extenderApi.reloadProfiles(profileType);
-   ```
-
-### Interfaces to Implement
-
-- **`MainframeInteraction.IMvs`**: Dataset operations
-- **`MainframeInteraction.IUss`**: USS file operations
-- **`MainframeInteraction.IJes`**: Job operations
-- **`MainframeInteraction.ICommand`**: Tso, Console, and Unix command operations
-- **`MainframeInteraction.ICommon`**: Base interface with common methods
-
----
-
-## Profile Management
-
-### Profile Types
-
-1. **zosmf**: Default profile type using z/OSMF REST API
-2. **zftp**: FTP profile type provided by zFTP extension
-3. **Custom**: Extensions can register additional profile types
-
-### Profile Resolution
-
-```mermaid
-flowchart TD
-    Select["User selects profile in tree view"] --> Type["Profile has type property<br/>(e.g., 'zftp')"]
-    Type --> Lookup["ZoweExplorerApiRegister looks up<br/>registered API for that type"]
-    Lookup --> Returns["Returns appropriate API implementation"]
-    Returns --> Use["Tree provider uses API to perform operations"]
-
-    style Select fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
-    style Lookup fill:#fff3e0,stroke:#e65100,stroke-width:2px
-    style Use fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-```
-
----
-
-## Communication Patterns
-
-### 1. **Request-Response API Calls**
-
-- Tree providers call API methods directly
-- APIs return promises that resolve with results
-
-### 2. **Event-Based Communication**
-
-- `onProfileUpdated`: Emitted when profiles change
-- File system providers emit change events for file updates
-
-### 3. **VS Code Extension API**
-
-- Tree views register with VS Code
-- Commands registered via `vscode.commands.registerCommand()`
-- File systems registered via `vscode.workspace.registerFileSystemProvider()`
-
----
-
-## Dependencies
-
-### Zowe Explorer → Zowe Explorer API
-
-- Direct dependency
-- Imports interfaces, types, and base classes
-- Uses API register for extensibility
-
-### zFTP Extension → Zowe Explorer API
-
-- Direct dependency
-- Imports interfaces to implement
-- Uses `ZoweVsCodeExtension` to access main extension
-
-### zFTP Extension → Zowe Explorer
-
-- Indirect dependency via API
-- No direct imports from main extension
-- Communicates through API interfaces only
-
-### External Dependencies
-
-- **[@zowe/imperative](https://docs.zowe.org/stable/typedoc/modules/_zowe_imperative)**: Zowe CLI framework
-- **[@zowe/zos-files-for-zowe-sdk](https://docs.zowe.org/stable/typedoc/modules/_zowe_zos_files_for_zowe_sdk)**: z/OSMF dataset/USS operations
-- **[@zowe/zos-jobs-for-zowe-sdk](https://docs.zowe.org/stable/typedoc/modules/_zowe_zos_jobs_for_zowe_sdk)**: z/OSMF job operations
-- **[@zowe/core-for-zowe-sdk](https://docs.zowe.org/stable/typedoc/modules/_zowe_core_for_zowe_sdk)**: REST Client operations
-- **[@zowe/zosmf-for-zowe-sdk](https://docs.zowe.org/stable/typedoc/modules/_zowe_zosmf_for_zowe_sdk)**: z/OSMF operations
-- **@zowe/secrets-for-zowe-sdk**: Secure Credential operations
-- **@zowe/zos-ftp-for-zowe-cli**: FTP protocol operations
-
----
-
-## Security Considerations
-
-1. **Credential Management**:
-
-   - Profiles stored in Zowe CLI configuration
-   - Credentials can be stored in secure credential manager
-   - `KeytarCredentialManager` for secure storage
-
-2. **Session Management**:
-
-   - FTP sessions cached and reused
-   - Sessions released on extension deactivation
-   - Connection pooling for efficiency
-
-3. **Profile Validation**:
-   - Profiles validated before use
-   - Schema validation for profile types
-   - Error handling for invalid configurations
-
----
-
-## Future Extensibility
-
-The architecture supports:
-
-1. **Additional Protocol Support**: New extensions can add support for other protocols (SSH, REST, etc.)
-2. **Custom Tree Providers**: Extensions can add new tree views
-3. **Custom Commands**: Extensions can register additional commands
-4. **Custom File Systems**: Extensions can provide alternative file system implementations
-5. **Custom Webviews**: Extensions can add custom UI panels
-
----
-
-## Summary
-
-The Zowe Explorer architecture is designed for extensibility and modularity:
-
-- **Core Extension** provides UI and tree views
-- **API Package** defines interfaces and contracts
-- **External Extensions** implement interfaces for different protocols
-- **Registry Pattern** allows dynamic API selection based on profile type
-- **Clean Separation** between UI, business logic, and protocol implementations
-
-This design allows the Zowe Explorer ecosystem to grow with new capabilities without modifying the core extension, making it a robust platform for mainframe development tools in VS Code.
+- [Core API registry](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/src/extending/ZoweExplorerApiRegister.ts)
+- [Shared initialization](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/src/trees/shared/SharedInit.ts)
+- [Mainframe interaction contracts](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer-api/src/extend/MainframeInteraction.ts)
+- [Integrated SSH implementation](https://github.com/zowe/zowe-explorer-vscode/tree/main/packages/zowex-for-zowe-explorer/src)
+- [SSH client cache and deployment decisions](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowex-for-zowe-explorer/src/SshClientCache.ts)
+- [Native artifact packaging](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/scripts/copyPrebuilds.js)
+- [Zowe Remote SSH SDK](https://github.com/zowe/zowex/tree/main/packages/sdk)
+- [Zowe Remote SSH configuration and deployment](https://docs.zowe.org/stable/getting-started/ze-configuring-zowe-remote-ssh)
