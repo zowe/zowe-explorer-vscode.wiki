@@ -11,7 +11,7 @@ The supported connection paths include:
 
 SSH support does not require a separate Zowe Remote SSH VS Code extension. Its Explorer integration is maintained in the `zowex-for-zowe-explorer` workspace package, while its SDK and native z/OS implementation are maintained in the [Zowe Remote SSH repository](https://github.com/zowe/zo).
 
-## Repository Structure
+## Repository structure
 
 The main runtime packages in the Zowe Explorer monorepo are:
 
@@ -26,7 +26,7 @@ zowe-explorer-vscode/
 
 The SSH integration depends on `@zowe/zowex-for-zowe-sdk`. That SDK provides the SSH/JSON-RPC client and the utilities used to deploy the native server.
 
-## High-Level Architecture
+## High-level architecture
 
 ```mermaid
 flowchart TB
@@ -68,9 +68,9 @@ flowchart TB
     Ftp <-->|"FTP"| FtpService
 ```
 
-## Component Responsibilities
+## Component responsibilities
 
-### 1. Zowe Explorer (`packages/zowe-explorer`)
+### Zowe Explorer (`packages/zowe-explorer`)
 
 The main extension owns:
 
@@ -84,7 +84,7 @@ The main extension owns:
 
 During shared initialization, Explorer also registers the SSH utility commands and initializes the disposable `SshClientCache`.
 
-### 2. Zowe Explorer API (`packages/zowe-explorer-api`)
+### Zowe Explorer API (`packages/zowe-explorer-api`)
 
 This package defines the contracts shared by Explorer and its protocol implementations:
 
@@ -100,7 +100,7 @@ External extensions can obtain the registry through `ZoweVsCodeExtension.getZowe
 
 Implementing the same interfaces does not imply identical capabilities across protocols. See the [Zowe Remote SSH functionality tables](https://docs.zowe.org/stable/user-guide/zowe-remote-ssh/) for current SSH support.
 
-### 3. Integrated SSH Support (`packages/zowex-for-zowe-explorer`)
+### Integrated SSH Support (`packages/zowex-for-zowe-explorer`)
 
 The integrated SSH package supplies implementations for the `ssh` profile type:
 
@@ -114,7 +114,7 @@ These implementations use `SshClientCache` to obtain an SDK client. The cache co
 
 Live clients are associated with profiles. Installation-directory settings are associated with hostnames; sharing an installation directory does not mean profiles share the same live client.
 
-### 4. Zowe Remote SSH SDK and Native Server
+#### Zowe Remote SSH SDK and native server
 
 The `@zowe/zowex-for-zowe-sdk` package provides two distinct mechanisms:
 
@@ -129,7 +129,7 @@ Streamed content can use additional SSH exec channels connected to server-create
 
 The native ZRS server is not a replacement for OpenSSH. OpenSSH must already be configured on the target system.
 
-### 5. FTP Extension (`packages/zowe-explorer-ftp-extension`)
+### FTP Extension (`packages/zowe-explorer-ftp-extension`)
 
 The optional FTP extension accesses Explorer through the extensibility API and registers implementations for the `zftp` profile type:
 
@@ -139,7 +139,7 @@ The optional FTP extension accesses Explorer through the extensibility API and r
 
 It maintains FTP sessions and uses `@zowe/zos-ftp-for-zowe-cli` for protocol operations. Unlike the integrated SSH package, it has its own extension activation and installation lifecycle.
 
-## Activation and API Resolution
+## Activation and API resolution
 
 1. The main extension initializes profiles, tree providers, filesystem providers, and shared services.
 2. The API registry registers the built-in z/OSMF and SSH implementations.
@@ -150,9 +150,9 @@ It maintains FTP sessions and uses `@zowe/zos-ftp-for-zowe-cli` for protocol ope
 
 For example, listing data sets with an `ssh` profile obtains `SshMvsApi`, which delegates the request to the SDK's data set API. The resulting native-server response is adapted for the existing Explorer tree view.
 
-## SSH Binary Packaging and Deployment
+## SSH binary packaging and deployment
 
-### Packaged Server Artifact
+### Packaged server artifact
 
 The native server is distributed as the prebuilt `zo` executable inside `server.pax.Z`.
 
@@ -160,7 +160,7 @@ The SDK includes this archive in its `bin` directory. Explorer's build copies th
 
 Normal deployment uploads this bundled artifact. It does not compile the server on the target system or download the latest server release from GitHub during each connection.
 
-### Target-System Requirements
+### Target system requirements
 
 Deployment and execution require:
 
@@ -174,7 +174,7 @@ A compiler is a build-system requirement, not a normal deployment-target require
 
 See the [ZRS target-system prerequisites](https://github.com/zowe/zo#prerequisites) and [configuration and deployment guide](https://docs.zowe.org/stable/getting-started/ze-configuring-zowe-remote-ssh) for current requirements.
 
-### Installation Directory
+### Installation directory
 
 Explorer resolves the installation directory in the following order:
 
@@ -187,7 +187,7 @@ These values identify the directory containing `zo`, not the full executable pat
 
 Explorer can also discover an executable server on the remote user's `$PATH`. This supports centrally managed installations and avoids deploying a separate copy for every user. When a server is discovered, Explorer saves its containing directory as the host's installation path.
 
-### Connection and Update Decisions
+### Connection and update decisions
 
 For an ordinary connection:
 
@@ -203,7 +203,7 @@ Setting `autoUpdate: false` in an SSH profile disables automatic updates of an e
 
 An existing server in a non-writable directory can be retained without updating. If no usable server exists and the destination is not writable, Explorer reports an error.
 
-### Deployment Sequence
+### Deployment sequence
 
 When installation or updating is required, the deployment utility performs the following sequence:
 
@@ -230,7 +230,7 @@ sequenceDiagram
 
 After deployment, Explorer retains the operational client for subsequent requests. Disposing the client closes its SSH connection and associated channels.
 
-### Lifecycle Commands
+### Lifecycle commands
 
 The Command Palette exposes these commands under **Zowe Explorer**:
 
@@ -242,7 +242,7 @@ The explicit deployment command provides profile selection/configuration and dep
 
 The `zowe.confirmSshServerDeploy` setting controls deployment confirmation during automatic connection setup.
 
-## Security and Lifecycle Considerations
+## Security and lifecycle considerations
 
 - SSH authentication and encrypted transport use the target system's existing SSH service.
 - Native operations execute under the authenticated user's z/OS identity and remain subject to the system's authorization controls.
@@ -257,7 +257,7 @@ Additional protocols can be introduced by implementing the shared API contracts 
 
 SSH demonstrates this separation while being integrated into the main extension. FTP demonstrates the independently installed extension model.
 
-## Implementation References
+## Implementation references
 
 - [Core API registry](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/src/extending/ZoweExplorerApiRegister.ts)
 - [Shared initialization](https://github.com/zowe/zowe-explorer-vscode/blob/main/packages/zowe-explorer/src/trees/shared/SharedInit.ts)
