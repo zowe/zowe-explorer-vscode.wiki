@@ -49,6 +49,19 @@ The deployment workflow will perform the following steps:
 
 After the release is published, one more step remains. Review the draft GitHub release, make any desired updates to the release notes, and publish it.
 
+### Update ZE notices file
+
+Make sure that the Zowe Explorer commit SHA has been updated in the [zowe-install-packaging](https://github.com/zowe/zowe-install-packaging/blob/v3.x/rc/manifest.json.template) repo (step 2 of **Before release**).
+
+Then run the [License Bundle Generation workflow](https://github.com/zowe/zowe-dependency-scan-pipeline/actions/workflows/license-generation.yml) in the zowe-dependency-scan-pipeline repo:
+- **zowe_version**: version number of ZE being released (e.g. `3.7.0`)
+- **zowe_sources_branch**: `v2.x/rc` or the PR branch if not merged yet
+- **category_filter**: choose `vscode`
+
+After the workflow completes, download the artifact containing the licenses ZIP.
+
+**Note:** We plan to automate this process soon, hopefully before the next Zowe Explorer release.
+
 ### Consider updating VS Code minimum engine version
 
 If a major version of Node is no longer supported, we can remove that version from CI and update the Node build stages to align with the latest LTS releases. This allows us to keep our dependencies up-to-date and maintains alignment with Node.js version lifecycles.
